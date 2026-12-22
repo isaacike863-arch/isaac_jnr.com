@@ -1,379 +1,752 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050914">
-<title>ISAAC JR | Official Football Portfolio</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<title>ISAAC✰JR | Elite Football Portfolio</title>
+
+<meta name="description" content="Official football portfolio of Isaac Jr, a young talented footballer from Ghana.">
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Orbitron:wght@500;700;800;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
 
 <style>
-*{
+
+:root {
+--blue:#00c8ff;
+--purple:#a855f7;
+--pink:#ff36b7;
+--orange:#ff8c32;
+--green:#00f5a0;
+--red:#ff405d;
+--bg:#050510;
+--glass:rgba(255,255,255,.055);
+--border:rgba(255,255,255,.13);
+}
+
+* {
 margin:0;
 padding:0;
 box-sizing:border-box;
 scroll-behavior:smooth;
-font-family:Montserrat,sans-serif;
 }
 
-body{
-background:#050914;
+body {
+font-family:Montserrat,sans-serif;
+background:
+radial-gradient(ellipse at 10% 10%,#1747a633,transparent 35%),
+radial-gradient(ellipse at 90% 30%,#a855f733,transparent 35%),
+radial-gradient(ellipse at 50% 90%,#00c8ff16,transparent 40%),
+var(--bg);
 color:white;
 overflow-x:hidden;
 }
 
-:root{
---blue:#168cff;
---gold:#f5b82e;
---muted:#a9b5c9;
+a {color:inherit;text-decoration:none;}
+
+button {font-family:inherit;}
+
+::selection {
+background:#a855f7;
+color:white;
 }
 
-nav{
+/* BACKGROUND EFFECTS */
+
+.ambient {
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:-1;
+overflow:hidden;
+}
+
+.orb {
+position:absolute;
+width:350px;
+height:350px;
+border-radius:50%;
+filter:blur(100px);
+opacity:.22;
+animation:float 12s infinite alternate ease-in-out;
+}
+
+.orb.one {background:var(--blue);top:5%;left:-150px;}
+.orb.two {background:var(--pink);top:40%;right:-180px;animation-delay:2s;}
+.orb.three {background:var(--purple);bottom:-180px;left:35%;animation-delay:4s;}
+
+@keyframes float {
+to {transform:translate(100px,80px) scale(1.3);}
+}
+
+/* SCROLL PROGRESS */
+
+.progress {
 position:fixed;
 top:0;
-width:100%;
-padding:20px 7%;
+left:0;
+height:3px;
+width:0;
+background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink),var(--orange));
+z-index:3000;
+box-shadow:0 0 15px var(--blue);
+}
+
+/* NAVIGATION */
+
+nav {
+position:fixed;
+top:15px;
+left:4%;
+width:92%;
+padding:16px 25px;
 display:flex;
+align-items:center;
 justify-content:space-between;
-align-items:center;
-background:#050914eF;
-backdrop-filter:blur(15px);
-z-index:100;
-border-bottom:1px solid #ffffff15;
+background:rgba(8,10,25,.7);
+backdrop-filter:blur(25px);
+-webkit-backdrop-filter:blur(25px);
+border:1px solid var(--border);
+border-radius:20px;
+z-index:2000;
+box-shadow:0 10px 50px #0008;
 }
 
-.logo{
-font-size:25px;
+.logo {
+font-family:Orbitron,sans-serif;
+font-size:24px;
 font-weight:900;
-color:var(--gold);
-letter-spacing:2px;
-}
-
-nav ul{
-display:flex;
-gap:25px;
-list-style:none;
-}
-
-nav a{
-color:white;
-text-decoration:none;
-font-size:12px;
-font-weight:700;
-transition:.3s;
-}
-
-nav a:hover{color:var(--gold)}
-
-.hero{
-min-height:100vh;
-display:flex;
-align-items:center;
-justify-content:center;
-text-align:center;
-padding:120px 20px 70px;
-position:relative;
-background:
-linear-gradient(#020617a8,#020617ed),
-url("photo1.jpg") center/cover no-repeat;
-}
-
-.hero-content{
-max-width:950px;
-animation:up 1.3s ease;
-}
-
-.tag{
-display:inline-block;
-border:1px solid var(--gold);
-color:var(--gold);
-padding:10px 20px;
-border-radius:30px;
-font-size:11px;
-font-weight:800;
-letter-spacing:3px;
-margin-bottom:25px;
-}
-
-.hero h1{
-font-size:clamp(55px,11vw,115px);
-font-weight:900;
-line-height:1;
-letter-spacing:-5px;
-background:linear-gradient(90deg,#fff,var(--blue),var(--gold));
+background:linear-gradient(90deg,#00c8ff,#a855f7,#ff36b7);
 background-clip:text;
 -webkit-background-clip:text;
 color:transparent;
 }
 
-.hero h2{
-font-family:Caveat;
-font-size:35px;
+nav ul {
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav ul a {
+font-size:12px;
+font-weight:700;
+color:#d5d8ed;
+transition:.3s;
+}
+
+nav ul a:hover {color:var(--blue);}
+
+.menu-btn {
+display:none;
+background:transparent;
+color:white;
+border:1px solid var(--border);
+padding:9px 13px;
+border-radius:10px;
+font-size:20px;
+}
+
+/* HERO */
+
+.hero {
+min-height:100vh;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:140px 20px 100px;
+overflow:hidden;
+}
+
+.slider {
+position:absolute;
+inset:0;
+z-index:-2;
+background:#050510;
+}
+
+.slide {
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+object-fit:cover;
+object-position:center;
+opacity:0;
+transition:opacity 2s;
+}
+
+.slide.active {opacity:.45;}
+
+.hero::after {
+content:"";
+position:absolute;
+inset:0;
+z-index:-1;
+background:linear-gradient(0deg,#050510 0%,#050510aa 50%,#05051077 100%);
+}
+
+.hero-content {
+max-width:1000px;
+animation:heroIn 1.5s ease;
+}
+
+@keyframes heroIn {
+from {opacity:0;transform:translateY(50px);}
+to {opacity:1;transform:translateY(0);}
+}
+
+.eyebrow {
+display:inline-block;
+padding:12px 22px;
+border:1px solid #00c8ff66;
+background:#00c8ff12;
+border-radius:50px;
+font-size:11px;
+letter-spacing:3px;
+color:var(--blue);
+font-weight:800;
+margin-bottom:30px;
+box-shadow:0 0 25px #00c8ff22;
+}
+
+.hero h1 {
+font-family:Orbitron,sans-serif;
+font-size:clamp(48px,10vw,110px);
+line-height:1.15;
+font-weight:900;
+background:linear-gradient(90deg,#fff,#00c8ff,#a855f7,#ff36b7,#fff);
+background-size:300%;
+background-clip:text;
+-webkit-background-clip:text;
+color:transparent;
+animation:gradient 7s infinite linear;
+text-shadow:0 0 50px #00c8ff22;
+}
+
+@keyframes gradient {
+to {background-position:300% center;}
+}
+
+.hero h2 {
+font-family:Caveat,cursive;
+font-size:clamp(28px,5vw,48px);
 margin:20px 0;
-color:var(--gold);
 }
 
-.hero p{
-color:#d4dce9;
-line-height:2;
-max-width:700px;
+.hero p {
+max-width:750px;
 margin:auto;
-font-size:15px;
+color:#d1d5e9;
+line-height:2;
+font-size:16px;
 }
 
-.buttons{
+.hero-buttons {
 display:flex;
 justify-content:center;
-gap:15px;
+gap:18px;
 flex-wrap:wrap;
 margin-top:35px;
 }
 
-.btn{
-padding:16px 28px;
-border-radius:40px;
-text-decoration:none;
-font-weight:800;
+.btn {
+padding:16px 30px;
+border-radius:50px;
 font-size:12px;
-transition:.3s;
-}
-
-.primary{
-background:var(--gold);
-color:#080b12;
-}
-
-.secondary{
-border:1px solid white;
-color:white;
-}
-
-.btn:hover{
-transform:translateY(-5px);
-box-shadow:0 10px 30px #168cff55;
-}
-
-section{
-padding:100px 8%;
-}
-
-.heading{
-text-align:center;
-font-size:clamp(32px,6vw,55px);
 font-weight:900;
-margin-bottom:55px;
+letter-spacing:1px;
+transition:.4s;
+display:inline-block;
 }
 
-.heading span{color:var(--gold)}
-
-.stats{
-background:#0a1325;
+.primary {
+background:linear-gradient(110deg,#00c8ff,#7955ff,#e637bb);
+box-shadow:0 0 30px #00c8ff55;
 }
 
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
-gap:20px;
+.secondary {
+border:1px solid #ffffff55;
+background:#ffffff0b;
+backdrop-filter:blur(15px);
 }
 
-.stat{
-padding:35px 15px;
+.btn:hover {
+transform:translateY(-7px) scale(1.04);
+box-shadow:0 0 35px #a855f777;
+}
+
+.scroll-down {
+margin-top:65px;
+color:#aaa;
+font-size:11px;
+letter-spacing:3px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce {
+50% {transform:translateY(10px);}
+}
+
+/* GENERAL SECTIONS */
+
+section {
+padding:110px 8%;
+}
+
+.section-heading {
 text-align:center;
-border:1px solid #ffffff15;
-background:#ffffff08;
-border-radius:20px;
-transition:.3s;
+margin-bottom:65px;
 }
 
-.stat:hover{
-transform:translateY(-8px);
-border-color:var(--blue);
+.section-heading small {
+color:var(--blue);
+font-weight:900;
+letter-spacing:4px;
+font-size:11px;
 }
 
-.stat h3{
-font-size:45px;
-color:var(--gold);
-margin-bottom:12px;
+.section-heading h2 {
+font-family:Orbitron,sans-serif;
+font-size:clamp(30px,5vw,55px);
+margin-top:15px;
+background:linear-gradient(90deg,#fff,#00c8ff,#a855f7,#ff36b7);
+background-clip:text;
+-webkit-background-clip:text;
+color:transparent;
 }
 
-.stat p{
-color:var(--muted);
-font-size:12px;
-font-weight:700;
-}
+/* GLASS CARDS */
 
-.about{
-display:grid;
-grid-template-columns:1fr 1fr;
-align-items:center;
-gap:50px;
-}
-
-.about img{
-width:100%;
-max-height:600px;
-object-fit:cover;
+.glass {
+background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+border:1px solid var(--border);
+backdrop-filter:blur(22px);
+-webkit-backdrop-filter:blur(22px);
 border-radius:25px;
-border:2px solid #168cff55;
+box-shadow:0 15px 50px #0005;
+transition:.4s;
+position:relative;
+overflow:hidden;
 }
 
-.about p{
-color:var(--muted);
+.glass:hover {
+transform:translateY(-9px);
+border-color:#00c8ff77;
+box-shadow:0 15px 50px #00c8ff20;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:22px;
+}
+
+.stat-card {
+padding:35px 20px;
+text-align:center;
+}
+
+.stat-card h3 {
+font-family:Orbitron,sans-serif;
+font-size:42px;
+background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink));
+background-clip:text;
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.stat-card p {
+font-size:12px;
+color:#aaa;
+font-weight:700;
+margin-top:12px;
+letter-spacing:2px;
+}
+
+.stat-icon {
+font-size:25px;
+margin-bottom:15px;
+}
+
+/* ABOUT */
+
+.about-grid {
+display:grid;
+grid-template-columns:1fr 1.2fr;
+gap:50px;
+align-items:center;
+}
+
+.about-image {
+position:relative;
+}
+
+.about-image img {
+width:100%;
+height:550px;
+object-fit:cover;
+border-radius:30px;
+border:1px solid #00c8ff55;
+box-shadow:0 0 50px #00c8ff22;
+}
+
+.about-image::before {
+content:"";
+position:absolute;
+inset:-8px;
+border:2px solid transparent;
+border-top-color:var(--blue);
+border-bottom-color:var(--pink);
+border-radius:35px;
+pointer-events:none;
+}
+
+.about-text h3 {
+font-family:Orbitron,sans-serif;
+font-size:30px;
+margin-bottom:20px;
+}
+
+.about-text p {
+color:#c7c9d9;
 line-height:2;
 font-size:14px;
+margin-bottom:20px;
 }
 
-.info{
+.info-grid {
 display:grid;
 grid-template-columns:repeat(2,1fr);
 gap:15px;
 margin-top:25px;
 }
 
-.info div{
+.info {
 padding:20px;
+border-radius:17px;
 background:#ffffff09;
-border-radius:15px;
-border:1px solid #ffffff12;
+border:1px solid #ffffff13;
 }
 
-.info small{
-color:var(--gold);
-font-weight:800;
+.info span {
+display:block;
 font-size:10px;
+color:#8c91a9;
+margin-bottom:9px;
+letter-spacing:2px;
+font-weight:800;
 }
 
-.info h4{
-margin-top:8px;
+.info strong {font-size:13px;}
+
+/* SKILLS */
+
+.skills-grid {
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:20px;
+}
+
+.skill-card {padding:30px;}
+
+.skill-card h3 {font-size:17px;margin-bottom:12px;}
+.skill-card p {font-size:12px;color:#aaa;line-height:1.8;}
+
+.skill-icon {
+font-size:30px;
+margin-bottom:20px;
+}
+
+.skill-line {
+height:7px;
+border-radius:20px;
+background:#ffffff14;
+margin-top:20px;
+overflow:hidden;
+}
+
+.skill-line div {
+height:100%;
+width:var(--level);
+background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink));
+border-radius:20px;
+box-shadow:0 0 15px var(--purple);
+}
+
+/* DEVELOPMENT */
+
+.development-grid {
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:20px;
+}
+
+.development-card {padding:30px;}
+
+.development-card h3 {
+font-size:17px;
+margin:15px 0;
+}
+
+.development-card p {
+font-size:12px;
+line-height:1.9;
+color:#aaa;
+}
+
+.development-card .number {
+font-family:Orbitron,sans-serif;
+font-size:35px;
+color:var(--blue);
+}
+
+/* TIMELINE */
+
+.timeline {
+max-width:850px;
+margin:auto;
+border-left:2px solid #a855f766;
+padding-left:35px;
+}
+
+.timeline-item {
+padding:28px;
+margin-bottom:25px;
+}
+
+.timeline-item h3 {margin-bottom:12px;}
+.timeline-item p {color:#aaa;line-height:1.8;font-size:13px;}
+
+/* GALLERY */
+
+.gallery {
+background:linear-gradient(180deg,#ffffff04,transparent);
+}
+
+.gallery-grid {
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.gallery-item {
+height:350px;
+overflow:hidden;
+border-radius:25px;
+position:relative;
+border:1px solid var(--border);
+}
+
+.gallery-item img {
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.7s;
+}
+
+.gallery-item:hover img {transform:scale(1.1);}
+
+.gallery-item span {
+position:absolute;
+bottom:20px;
+left:20px;
+padding:12px 18px;
+border-radius:30px;
+background:#050510bb;
+backdrop-filter:blur(15px);
+font-size:11px;
+font-weight:800;
+}
+
+/* DREAM */
+
+.dream {
+text-align:center;
+}
+
+.dream-box {
+max-width:950px;
+margin:auto;
+padding:65px 35px;
+}
+
+.dream-box h3 {
+font-family:Orbitron,sans-serif;
+font-size:30px;
+margin-bottom:25px;
+}
+
+.dream-box p {
+color:#c8c9dc;
+line-height:2.2;
 font-size:14px;
 }
 
-.gallery{
-background:#0a1325;
-}
+/* OPPORTUNITIES */
 
-.gallery-grid{
+.opportunity-grid {
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
 gap:20px;
 }
 
-.gallery-grid img{
-width:100%;
-height:300px;
-object-fit:cover;
-border-radius:18px;
-transition:.4s;
-}
-
-.gallery-grid img:hover{
-transform:scale(1.04);
-}
-
-.highlights{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-gap:20px;
-}
-
-.highlight{
-padding:35px 20px;
-text-align:center;
-border-radius:20px;
-background:#101c32;
-border:1px solid #ffffff12;
-}
-
-.highlight h3{
-font-size:35px;
-margin-bottom:15px;
-}
-
-.highlight p{
-color:var(--muted);
-font-size:13px;
-font-weight:700;
-}
-
-.vision{
-background:
-linear-gradient(#050914dd,#050914ee),
-url("photo2.jpg") center/cover;
+.opportunity-card {
+padding:30px;
 text-align:center;
 }
 
-.vision-box{
-max-width:800px;
+.opportunity-card .icon {font-size:35px;}
+.opportunity-card h3 {margin:18px 0 12px;}
+.opportunity-card p {font-size:12px;color:#aaa;line-height:1.8;}
+
+/* CONTACT */
+
+.contact-box {
+max-width:900px;
 margin:auto;
-padding:45px;
-background:#ffffff0c;
-border:1px solid #ffffff20;
-border-radius:25px;
-}
-
-.vision-box p{
-font-family:Caveat;
-font-size:27px;
-line-height:1.8;
-color:#e5e7eb;
-}
-
-.contact{
+padding:55px 30px;
 text-align:center;
 }
 
-.contact p{
-color:var(--muted);
+.contact-box p {
+color:#aaa;
 line-height:2;
-margin-bottom:30px;
+font-size:14px;
+margin:20px auto 30px;
+max-width:600px;
 }
 
-.contact-links{
+.contact-links {
 display:flex;
 justify-content:center;
-gap:15px;
 flex-wrap:wrap;
+gap:15px;
 }
 
-.contact-links a{
-text-decoration:none;
-color:white;
+.contact-links a {
 padding:15px 22px;
-background:#ffffff0c;
-border:1px solid #ffffff20;
-border-radius:30px;
+border-radius:40px;
+background:#ffffff0b;
+border:1px solid var(--border);
 font-size:12px;
 font-weight:800;
 transition:.3s;
 }
 
-.contact-links a:hover{
-background:var(--blue);
+.contact-links a:hover {
+background:linear-gradient(90deg,#00c8ff,#a855f7);
+transform:translateY(-5px);
 }
 
-footer{
-background:#02040a;
+/* FOOTER */
+
+footer {
 text-align:center;
-padding:30px 15px;
-color:#78869e;
+padding:40px 20px;
+border-top:1px solid #ffffff12;
+background:#020208;
+}
+
+footer h2 {
+font-family:Orbitron,sans-serif;
+font-size:23px;
+background:linear-gradient(90deg,var(--blue),var(--pink));
+background-clip:text;
+-webkit-background-clip:text;
+color:transparent;
+}
+
+footer p {
 font-size:11px;
+color:#777;
+margin-top:15px;
 }
 
-@keyframes up{
-from{opacity:0;transform:translateY(40px)}
-to{opacity:1;transform:translateY(0)}
+/* FLOATING WHATSAPP */
+
+.whatsapp {
+position:fixed;
+right:22px;
+bottom:22px;
+width:58px;
+height:58px;
+display:grid;
+place-items:center;
+border-radius:50%;
+background:#00d084;
+color:#041b12;
+font-size:26px;
+font-weight:900;
+z-index:1500;
+box-shadow:0 0 25px #00d08488;
+transition:.3s;
 }
 
-@media(max-width:750px){
-nav{padding:18px 5%}
-nav ul{display:none}
-.about{grid-template-columns:1fr}
-section{padding:75px 6%}
-.hero h1{letter-spacing:-2px}
-.info{grid-template-columns:1fr 1fr}
-.vision-box{padding:25px}
+.whatsapp:hover {transform:scale(1.12);}
+
+/* REVEAL ANIMATIONS */
+
+.reveal {
+opacity:0;
+transform:translateY(40px);
+transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.visible {
+opacity:1;
+transform:translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:850px) {
+nav {padding:14px 18px;}
+.menu-btn {display:block;}
+
+nav ul {
+display:none;
+position:absolute;
+top:70px;
+left:0;
+width:100%;
+padding:25px;
+background:rgba(5,5,20,.97);
+border:1px solid var(--border);
+border-radius:18px;
+flex-direction:column;
+text-align:center;
+}
+
+nav ul.open {display:flex;}
+
+.about-grid {grid-template-columns:1fr;}
+.about-image img {height:400px;}
+}
+
+@media(max-width:600px) {
+section {padding:85px 6%;}
+.hero {min-height:95vh;}
+.hero p {font-size:13px;}
+.hero h1 {font-size:45px;}
+.gallery-grid {grid-template-columns:1fr;}
+.gallery-item {height:300px;}
+.info-grid {grid-template-columns:1fr 1fr;}
+.dream-box {padding:40px 20px;}
+.stat-card h3 {font-size:35px;}
+}
+
+@media(prefers-reduced-motion:reduce) {
+*,*::before,*::after {
+scroll-behavior:auto!important;
+animation:none!important;
+transition:none!important;
+}
+.reveal {opacity:1;transform:none;}
 }
 
 </style>
@@ -381,222 +754,517 @@ section{padding:75px 6%}
 
 <body>
 
+<div class="progress" id="progress"></div>
+
+<div class="ambient">
+<div class="orb one"></div>
+<div class="orb two"></div>
+<div class="orb three"></div>
+</div>
+
 <nav>
-<div class="logo">ISAAC JR ✦</div>
-<ul>
+<div class="logo">ISAAC✰JR</div>
+
+<ul id="navLinks">
+<li><a href="#home">HOME</a></li>
 <li><a href="#stats">STATS</a></li>
 <li><a href="#about">ABOUT</a></li>
+<li><a href="#skills">SKILLS</a></li>
 <li><a href="#gallery">GALLERY</a></li>
+<li><a href="#dream">VISION</a></li>
 <li><a href="#contact">CONTACT</a></li>
 </ul>
+
+<button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
 </nav>
 
-<header class="hero">
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="slider">
+<img src="photo1.jpg" class="slide active" alt="Isaac Jr football photograph">
+<img src="photo2.jpg" class="slide" alt="Isaac Jr football photograph">
+<img src="photo3.jpg" class="slide" alt="Isaac Jr football photograph">
+<img src="photo4.jpg" class="slide" alt="Isaac Jr football photograph">
+<img src="photo5.jpg" class="slide" alt="Isaac Jr football photograph">
+<img src="photo6.jpg" class="slide" alt="Isaac Jr football photograph">
+<img src="photo7.jpg" class="slide" alt="Isaac Jr football photograph">
+<img src="photo8.jpg" class="slide" alt="Isaac Jr football photograph">
+<img src="photo9.jpg" class="slide" alt="Isaac Jr football photograph">
+<img src="photo10.jpg" class="slide" alt="Isaac Jr football photograph">
+</div>
+
 <div class="hero-content">
 
-<div class="tag">GHANA 🇬🇭 | FOOTBALL TALENT</div>
+<div class="eyebrow">🇬🇭 GHANA • FOOTBALL • AMBITION</div>
 
-<h1>ISAAC JR</h1>
+<h1>ISAAC✰JR</h1>
 
-<h2>Dream Big. Play Bigger. ⚽</h2>
+<h2>Beyond Talent. Beyond Limits. ⚽</h2>
 
 <p>
-Young talented footballer from Ghana with a passion for excellence.
-Fast, creative, hardworking and determined to become a professional
-football player. Open to football trials, scouting and academy opportunities.
+Welcome to the official football portfolio of Isaac Jr.
+A young, ambitious footballer from Ghana with a passion
+for excellence, creativity and the beautiful game.
+Driven by discipline, courage and determination,
+every training session is another step towards greatness.
 </p>
 
-<div class="buttons">
-<a href="#contact" class="btn primary">CONTACT ME</a>
-<a href="#gallery" class="btn secondary">VIEW HIGHLIGHTS</a>
+<div class="hero-buttons">
+<a href="#about" class="btn primary">DISCOVER MY JOURNEY ↗</a>
+<a href="#gallery" class="btn secondary">EXPLORE MY WORLD</a>
 </div>
 
+<div class="scroll-down">SCROLL TO EXPLORE ↓</div>
+
 </div>
-</header>
+</section>
 
-<section class="stats" id="stats">
-<h2 class="heading">PLAYER <span>STATISTICS</span></h2>
+<!-- STATS -->
 
-<div class="grid">
+<section id="stats">
 
-<div class="stat">
+<div class="section-heading reveal">
+<small>NUMBERS & PERFORMANCE</small>
+<h2>PLAYER STATISTICS</h2>
+</div>
+
+<div class="stats-grid">
+
+<div class="glass stat-card reveal">
+<div class="stat-icon">⚽</div>
 <h3>21</h3>
 <p>MATCHES</p>
 </div>
 
-<div class="stat">
+<div class="glass stat-card reveal">
+<div class="stat-icon">🎯</div>
 <h3>10</h3>
 <p>GOALS</p>
 </div>
 
-<div class="stat">
+<div class="glass stat-card reveal">
+<div class="stat-icon">🤝</div>
 <h3>12</h3>
 <p>ASSISTS</p>
 </div>
 
-<div class="stat">
+<div class="glass stat-card reveal">
+<div class="stat-icon">🔥</div>
 <h3>13</h3>
 <p>AGE</p>
 </div>
 
-<div class="stat">
+<div class="glass stat-card reveal">
+<div class="stat-icon">⚡</div>
 <h3>RW</h3>
 <p>POSITION</p>
 </div>
 
 </div>
+
 </section>
 
-<section class="about" id="about">
+<!-- ABOUT -->
 
-<img src="about.jpg" alt="Isaac Jr football portrait">
+<section id="about">
 
-<div>
-<h2 class="heading">ABOUT <span>ME</span></h2>
+<div class="section-heading reveal">
+<small>THE PLAYER BEHIND THE NAME</small>
+<h2>MEET ISAAC JR</h2>
+</div>
+
+<div class="about-grid">
+
+<div class="about-image reveal">
+<img src="about.jpg" alt="Isaac Jr">
+</div>
+
+<div class="about-text reveal">
+
+<h3>A DREAM IN PROGRESS.</h3>
 
 <p>
-I am Isaac Jr, a dedicated football player from Ghana.
-My ambition is to play professional football at the highest level.
-I continuously work to improve my speed, technical ability,
-creativity and overall performance.
+My name is Isaac Jr, a young footballer from Ghana who dreams
+of reaching the highest level of professional football.
+Football is more than a sport to me. It is my passion,
+my motivation and the journey I am committed to pursuing.
 </p>
 
-<div class="info">
+<p>
+I enjoy taking on defenders, creating attacking opportunities,
+making intelligent runs and helping my team through hard work
+and creativity. I believe that talent becomes special when
+it is combined with discipline, consistency and the right mindset.
+</p>
 
-<div>
-<small>POSITION</small>
-<h4>Right Winger</h4>
-</div>
+<p>
+My ambition is to continue developing as a player,
+learn from experienced coaches, compete at higher levels
+and earn opportunities to showcase my abilities.
+</p>
 
-<div>
-<small>NATIONALITY</small>
-<h4>Ghana 🇬🇭</h4>
-</div>
+<div class="info-grid">
 
-<div>
-<small>STRONG FOOT</small>
-<h4>Left Foot</h4>
-</div>
-
-<div>
-<small>PLAYING STYLE</small>
-<h4>Fast & Creative</h4>
-</div>
+<div class="info"><span>FULL NAME</span><strong>Isaac Jr</strong></div>
+<div class="info"><span>NATIONALITY</span><strong>Ghana 🇬🇭</strong></div>
+<div class="info"><span>POSITION</span><strong>Right Winger</strong></div>
+<div class="info"><span>STRONG FOOT</span><strong>Left Foot</strong></div>
+<div class="info"><span>PLAYING STYLE</span><strong>Creative & Technical</strong></div>
+<div class="info"><span>AMBITION</span><strong>Professional Football</strong></div>
 
 </div>
 </div>
+</div>
+
 </section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+<div class="section-heading reveal">
+<small>ON THE PITCH</small>
+<h2>MY FOOTBALL DNA</h2>
+</div>
+
+<div class="skills-grid">
+
+<div class="glass skill-card reveal">
+<div class="skill-icon">⚡</div>
+<h3>Explosive Pace</h3>
+<p>Using acceleration and movement to create attacking opportunities and challenge defenders.</p>
+</div>
+
+<div class="glass skill-card reveal">
+<div class="skill-icon">🎮</div>
+<h3>Ball Control</h3>
+<p>Developing close control, confidence and the ability to operate in tight spaces.</p>
+</div>
+
+<div class="glass skill-card reveal">
+<div class="skill-icon">🎯</div>
+<h3>Finishing</h3>
+<p>Working on accuracy, composure and making the most of scoring opportunities.</p>
+</div>
+
+<div class="glass skill-card reveal">
+<div class="skill-icon">🪄</div>
+<h3>Dribbling</h3>
+<p>Using creativity, changes of direction and technical ability in one-on-one situations.</p>
+</div>
+
+<div class="glass skill-card reveal">
+<div class="skill-icon">🧠</div>
+<h3>Game Intelligence</h3>
+<p>Improving awareness, decision-making, positioning and understanding of the game.</p>
+</div>
+
+<div class="glass skill-card reveal">
+<div class="skill-icon">💪</div>
+<h3>Mental Strength</h3>
+<p>Building confidence, resilience, discipline and determination through football.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- DEVELOPMENT -->
+
+<section>
+
+<div class="section-heading reveal">
+<small>THE ROAD TO GREATNESS</small>
+<h2>PLAYER DEVELOPMENT</h2>
+</div>
+
+<div class="development-grid">
+
+<div class="glass development-card reveal">
+<div class="number">01</div>
+<h3>Technical Development</h3>
+<p>Continuously improving first touch, passing, dribbling, ball control and finishing.</p>
+</div>
+
+<div class="glass development-card reveal">
+<div class="number">02</div>
+<h3>Physical Development</h3>
+<p>Building speed, agility, coordination, balance and football fitness safely.</p>
+</div>
+
+<div class="glass development-card reveal">
+<div class="number">03</div>
+<h3>Tactical Development</h3>
+<p>Learning positioning, attacking movement, teamwork and decision-making.</p>
+</div>
+
+<div class="glass development-card reveal">
+<div class="number">04</div>
+<h3>Mental Development</h3>
+<p>Growing confidence, focus, patience, discipline and a winning mentality.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- JOURNEY -->
+
+<section>
+
+<div class="section-heading reveal">
+<small>MY PATH</small>
+<h2>THE JOURNEY AHEAD</h2>
+</div>
+
+<div class="timeline">
+
+<div class="glass timeline-item reveal">
+<h3>⚽ Build the Foundation</h3>
+<p>Improve technical abilities, develop consistency and become a more complete footballer.</p>
+</div>
+
+<div class="glass timeline-item reveal">
+<h3>🏆 Compete & Improve</h3>
+<p>Gain competitive experience, learn from every match and continue developing performance.</p>
+</div>
+
+<div class="glass timeline-item reveal">
+<h3>🌍 Explore Opportunities</h3>
+<p>Connect with football academies, coaches, scouts and development programmes.</p>
+</div>
+
+<div class="glass timeline-item reveal">
+<h3>⭐ Professional Ambition</h3>
+<p>Work towards the dream of becoming a professional footballer and competing at the highest level.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
 
 <section class="gallery" id="gallery">
 
-<h2 class="heading">FOOTBALL <span>GALLERY</span></h2>
+<div class="section-heading reveal">
+<small>CAPTURED MOMENTS</small>
+<h2>FOOTBALL GALLERY</h2>
+</div>
 
 <div class="gallery-grid">
-<img src="gallery1.jpg" alt="Football photo 1">
-<img src="gallery2.jpg" alt="Football photo 2">
-<img src="gallery3.jpg" alt="Football photo 3">
-<img src="gallery4.jpg" alt="Football photo 4">
+
+<div class="gallery-item reveal">
+<img src="gallery1.jpg" alt="Football moment">
+<span>THE GAME</span>
+</div>
+
+<div class="gallery-item reveal">
+<img src="gallery2.jpg" alt="Football action">
+<span>THE PASSION</span>
+</div>
+
+<div class="gallery-item reveal">
+<img src="gallery3.jpg" alt="Football training">
+<span>THE GRIND</span>
+</div>
+
+<div class="gallery-item reveal">
+<img src="gallery4.jpg" alt="Football journey">
+<span>THE JOURNEY</span>
+</div>
+
 </div>
 
 </section>
+
+<!-- DREAM -->
+
+<section class="dream" id="dream">
+
+<div class="section-heading reveal">
+<small>ONE DREAM. ONE MISSION.</small>
+<h2>MY VISION</h2>
+</div>
+
+<div class="glass dream-box reveal">
+
+<h3>THE WORLD IS THE GOAL. 🌍</h3>
+
+<p>
+I dream of becoming an outstanding professional footballer,
+representing my country with pride and competing on the biggest
+football stages in the world.
+
+I understand that success requires sacrifice, patience,
+dedication and continuous improvement.
+
+Every training session matters.
+Every challenge is an opportunity.
+Every setback is a lesson.
+
+I am still writing my story, and this is only the beginning.
+
+THE DREAM IS BIG. THE WORK NEVER STOPS.
+</p>
+
+</div>
+
+</section>
+
+<!-- OPPORTUNITIES -->
 
 <section>
-<h2 class="heading">PLAYER <span>HIGHLIGHTS</span></h2>
 
-<div class="highlights">
-
-<div class="highlight">
-<h3>⚡</h3>
-<p>EXPLOSIVE PACE</p>
+<div class="section-heading reveal">
+<small>LET'S BUILD THE FUTURE</small>
+<h2>FOOTBALL OPPORTUNITIES</h2>
 </div>
 
-<div class="highlight">
-<h3>🎯</h3>
-<p>CREATIVE PASSING</p>
+<div class="opportunity-grid">
+
+<div class="glass opportunity-card reveal">
+<div class="icon">🔍</div>
+<h3>Scouting</h3>
+<p>Open to opportunities to showcase my abilities to football scouts.</p>
 </div>
 
-<div class="highlight">
-<h3>🔥</h3>
-<p>1V1 DRIBBLING</p>
+<div class="glass opportunity-card reveal">
+<div class="icon">🏟️</div>
+<h3>Academy Trials</h3>
+<p>Interested in suitable football academy trials and player development opportunities.</p>
 </div>
 
-<div class="highlight">
-<h3>💪</h3>
-<p>STRONG MENTALITY</p>
+<div class="glass opportunity-card reveal">
+<div class="icon">🤝</div>
+<h3>Football Connections</h3>
+<p>Interested in connecting with coaches, football professionals and development programmes.</p>
+</div>
+
+<div class="glass opportunity-card reveal">
+<div class="icon">🌍</div>
+<h3>International Pathways</h3>
+<p>Open to legitimate opportunities to develop and compete internationally.</p>
 </div>
 
 </div>
+
 </section>
 
-<section class="vision">
-<h2 class="heading">DREAM & <span>VISION</span></h2>
+<!-- CONTACT -->
 
-<div class="vision-box">
-<p>
-My dream is to become one of the best football players in the world.
-I believe in hard work, discipline, consistency and dedication.
-Every training session brings me closer to my dream.
-My journey is just beginning!
-</p>
+<section id="contact">
+
+<div class="section-heading reveal">
+<small>GET IN TOUCH</small>
+<h2>LET'S CONNECT</h2>
 </div>
-</section>
 
-<section class="contact" id="contact">
+<div class="glass contact-box reveal">
 
-<h2 class="heading">LET'S <span>CONNECT</span></h2>
+<h2>THE NEXT CHAPTER STARTS HERE. ✨</h2>
 
 <p>
-Interested in football opportunities, scouting or collaborations?
-Get in touch through my official platforms.
+For football opportunities, academy enquiries, scouting,
+player development and professional communication,
+please get in touch.
 </p>
 
 <div class="contact-links">
 
 <a href="mailto:officialisaacjr@gmail.com">📧 EMAIL</a>
 
-<a href="https://instagram.com/official_isaacjr" target="_blank">📸 INSTAGRAM</a>
+<a href="https://instagram.com/official_isaacjr" target="_blank" rel="noopener noreferrer">📸 INSTAGRAM</a>
 
-<a href="https://tiktok.com/@official_isaacjr" target="_blank">🎵 TIKTOK</a>
+<a href="https://tiktok.com/@official_isaacjr" target="_blank" rel="noopener noreferrer">🎵 TIKTOK</a>
 
-<a href="https://youtube.com/@official_isaacjr" target="_blank">▶ YOUTUBE</a>
+<a href="https://youtube.com/@official_isaacjr" target="_blank" rel="noopener noreferrer">▶️ YOUTUBE</a>
 
 </div>
+
+</div>
+
 </section>
 
 <footer>
-© 2026 ISAAC JR | OFFICIAL FOOTBALL PORTFOLIO
-<br><br>
-DREAM BIG. WORK HARD. STAY READY.
+
+<h2>ISAAC✰JR</h2>
+
+<p>GHANA 🇬🇭 | FOOTBALL | PASSION | AMBITION</p>
+
+<p>© <span id="year"></span> ISAAC JR. ALL RIGHTS RESERVED.</p>
+
+<p>BEYOND TALENT. BEYOND LIMITS.</p>
+
 </footer>
 
+<a class="whatsapp"
+href="https://wa.me/"
+target="_blank"
+rel="noopener noreferrer"
+aria-label="WhatsApp contact">✆</a>
+
 <script>
-// Smooth scrolling
-document.querySelectorAll('a[href^="#"]').forEach(link=>{
-link.addEventListener('click',function(e){
-const target=document.querySelector(this.getAttribute('href'));
-if(target){
-e.preventDefault();
-target.scrollIntoView({behavior:'smooth'});
+
+/* HERO SLIDESHOW */
+
+const slides = document.querySelectorAll(".slide");
+let current = 0;
+
+if(slides.length > 1) {
+setInterval(() => {
+slides[current].classList.remove("active");
+current = (current + 1) % slides.length;
+slides[current].classList.add("active");
+}, 4500);
 }
+
+/* MOBILE MENU */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+navLinks.classList.toggle("open");
+menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+link.addEventListener("click", () => {
+navLinks.classList.remove("open");
+menuBtn.textContent = "☰";
 });
 });
 
-// Reveal animation
-const observer=new IntersectionObserver(entries=>{
-entries.forEach(entry=>{
-if(entry.isIntersecting){
-entry.target.style.opacity=1;
-entry.target.style.transform='translateY(0)';
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver(entries => {
+entries.forEach(entry => {
+if(entry.isIntersecting) {
+entry.target.classList.add("visible");
+observer.unobserve(entry.target);
 }
 });
-},{threshold:0.15});
+}, {threshold:0.12});
 
-document.querySelectorAll('.stat,.highlight,.gallery-grid img').forEach(el=>{
-el.style.opacity=0;
-el.style.transform='translateY(25px)';
-el.style.transition='all .7s ease';
+document.querySelectorAll(".reveal").forEach(el => {
 observer.observe(el);
 });
+
+/* SCROLL PROGRESS */
+
+window.addEventListener("scroll", () => {
+const total = document.documentElement.scrollHeight - window.innerHeight;
+const progress = total > 0 ? (window.scrollY / total) * 100 : 0;
+document.getElementById("progress").style.width = progress + "%";
+});
+
+/* AUTOMATIC YEAR */
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
 </script>
 
 </body>
