@@ -1,377 +1,1955 @@
-css
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050510">
+
+<title>ISAAC✰JR | Official Football Portfolio</title>
+
+<meta name="description" content="Discover Isaac Jr, a talented young footballer from Ghana. Explore his football profile, skills, statistics, gallery and ambitions.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Orbitron:wght@500;700;800;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
 /* =====================================
-   ISAAC JR — ULTRA PREMIUM EFFECTS
+   01. GLOBAL DESIGN
 ===================================== */
 
-/* 1. SUPER GLASSMORPHISM */
-
-.glass {
-    position: relative;
-    isolation: isolate;
-    background:
-        linear-gradient(
-            135deg,
-            rgba(255,255,255,.13),
-            rgba(255,255,255,.025) 60%,
-            rgba(0,200,255,.04)
-        );
-    backdrop-filter: blur(28px) saturate(160%);
-    -webkit-backdrop-filter: blur(28px) saturate(160%);
-    border: 1px solid rgba(255,255,255,.18);
-    box-shadow:
-        inset 0 1px 1px rgba(255,255,255,.2),
-        inset 0 -1px 1px rgba(255,255,255,.04),
-        0 20px 60px rgba(0,0,0,.35);
+:root {
+--blue:#00c8ff;
+--purple:#a855f7;
+--pink:#ff36b7;
+--green:#00f5a0;
+--orange:#ff8c32;
+--red:#ff405d;
+--white:#ffffff;
+--background:#050510;
+--glass:rgba(255,255,255,.055);
+--border:rgba(255,255,255,.15);
 }
 
-/* 2. HOLOGRAPHIC BORDER */
-
-.glass::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(
-        120deg,
-        #00c8ff,
-        #a855f7,
-        #ff36b7,
-        #ff8c32,
-        #00f5a0,
-        #00c8ff
-    );
-    background-size: 300% 300%;
-    animation: holoBorder 7s linear infinite;
-    pointer-events: none;
-    z-index: -1;
-    opacity: .45;
-    -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
+* {
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
 }
 
-@keyframes holoBorder {
-    to { background-position: 300% 50%; }
+body {
+font-family:Montserrat,sans-serif;
+background:
+radial-gradient(ellipse at 5% 10%,#1747a633,transparent 35%),
+radial-gradient(ellipse at 95% 30%,#a855f733,transparent 35%),
+radial-gradient(ellipse at 50% 95%,#00c8ff17,transparent 40%),
+var(--background);
+color:white;
+overflow-x:hidden;
 }
 
-/* 3. MULTICOLOUR NEON SHADOWS */
-
-.stat-card:nth-child(5n+1):hover {
-    box-shadow: 0 0 35px #00c8ff55;
+a {
+text-decoration:none;
+color:inherit;
 }
 
-.stat-card:nth-child(5n+2):hover {
-    box-shadow: 0 0 35px #a855f755;
+button {
+font-family:inherit;
 }
 
-.stat-card:nth-child(5n+3):hover {
-    box-shadow: 0 0 35px #ff36b755;
+::selection {
+background:#a855f7;
+color:white;
 }
 
-.stat-card:nth-child(5n+4):hover {
-    box-shadow: 0 0 35px #00f5a055;
+/* =====================================
+   02. BACKGROUND LIGHTS
+===================================== */
+
+.ambient {
+position:fixed;
+inset:0;
+overflow:hidden;
+pointer-events:none;
+z-index:-1;
 }
 
-.stat-card:nth-child(5n+5):hover {
-    box-shadow: 0 0 35px #ff8c3255;
+.orb {
+position:absolute;
+width:350px;
+height:350px;
+border-radius:50%;
+filter:blur(100px);
+opacity:.2;
+mix-blend-mode:screen;
+animation:orbFloat 15s infinite alternate ease-in-out;
 }
 
-/* 4. MOVING CARD SPOTLIGHT */
-
-.glass {
-    --mouse-x: 50%;
-    --mouse-y: 50%;
+.orb.one {
+background:var(--blue);
+top:5%;
+left:-150px;
 }
 
-.glass::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(
-        350px circle at var(--mouse-x) var(--mouse-y),
-        rgba(0,200,255,.18),
-        rgba(168,85,247,.07) 35%,
-        transparent 70%
-    );
-    opacity: 0;
-    transition: opacity .4s;
-    pointer-events: none;
+.orb.two {
+background:var(--pink);
+top:40%;
+right:-180px;
+animation-delay:3s;
 }
 
-.glass:hover::after {
-    opacity: 1;
+.orb.three {
+background:var(--purple);
+bottom:-180px;
+left:35%;
+animation-delay:5s;
 }
 
-/* 5. 3D CARD HOVER */
-
-.glass {
-    transform-style: preserve-3d;
-    transition:
-        transform .25s ease,
-        border-color .4s,
-        box-shadow .4s;
-    will-change: transform;
+@keyframes orbFloat {
+0% {transform:translate(0,0) scale(1);}
+50% {transform:translate(100px,-70px) scale(1.3);}
+100% {transform:translate(-50px,80px) scale(.9);}
 }
 
-.glass:hover {
-    border-color: rgba(0,200,255,.5);
+/* =====================================
+   03. SCROLL PROGRESS
+===================================== */
+
+.progress {
+position:fixed;
+top:0;
+left:0;
+width:0;
+height:4px;
+background:linear-gradient(
+90deg,
+#00c8ff,
+#a855f7,
+#ff36b7,
+#ff8c32,
+#00f5a0
+);
+box-shadow:0 0 15px #00c8ff;
+z-index:5000;
 }
 
-/* 6. SHIMMER BUTTONS */
+/* =====================================
+   04. NAVIGATION
+===================================== */
 
-.btn,
-.contact-links a {
-    position: relative;
-    overflow: hidden;
+nav {
+position:fixed;
+top:15px;
+left:4%;
+width:92%;
+padding:16px 25px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+background:rgba(5,8,25,.68);
+backdrop-filter:blur(30px) saturate(170%);
+-webkit-backdrop-filter:blur(30px) saturate(170%);
+border:1px solid var(--border);
+border-radius:20px;
+z-index:3000;
+box-shadow:
+0 10px 50px #0008,
+inset 0 1px rgba(255,255,255,.12);
 }
 
-.btn::before,
-.contact-links a::before {
-    content: "";
-    position: absolute;
-    top: -100%;
-    left: -100%;
-    width: 50%;
-    height: 300%;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255,255,255,.4),
-        transparent
-    );
-    transform: rotate(25deg);
-    transition: .7s;
+.logo {
+font-family:Orbitron,sans-serif;
+font-size:24px;
+font-weight:900;
+background:linear-gradient(90deg,#00c8ff,#a855f7,#ff36b7);
+background-clip:text;
+-webkit-background-clip:text;
+color:transparent;
 }
 
-.btn:hover::before,
-.contact-links a:hover::before {
-    left: 150%;
+nav ul {
+display:flex;
+list-style:none;
+gap:23px;
 }
 
-/* 7. FLOATING HERO LIGHTS */
+nav ul a {
+font-size:11px;
+font-weight:800;
+letter-spacing:1px;
+color:#d5d8ed;
+transition:.3s;
+}
+
+nav ul a:hover,
+nav ul a.active {
+color:var(--blue);
+text-shadow:0 0 15px var(--blue);
+}
+
+.menu-btn {
+display:none;
+background:#ffffff10;
+color:white;
+border:1px solid var(--border);
+padding:9px 13px;
+border-radius:10px;
+font-size:20px;
+cursor:pointer;
+}
+
+/* =====================================
+   05. HERO SECTION
+===================================== */
+
+.hero {
+min-height:100vh;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:140px 20px 80px;
+overflow:hidden;
+}
+
+.slider {
+position:absolute;
+inset:0;
+z-index:-2;
+background:#050510;
+}
+
+.slide {
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+object-fit:cover;
+object-position:center;
+opacity:0;
+transform:scale(1.05);
+transition:opacity 2s ease,transform 6s ease;
+}
+
+.slide.active {
+opacity:.42;
+transform:scale(1);
+}
+
+.hero::after {
+content:"";
+position:absolute;
+inset:0;
+z-index:-1;
+background:linear-gradient(
+0deg,
+#050510 0%,
+#050510c9 50%,
+#05051077 100%
+);
+}
 
 .hero::before {
-    content: "";
-    position: absolute;
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(
-        circle,
-        rgba(0,200,255,.15),
-        transparent 70%
-    );
-    top: 10%;
-    left: 50%;
-    transform: translateX(-50%);
-    animation: heroGlow 5s infinite alternate;
-    pointer-events: none;
+content:"";
+position:absolute;
+width:500px;
+height:500px;
+top:10%;
+left:50%;
+transform:translateX(-50%);
+background:radial-gradient(circle,#00c8ff25,transparent 70%);
+animation:heroGlow 5s infinite alternate;
+pointer-events:none;
 }
 
 @keyframes heroGlow {
-    to {
-        transform: translateX(-50%) scale(1.5);
-        opacity: .4;
-    }
+to {
+transform:translateX(-50%) scale(1.5);
+opacity:.4;
+}
 }
 
-/* 8. ANIMATED GRADIENT HEADINGS */
+.hero-content {
+max-width:1000px;
+animation:heroIn 1.5s ease;
+}
 
-.section-heading h2,
+@keyframes heroIn {
+from {opacity:0;transform:translateY(50px);}
+to {opacity:1;transform:translateY(0);}
+}
+
+.eyebrow {
+display:inline-block;
+padding:12px 22px;
+border:1px solid #00c8ff66;
+background:#00c8ff12;
+border-radius:50px;
+font-size:11px;
+letter-spacing:3px;
+color:var(--blue);
+font-weight:800;
+margin-bottom:30px;
+box-shadow:0 0 25px #00c8ff22;
+}
+
 .hero h1 {
-    background-size: 300% auto;
-    animation: textFlow 8s linear infinite;
+font-family:Orbitron,sans-serif;
+font-size:clamp(45px,10vw,110px);
+line-height:1.2;
+font-weight:900;
+background:linear-gradient(
+90deg,#fff,#00c8ff,#a855f7,#ff36b7,#fff
+);
+background-size:300% auto;
+background-clip:text;
+-webkit-background-clip:text;
+color:transparent;
+animation:gradientFlow 8s linear infinite;
 }
 
-@keyframes textFlow {
-    to { background-position: 300% center; }
+@keyframes gradientFlow {
+to {background-position:300% center;}
 }
 
-/* 9. GALLERY CINEMATIC EFFECT */
-
-.gallery-item {
-    isolation: isolate;
+.hero h2 {
+font-family:Caveat,cursive;
+font-size:clamp(28px,5vw,48px);
+margin:20px 0;
 }
 
-.gallery-item::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        0deg,
-        rgba(0,0,0,.8),
-        transparent 60%
-    );
-    pointer-events: none;
+.hero p {
+max-width:750px;
+margin:auto;
+color:#d1d5e9;
+line-height:2;
+font-size:15px;
 }
 
-.gallery-item img {
-    filter: saturate(.85);
+.hero-buttons {
+display:flex;
+justify-content:center;
+gap:18px;
+flex-wrap:wrap;
+margin-top:35px;
 }
 
-.gallery-item:hover img {
-    filter: saturate(1.4) brightness(1.1);
+.btn {
+position:relative;
+display:inline-block;
+padding:16px 30px;
+border-radius:50px;
+font-size:12px;
+font-weight:900;
+letter-spacing:1px;
+overflow:hidden;
+transition:.4s;
 }
 
-/* 10. GLASS NAVIGATION */
-
-nav {
-    background: rgba(5,8,25,.62);
-    backdrop-filter: blur(35px) saturate(180%);
-    -webkit-backdrop-filter: blur(35px) saturate(180%);
-    border: 1px solid rgba(255,255,255,.17);
-    box-shadow:
-        0 10px 50px #0008,
-        inset 0 1px rgba(255,255,255,.12);
+.primary {
+background:linear-gradient(110deg,#00c8ff,#7955ff,#e637bb);
+box-shadow:0 0 30px #00c8ff55;
 }
 
-/* 11. NEON SECTION DIVIDERS */
+.secondary {
+border:1px solid #ffffff55;
+background:#ffffff0b;
+backdrop-filter:blur(15px);
+}
+
+.btn:hover {
+transform:translateY(-6px) scale(1.04);
+box-shadow:0 0 35px #a855f777;
+}
+
+.btn::before {
+content:"";
+position:absolute;
+top:-100%;
+left:-100%;
+width:50%;
+height:300%;
+background:linear-gradient(
+90deg,transparent,#ffffff66,transparent
+);
+transform:rotate(25deg);
+transition:.7s;
+}
+
+.btn:hover::before {
+left:150%;
+}
+
+.scroll-down {
+margin-top:60px;
+color:#aaa;
+font-size:10px;
+letter-spacing:3px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce {
+50% {transform:translateY(10px);}
+}
+
+/* =====================================
+   06. GENERAL SECTIONS
+===================================== */
 
 section {
-    position: relative;
+padding:110px 8%;
+position:relative;
 }
 
 section:not(.hero)::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 15%;
-    width: 70%;
-    height: 1px;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #00c8ff88,
-        #a855f788,
-        #ff36b788,
-        transparent
-    );
-    box-shadow: 0 0 12px #00c8ff55;
+content:"";
+position:absolute;
+top:0;
+left:15%;
+width:70%;
+height:1px;
+background:linear-gradient(
+90deg,
+transparent,
+#00c8ff88,
+#a855f788,
+#ff36b788,
+transparent
+);
+box-shadow:0 0 12px #00c8ff55;
 }
 
-/* 12. FLOATING ORB ANIMATION */
-
-.orb {
-    mix-blend-mode: screen;
-    animation: floatOrb 16s ease-in-out infinite alternate;
+.section-heading {
+text-align:center;
+margin-bottom:65px;
 }
 
-@keyframes floatOrb {
-    0% {
-        transform: translate(0,0) scale(1);
-    }
-    50% {
-        transform: translate(80px,-70px) scale(1.3);
-    }
-    100% {
-        transform: translate(-50px,80px) scale(.9);
-    }
+.section-heading small {
+color:var(--blue);
+font-weight:900;
+letter-spacing:4px;
+font-size:11px;
 }
 
-/* 13. SCROLLING GLOW PROGRESS */
-
-.progress {
-    height: 4px;
-    background: linear-gradient(
-        90deg,
-        #00c8ff,
-        #a855f7,
-        #ff36b7,
-        #ff8c32,
-        #00f5a0
-    );
-    box-shadow:
-        0 0 10px #00c8ff,
-        0 0 20px #a855f7;
+.section-heading h2 {
+font-family:Orbitron,sans-serif;
+font-size:clamp(28px,5vw,55px);
+margin-top:15px;
+background:linear-gradient(
+90deg,#fff,#00c8ff,#a855f7,#ff36b7
+);
+background-size:300% auto;
+background-clip:text;
+-webkit-background-clip:text;
+color:transparent;
+animation:gradientFlow 8s linear infinite;
 }
 
-/* 14. PREMIUM IMAGE FRAMES */
+/* =====================================
+   07. ULTRA GLASSMORPHISM
+===================================== */
+
+.glass {
+position:relative;
+isolation:isolate;
+background:linear-gradient(
+135deg,
+rgba(255,255,255,.12),
+rgba(255,255,255,.025) 65%,
+rgba(0,200,255,.04)
+);
+backdrop-filter:blur(28px) saturate(160%);
+-webkit-backdrop-filter:blur(28px) saturate(160%);
+border:1px solid rgba(255,255,255,.17);
+border-radius:25px;
+box-shadow:
+inset 0 1px 1px rgba(255,255,255,.2),
+inset 0 -1px 1px rgba(255,255,255,.04),
+0 20px 60px rgba(0,0,0,.35);
+overflow:hidden;
+transition:box-shadow .4s,border-color .4s;
+}
+
+.glass::before {
+content:"";
+position:absolute;
+inset:0;
+border-radius:inherit;
+padding:1px;
+background:linear-gradient(
+120deg,
+#00c8ff,
+#a855f7,
+#ff36b7,
+#ff8c32,
+#00f5a0,
+#00c8ff
+);
+background-size:300% 300%;
+animation:holoBorder 8s linear infinite;
+pointer-events:none;
+opacity:.35;
+z-index:2;
+-webkit-mask:
+linear-gradient(#fff 0 0) content-box,
+linear-gradient(#fff 0 0);
+-webkit-mask-composite:xor;
+mask-composite:exclude;
+}
+
+@keyframes holoBorder {
+to {background-position:300% 50%;}
+}
+
+.glass::after {
+content:"";
+position:absolute;
+inset:0;
+border-radius:inherit;
+background:radial-gradient(
+350px circle at var(--mouse-x,50%) var(--mouse-y,50%),
+rgba(0,200,255,.2),
+rgba(168,85,247,.07) 35%,
+transparent 70%
+);
+opacity:0;
+transition:opacity .4s;
+pointer-events:none;
+z-index:1;
+}
+
+.glass:hover::after {
+opacity:1;
+}
+
+.glass:hover {
+border-color:#00c8ff88;
+box-shadow:0 15px 55px #00c8ff20;
+}
+
+/* =====================================
+   08. PLAYER STATISTICS
+===================================== */
+
+.stats-grid {
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+gap:22px;
+}
+
+.stat-card {
+padding:35px 20px;
+text-align:center;
+}
+
+.stat-icon {
+font-size:27px;
+margin-bottom:15px;
+}
+
+.stat-card h3 {
+font-family:Orbitron,sans-serif;
+font-size:42px;
+background:linear-gradient(90deg,#00c8ff,#a855f7,#ff36b7);
+background-clip:text;
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.stat-card p {
+font-size:11px;
+color:#aaa;
+font-weight:800;
+margin-top:12px;
+letter-spacing:2px;
+}
+
+.stat-card:nth-child(5n+1):hover {
+box-shadow:0 0 35px #00c8ff55;
+}
+.stat-card:nth-child(5n+2):hover {
+box-shadow:0 0 35px #a855f755;
+}
+.stat-card:nth-child(5n+3):hover {
+box-shadow:0 0 35px #ff36b755;
+}
+.stat-card:nth-child(5n+4):hover {
+box-shadow:0 0 35px #00f5a055;
+}
+.stat-card:nth-child(5n+5):hover {
+box-shadow:0 0 35px #ff8c3255;
+}
+
+/* =====================================
+   09. ABOUT
+===================================== */
+
+.about-grid {
+display:grid;
+grid-template-columns:1fr 1.2fr;
+gap:50px;
+align-items:center;
+}
+
+.about-image {
+position:relative;
+}
 
 .about-image img {
-    border: 1px solid rgba(255,255,255,.2);
-    box-shadow:
-        0 0 20px #00c8ff22,
-        0 0 50px #a855f733,
-        0 25px 60px #0009;
-    transition: .6s;
+width:100%;
+height:550px;
+object-fit:cover;
+border-radius:30px;
+border:1px solid #00c8ff55;
+box-shadow:
+0 0 20px #00c8ff22,
+0 0 50px #a855f733,
+0 25px 60px #0009;
+transition:.6s;
 }
 
 .about-image:hover img {
-    transform: scale(1.025);
-    box-shadow:
-        0 0 30px #00c8ff66,
-        0 0 70px #a855f755;
+transform:scale(1.025);
+box-shadow:0 0 50px #00c8ff66;
 }
 
-/* 15. PREMIUM CONTACT GLOW */
+.about-image::before {
+content:"";
+position:absolute;
+inset:-7px;
+border:2px solid transparent;
+border-top-color:var(--blue);
+border-bottom-color:var(--pink);
+border-radius:35px;
+pointer-events:none;
+}
+
+.about-text h3 {
+font-family:Orbitron,sans-serif;
+font-size:27px;
+margin-bottom:20px;
+}
+
+.about-text p {
+color:#c7c9d9;
+line-height:2;
+font-size:14px;
+margin-bottom:20px;
+}
+
+.info-grid {
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+margin-top:25px;
+}
+
+.info {
+padding:20px;
+border-radius:17px;
+background:#ffffff09;
+border:1px solid #ffffff13;
+transition:.3s;
+}
+
+.info:hover {
+background:#00c8ff12;
+border-color:#00c8ff66;
+transform:translateY(-4px);
+}
+
+.info span {
+display:block;
+font-size:10px;
+color:#8c91a9;
+margin-bottom:9px;
+letter-spacing:2px;
+font-weight:800;
+}
+
+.info strong {
+font-size:12px;
+}
+
+/* =====================================
+   10. FOOTBALL SKILLS
+===================================== */
+
+.skills-grid {
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.skill-card {
+padding:30px;
+}
+
+.skill-icon {
+font-size:32px;
+margin-bottom:20px;
+}
+
+.skill-card h3 {
+font-size:17px;
+margin-bottom:12px;
+}
+
+.skill-card p {
+font-size:12px;
+color:#aaa;
+line-height:1.9;
+}
+
+/* =====================================
+   11. DEVELOPMENT
+===================================== */
+
+.development-grid {
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.development-card {
+padding:30px;
+}
+
+.development-card .number {
+font-family:Orbitron,sans-serif;
+font-size:36px;
+color:var(--blue);
+}
+
+.development-card h3 {
+font-size:16px;
+margin:15px 0;
+}
+
+.development-card p {
+font-size:12px;
+line-height:1.9;
+color:#aaa;
+}
+
+/* =====================================
+   12. FOOTBALL JOURNEY
+===================================== */
+
+.timeline {
+max-width:850px;
+margin:auto;
+border-left:2px solid #a855f766;
+padding-left:35px;
+}
+
+.timeline-item {
+padding:28px;
+margin-bottom:25px;
+}
+
+.timeline-item h3 {
+margin-bottom:12px;
+}
+
+.timeline-item p {
+color:#aaa;
+line-height:1.9;
+font-size:13px;
+}
+
+/* =====================================
+   13. GALLERY
+===================================== */
+
+.gallery-grid {
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.gallery-item {
+height:350px;
+overflow:hidden;
+border-radius:25px;
+position:relative;
+border:1px solid var(--border);
+isolation:isolate;
+}
+
+.gallery-item img {
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.7s;
+filter:saturate(.85);
+}
+
+.gallery-item:hover img {
+transform:scale(1.1);
+filter:saturate(1.4) brightness(1.1);
+}
+
+.gallery-item::after {
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(
+0deg,rgba(0,0,0,.8),transparent 60%
+);
+pointer-events:none;
+}
+
+.gallery-item span {
+position:absolute;
+bottom:20px;
+left:20px;
+padding:12px 18px;
+border-radius:30px;
+background:#050510bb;
+backdrop-filter:blur(15px);
+font-size:11px;
+font-weight:800;
+z-index:2;
+}
+
+/* =====================================
+   14. DREAM
+===================================== */
+
+.dream-box {
+max-width:950px;
+margin:auto;
+padding:60px 35px;
+text-align:center;
+}
+
+.dream-box h3 {
+font-family:Orbitron,sans-serif;
+font-size:clamp(22px,4vw,32px);
+margin-bottom:25px;
+}
+
+.dream-box p {
+color:#c8c9dc;
+line-height:2.2;
+font-size:14px;
+}
+
+/* =====================================
+   15. OPPORTUNITIES
+===================================== */
+
+.opportunity-grid {
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.opportunity-card {
+padding:30px;
+text-align:center;
+}
+
+.opportunity-card .icon {
+font-size:35px;
+}
+
+.opportunity-card h3 {
+margin:18px 0 12px;
+}
+
+.opportunity-card p {
+font-size:12px;
+color:#aaa;
+line-height:1.9;
+}
+
+/* =====================================
+   16. CONTACT
+===================================== */
 
 .contact-box {
-    box-shadow:
-        0 0 30px #00c8ff12,
-        0 0 70px #a855f722,
-        inset 0 0 40px #ffffff05;
+max-width:900px;
+margin:auto;
+padding:55px 30px;
+text-align:center;
+box-shadow:
+0 0 30px #00c8ff12,
+0 0 70px #a855f722,
+inset 0 0 40px #ffffff05;
+}
+
+.contact-box h2 {
+font-family:Orbitron,sans-serif;
+font-size:clamp(20px,4vw,30px);
+}
+
+.contact-box p {
+color:#aaa;
+line-height:2;
+font-size:14px;
+margin:20px auto 30px;
+max-width:600px;
+}
+
+.contact-links {
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:15px;
+}
+
+.contact-links a {
+position:relative;
+overflow:hidden;
+padding:15px 22px;
+border-radius:40px;
+background:#ffffff0b;
+border:1px solid var(--border);
+font-size:11px;
+font-weight:800;
+transition:.3s;
 }
 
 .contact-links a:hover {
-    box-shadow: 0 0 25px #a855f766;
+background:linear-gradient(90deg,#00c8ff,#a855f7);
+transform:translateY(-5px);
+box-shadow:0 0 25px #a855f766;
 }
 
-/* 16. GLASS REFLECTION */
+/* =====================================
+   17. FOOTER
+===================================== */
+
+footer {
+text-align:center;
+padding:45px 20px;
+border-top:1px solid #ffffff12;
+background:#020208;
+}
+
+footer h2 {
+font-family:Orbitron,sans-serif;
+font-size:25px;
+background:linear-gradient(90deg,var(--blue),var(--pink));
+background-clip:text;
+-webkit-background-clip:text;
+color:transparent;
+}
+
+footer p {
+font-size:11px;
+color:#777;
+margin-top:15px;
+line-height:1.8;
+}
+
+/* =====================================
+   18. FLOATING CONTACT
+===================================== */
+
+.whatsapp {
+position:fixed;
+right:22px;
+bottom:22px;
+width:58px;
+height:58px;
+display:grid;
+place-items:center;
+border-radius:50%;
+background:#00d084;
+color:#041b12;
+font-size:25px;
+font-weight:900;
+z-index:2500;
+box-shadow:0 0 25px #00d08488;
+transition:.3s;
+animation:whatsappPulse 2.5s infinite;
+}
+
+.whatsapp:hover {
+transform:scale(1.12);
+}
+
+@keyframes whatsappPulse {
+0%,100% {box-shadow:0 0 15px #00d08488;}
+50% {box-shadow:0 0 30px #00d084,0 0 55px #00d08466;}
+}
+
+/* =====================================
+   19. REVEAL ANIMATION
+===================================== */
+
+.reveal {
+opacity:0;
+transform:translateY(40px) scale(.97);
+transition:
+opacity .8s ease,
+transform .8s cubic-bezier(.2,.8,.2,1);
+}
+
+.reveal.visible {
+opacity:1;
+transform:translateY(0) scale(1);
+}
+
+/* =====================================
+   20. MOBILE RESPONSIVENESS
+===================================== */
+
+@media(max-width:850px) {
+
+nav {
+padding:14px 18px;
+}
+
+.menu-btn {
+display:block;
+}
+
+nav ul {
+display:none;
+position:absolute;
+top:70px;
+left:0;
+width:100%;
+padding:25px;
+background:rgba(5,5,20,.97);
+backdrop-filter:blur(25px);
+border:1px solid var(--border);
+border-radius:18px;
+flex-direction:column;
+text-align:center;
+}
+
+nav ul.open {
+display:flex;
+}
+
+.about-grid {
+grid-template-columns:1fr;
+}
+
+.about-image img {
+height:400px;
+}
+
+}
+
+@media(max-width:600px) {
+
+section {
+padding:85px 6%;
+}
+
+.hero {
+min-height:95vh;
+}
+
+.hero h1 {
+font-size:45px;
+}
+
+.hero p {
+font-size:13px;
+}
+
+.gallery-grid {
+grid-template-columns:1fr;
+}
+
+.gallery-item {
+height:300px;
+}
+
+.info-grid {
+grid-template-columns:1fr 1fr;
+}
+
+.dream-box {
+padding:40px 20px;
+}
+
+.stat-card h3 {
+font-size:35px;
+}
+
+.logo {
+font-size:19px;
+}
+
+}
+
+@media(hover:hover) and (pointer:fine) {
 
 .stat-card,
 .skill-card,
 .development-card,
 .opportunity-card {
-    overflow: hidden;
+transform-style:preserve-3d;
+will-change:transform;
 }
 
-.stat-card::before,
-.skill-card::before,
-.development-card::before,
-.opportunity-card::before {
-    pointer-events: none;
 }
 
-/* 17. SCROLL REVEAL */
+@media(prefers-reduced-motion:reduce) {
+
+*,*::before,*::after {
+scroll-behavior:auto!important;
+animation:none!important;
+transition:none!important;
+}
 
 .reveal {
-    opacity: 0;
-    transform: translateY(45px) scale(.97);
-    transition:
-        opacity .9s ease,
-        transform .9s cubic-bezier(.2,.8,.2,1);
+opacity:1;
+transform:none;
 }
 
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0) scale(1);
 }
 
-/* 18. FLOATING WHATSAPP GLOW */
+</style>
+</head>
 
-.whatsapp {
-    animation: whatsappPulse 2.5s infinite;
+<body>
+
+<!-- BACKGROUND -->
+
+<div class="ambient">
+<div class="orb one"></div>
+<div class="orb two"></div>
+<div class="orb three"></div>
+</div>
+
+<div class="progress" id="progress"></div>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+<div class="logo">ISAAC✰JR</div>
+
+<ul id="navLinks">
+<li><a href="#home" class="active">HOME</a></li>
+<li><a href="#stats">STATS</a></li>
+<li><a href="#about">ABOUT</a></li>
+<li><a href="#skills">SKILLS</a></li>
+<li><a href="#gallery">GALLERY</a></li>
+<li><a href="#dream">VISION</a></li>
+<li><a href="#contact">CONTACT</a></li>
+</ul>
+
+<button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="slider">
+
+<img src="photo1.jpg" class="slide active" alt="Isaac Jr football photo">
+<img src="photo2.jpg" class="slide" alt="Isaac Jr football photo">
+<img src="photo3.jpg" class="slide" alt="Isaac Jr football photo">
+<img src="photo4.jpg" class="slide" alt="Isaac Jr football photo">
+<img src="photo5.jpg" class="slide" alt="Isaac Jr football photo">
+<img src="photo6.jpg" class="slide" alt="Isaac Jr football photo">
+<img src="photo7.jpg" class="slide" alt="Isaac Jr football photo">
+<img src="photo8.jpg" class="slide" alt="Isaac Jr football photo">
+<img src="photo9.jpg" class="slide" alt="Isaac Jr football photo">
+<img src="photo10.jpg" class="slide" alt="Isaac Jr football photo">
+
+</div>
+
+<div class="hero-content">
+
+<div class="eyebrow">🇬🇭 GHANA • FOOTBALL • AMBITION</div>
+
+<h1>ISAAC✰JR</h1>
+
+<h2>Beyond Talent. Beyond Limits. ⚽</h2>
+
+<p>
+Welcome to the official football portfolio of Isaac Jr.
+A young, ambitious footballer from Ghana with a passion
+for excellence, creativity and the beautiful game.
+Driven by discipline, courage and determination,
+every training session is another step towards greatness.
+</p>
+
+<div class="hero-buttons">
+<a href="#about" class="btn primary">DISCOVER MY JOURNEY ↗</a>
+<a href="#gallery" class="btn secondary">EXPLORE MY WORLD</a>
+</div>
+
+<div class="scroll-down">SCROLL TO EXPLORE ↓</div>
+
+</div>
+
+</section>
+
+<!-- STATISTICS -->
+
+<section id="stats">
+
+<div class="section-heading reveal">
+<small>NUMBERS & PERFORMANCE</small>
+<h2>PLAYER STATISTICS</h2>
+</div>
+
+<div class="stats-grid">
+
+<div class="glass stat-card reveal">
+<div class="stat-icon">⚽</div>
+<h3>21</h3>
+<p>MATCHES</p>
+</div>
+
+<div class="glass stat-card reveal">
+<div class="stat-icon">🎯</div>
+<h3>10</h3>
+<p>GOALS</p>
+</div>
+
+<div class="glass stat-card reveal">
+<div class="stat-icon">🤝</div>
+<h3>12</h3>
+<p>ASSISTS</p>
+</div>
+
+<div class="glass stat-card reveal">
+<div class="stat-icon">🔥</div>
+<h3>13</h3>
+<p>AGE</p>
+</div>
+
+<div class="glass stat-card reveal">
+<div class="stat-icon">⚡</div>
+<h3>RW</h3>
+<p>POSITION</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="section-heading reveal">
+<small>THE PLAYER BEHIND THE NAME</small>
+<h2>MEET ISAAC JR</h2>
+</div>
+
+<div class="about-grid">
+
+<div class="about-image reveal">
+<img src="about.jpg" alt="Isaac Jr">
+</div>
+
+<div class="about-text reveal">
+
+<h3>A DREAM IN PROGRESS.</h3>
+
+<p>
+My name is Isaac Jr, a young footballer from Ghana who dreams
+of reaching the highest level of professional football.
+Football is more than a sport to me. It is my passion,
+my motivation and the journey I am committed to pursuing.
+</p>
+
+<p>
+I enjoy taking on defenders, creating attacking opportunities,
+making intelligent runs and helping my team through hard work
+and creativity. I believe that talent becomes special when
+combined with discipline, consistency and the right mindset.
+</p>
+
+<p>
+My ambition is to continue developing as a player,
+learn from experienced coaches, compete at higher levels
+and earn opportunities to showcase my abilities.
+</p>
+
+<div class="info-grid">
+
+<div class="info">
+<span>FULL NAME</span>
+<strong>Isaac Jr</strong>
+</div>
+
+<div class="info">
+<span>NATIONALITY</span>
+<strong>Ghana 🇬🇭</strong>
+</div>
+
+<div class="info">
+<span>POSITION</span>
+<strong>Right Winger</strong>
+</div>
+
+<div class="info">
+<span>STRONG FOOT</span>
+<strong>Left Foot</strong>
+</div>
+
+<div class="info">
+<span>PLAYING STYLE</span>
+<strong>Creative & Technical</strong>
+</div>
+
+<div class="info">
+<span>AMBITION</span>
+<strong>Professional Football</strong>
+</div>
+
+</div>
+
+</div>
+</div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+<div class="section-heading reveal">
+<small>ON THE PITCH</small>
+<h2>MY FOOTBALL DNA</h2>
+</div>
+
+<div class="skills-grid">
+
+<div class="glass skill-card reveal">
+<div class="skill-icon">⚡</div>
+<h3>Explosive Pace</h3>
+<p>Using acceleration and movement to create attacking opportunities and challenge defenders.</p>
+</div>
+
+<div class="glass skill-card reveal">
+<div class="skill-icon">🎮</div>
+<h3>Ball Control</h3>
+<p>Developing close control, confidence and the ability to operate in tight spaces.</p>
+</div>
+
+<div class="glass skill-card reveal">
+<div class="skill-icon">🎯</div>
+<h3>Finishing</h3>
+<p>Working on accuracy, composure and making the most of scoring opportunities.</p>
+</div>
+
+<div class="glass skill-card reveal">
+<div class="skill-icon">🪄</div>
+<h3>Dribbling</h3>
+<p>Using creativity, changes of direction and technical ability in one-on-one situations.</p>
+</div>
+
+<div class="glass skill-card reveal">
+<div class="skill-icon">🧠</div>
+<h3>Game Intelligence</h3>
+<p>Improving awareness, decision-making, positioning and understanding of the game.</p>
+</div>
+
+<div class="glass skill-card reveal">
+<div class="skill-icon">💪</div>
+<h3>Mental Strength</h3>
+<p>Building confidence, resilience, discipline and determination through football.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- DEVELOPMENT -->
+
+<section>
+
+<div class="section-heading reveal">
+<small>THE ROAD TO GREATNESS</small>
+<h2>PLAYER DEVELOPMENT</h2>
+</div>
+
+<div class="development-grid">
+
+<div class="glass development-card reveal">
+<div class="number">01</div>
+<h3>Technical Development</h3>
+<p>Continuously improving first touch, passing, dribbling, ball control and finishing.</p>
+</div>
+
+<div class="glass development-card reveal">
+<div class="number">02</div>
+<h3>Physical Development</h3>
+<p>Building speed, agility, coordination, balance and football fitness safely.</p>
+</div>
+
+<div class="glass development-card reveal">
+<div class="number">03</div>
+<h3>Tactical Development</h3>
+<p>Learning positioning, attacking movement, teamwork and decision-making.</p>
+</div>
+
+<div class="glass development-card reveal">
+<div class="number">04</div>
+<h3>Mental Development</h3>
+<p>Growing confidence, focus, patience, discipline and determination.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- JOURNEY -->
+
+<section>
+
+<div class="section-heading reveal">
+<small>MY PATH</small>
+<h2>THE JOURNEY AHEAD</h2>
+</div>
+
+<div class="timeline">
+
+<div class="glass timeline-item reveal">
+<h3>⚽ Build the Foundation</h3>
+<p>Improve technical abilities, develop consistency and become a more complete footballer.</p>
+</div>
+
+<div class="glass timeline-item reveal">
+<h3>🏆 Compete & Improve</h3>
+<p>Gain competitive experience, learn from every match and continue developing.</p>
+</div>
+
+<div class="glass timeline-item reveal">
+<h3>🌍 Explore Opportunities</h3>
+<p>Connect with football academies, coaches, scouts and development programmes.</p>
+</div>
+
+<div class="glass timeline-item reveal">
+<h3>⭐ Professional Ambition</h3>
+<p>Work towards becoming a professional footballer and competing at the highest level.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+<div class="section-heading reveal">
+<small>CAPTURED MOMENTS</small>
+<h2>FOOTBALL GALLERY</h2>
+</div>
+
+<div class="gallery-grid">
+
+<div class="gallery-item reveal">
+<img src="gallery1.jpg" alt="Football moment">
+<span>THE GAME</span>
+</div>
+
+<div class="gallery-item reveal">
+<img src="gallery2.jpg" alt="Football action">
+<span>THE PASSION</span>
+</div>
+
+<div class="gallery-item reveal">
+<img src="gallery3.jpg" alt="Football training">
+<span>THE GRIND</span>
+</div>
+
+<div class="gallery-item reveal">
+<img src="gallery4.jpg" alt="Football journey">
+<span>THE JOURNEY</span>
+</div>
+
+</div>
+
+</section>
+
+<!-- DREAM -->
+
+<section id="dream">
+
+<div class="section-heading reveal">
+<small>ONE DREAM. ONE MISSION.</small>
+<h2>MY VISION</h2>
+</div>
+
+<div class="glass dream-box reveal">
+
+<h3>THE WORLD IS THE GOAL. 🌍</h3>
+
+<p>
+I dream of becoming an outstanding professional footballer,
+representing my country with pride and competing on the biggest
+football stages in the world.
+
+I understand that success requires sacrifice, patience,
+dedication and continuous improvement.
+
+Every training session matters.
+Every challenge is an opportunity.
+Every setback is a lesson.
+
+I am still writing my story, and this is only the beginning.
+
+THE DREAM IS BIG. THE WORK NEVER STOPS.
+</p>
+
+</div>
+
+</section>
+
+<!-- OPPORTUNITIES -->
+
+<section>
+
+<div class="section-heading reveal">
+<small>LET'S BUILD THE FUTURE</small>
+<h2>FOOTBALL OPPORTUNITIES</h2>
+</div>
+
+<div class="opportunity-grid">
+
+<div class="glass opportunity-card reveal">
+<div class="icon">🔍</div>
+<h3>Scouting</h3>
+<p>Open to opportunities to showcase my abilities to football scouts.</p>
+</div>
+
+<div class="glass opportunity-card reveal">
+<div class="icon">🏟️</div>
+<h3>Academy Trials</h3>
+<p>Interested in suitable football academy trials and player development opportunities.</p>
+</div>
+
+<div class="glass opportunity-card reveal">
+<div class="icon">🤝</div>
+<h3>Football Connections</h3>
+<p>Interested in connecting with coaches, football professionals and development programmes.</p>
+</div>
+
+<div class="glass opportunity-card reveal">
+<div class="icon">🌍</div>
+<h3>International Pathways</h3>
+<p>Open to legitimate opportunities to develop and compete internationally.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="section-heading reveal">
+<small>GET IN TOUCH</small>
+<h2>LET'S CONNECT</h2>
+</div>
+
+<div class="glass contact-box reveal">
+
+<h2>THE NEXT CHAPTER STARTS HERE. ✨</h2>
+
+<p>
+For football opportunities, academy enquiries, scouting,
+player development and professional communication,
+please get in touch.
+</p>
+
+<div class="contact-links">
+
+<a href="mailto:officialisaacjr@gmail.com">📧 EMAIL</a>
+
+<a href="https://instagram.com/official_isaacjr" target="_blank" rel="noopener noreferrer">📸 INSTAGRAM</a>
+
+<a href="https://tiktok.com/@official_isaacjr" target="_blank" rel="noopener noreferrer">🎵 TIKTOK</a>
+
+<a href="https://youtube.com/@official_isaacjr" target="_blank" rel="noopener noreferrer">▶️ YOUTUBE</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>ISAAC✰JR</h2>
+
+<p>GHANA 🇬🇭 | FOOTBALL | PASSION | AMBITION</p>
+
+<p>© <span id="year"></span> ISAAC JR. ALL RIGHTS RESERVED.</p>
+
+<p>BEYOND TALENT. BEYOND LIMITS.</p>
+
+</footer>
+
+<a class="whatsapp"
+href="mailto:officialisaacjr@gmail.com"
+aria-label="Contact Isaac Jr by email">✉</a>
+
+<script>
+
+/* =====================================
+   01. HERO SLIDESHOW
+===================================== */
+
+const slides = document.querySelectorAll(".slide");
+let current = 0;
+
+if(slides.length > 1) {
+
+setInterval(() => {
+
+slides[current].classList.remove("active");
+
+current = (current + 1) % slides.length;
+
+slides[current].classList.add("active");
+
+},4500);
+
 }
 
-@keyframes whatsappPulse {
-    0%,100% {
-        box-shadow: 0 0 15px #00d08488;
-    }
-    50% {
-        box-shadow:
-            0 0 30px #00d084,
-            0 0 55px #00d08466;
-    }
+/* =====================================
+   02. MOBILE NAVIGATION
+===================================== */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",() => {
+
+navLinks.classList.toggle("open");
+
+menuBtn.textContent =
+navLinks.classList.contains("open") ? "✕" : "☰";
+
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+
+link.addEventListener("click",() => {
+
+navLinks.classList.remove("open");
+menuBtn.textContent = "☰";
+
+});
+
+});
+
+/* =====================================
+   03. SCROLL REVEAL
+===================================== */
+
+const revealObserver = new IntersectionObserver(entries => {
+
+entries.forEach(entry => {
+
+if(entry.isIntersecting) {
+
+entry.target.classList.add("visible");
+
+revealObserver.unobserve(entry.target);
+
 }
 
-/* 19. REDUCED MOTION */
+});
 
-@media (prefers-reduced-motion: reduce) {
-    *,*::before,*::after {
-        animation: none !important;
-        transition: none !important;
-    }
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el => {
+
+revealObserver.observe(el);
+
+});
+
+/* =====================================
+   04. SCROLL PROGRESS
+===================================== */
+
+window.addEventListener("scroll",() => {
+
+const total =
+document.documentElement.scrollHeight -
+window.innerHeight;
+
+const progress = total > 0
+? window.scrollY / total * 100
+: 0;
+
+document.getElementById("progress").style.width =
+progress + "%";
+
+},{passive:true});
+
+/* =====================================
+   05. MOUSE GLASS SPOTLIGHT
+===================================== */
+
+document.querySelectorAll(".glass").forEach(card => {
+
+card.addEventListener("pointermove",event => {
+
+const rect = card.getBoundingClientRect();
+
+card.style.setProperty(
+"--mouse-x",
+(event.clientX - rect.left) + "px"
+);
+
+card.style.setProperty(
+"--mouse-y",
+(event.clientY - rect.top) + "px"
+);
+
+});
+
+});
+
+/* =====================================
+   06. 3D CARD TILT
+===================================== */
+
+const supportsHover = window.matchMedia(
+"(hover:hover) and (pointer:fine)"
+).matches;
+
+if(supportsHover) {
+
+document.querySelectorAll(
+".stat-card,.skill-card,.development-card,.opportunity-card"
+).forEach(card => {
+
+card.addEventListener("pointermove",event => {
+
+const rect = card.getBoundingClientRect();
+
+const x =
+(event.clientX - rect.left) / rect.width;
+
+const y =
+(event.clientY - rect.top) / rect.height;
+
+const rotateX = (0.5-y)*8;
+const rotateY = (x-0.5)*8;
+
+card.style.transform =
+`perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+
+});
+
+card.addEventListener("pointerleave",() => {
+
+card.style.transform = "";
+
+});
+
+});
+
 }
+
+/* =====================================
+   07. FLOATING PARTICLES
+===================================== */
+
+const reducedMotion = window.matchMedia(
+"(prefers-reduced-motion:reduce)"
+).matches;
+
+if(!reducedMotion) {
+
+const canvas = document.createElement("canvas");
+
+canvas.style.cssText = `
+position:fixed;
+inset:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:0;
+opacity:.4;
+`;
+
+document.body.prepend(canvas);
+
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let animationFrame;
+let lastFrame = 0;
+
+function resizeParticles() {
+
+const ratio = Math.min(
+window.devicePixelRatio || 1,2
+);
+
+canvas.width = innerWidth * ratio;
+canvas.height = innerHeight * ratio;
+
+ctx.setTransform(ratio,0,0,ratio,0,0);
+
+particles = Array.from(
+{length:Math.min(65,Math.floor(innerWidth/18))},
+() => ({
+x:Math.random()*innerWidth,
+y:Math.random()*innerHeight,
+size:Math.random()*2+.5,
+speed:Math.random()*.4+.1,
+color:[
+"#00c8ff",
+"#a855f7",
+"#ff36b7",
+"#00f5a0"
+][Math.floor(Math.random()*4)]
+})
+);
+
+}
+
+function animateParticles(time) {
+
+if(time-lastFrame < 33) {
+
+animationFrame = requestAnimationFrame(animateParticles);
+
+return;
+
+}
+
+lastFrame = time;
+
+ctx.clearRect(0,0,innerWidth,innerHeight);
+
+particles.forEach(p => {
+
+p.y -= p.speed;
+
+if(p.y < -5) {
+
+p.y = innerHeight+5;
+p.x = Math.random()*innerWidth;
+
+}
+
+ctx.beginPath();
+
+ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+
+ctx.fillStyle = p.color;
+ctx.shadowBlur = 12;
+ctx.shadowColor = p.color;
+
+ctx.fill();
+
+});
+
+animationFrame = requestAnimationFrame(animateParticles);
+
+}
+
+resizeParticles();
+
+animateParticles(0);
+
+window.addEventListener("resize",resizeParticles);
+
+document.addEventListener("visibilitychange",() => {
+
+if(document.hidden) {
+
+cancelAnimationFrame(animationFrame);
+
+} else {
+
+lastFrame = 0;
+animateParticles(0);
+
+}
+
+});
+
+}
+
+/* =====================================
+   08. ACTIVE NAVIGATION
+===================================== */
+
+const navObserver = new IntersectionObserver(entries => {
+
+entries.forEach(entry => {
+
+if(entry.isIntersecting) {
+
+navLinks.querySelectorAll("a").forEach(link => {
+
+const active =
+link.getAttribute("href") ===
+"#" + entry.target.id;
+
+link.classList.toggle("active",active);
+
+});
+
+}
+
+});
+
+},{threshold:.3});
+
+document.querySelectorAll("section[id]").forEach(section => {
+
+navObserver.observe(section);
+
+});
+
+/* =====================================
+   09. BUTTON FEEDBACK
+===================================== */
+
+document.querySelectorAll(".btn").forEach(button => {
+
+button.addEventListener("pointerdown",() => {
+
+button.style.transform = "scale(.96)";
+
+});
+
+button.addEventListener("pointerup",() => {
+
+button.style.transform = "";
+
+});
+
+button.addEventListener("pointerleave",() => {
+
+button.style.transform = "";
+
+});
+
+});
+
+/* =====================================
+   10. AUTOMATIC COPYRIGHT YEAR
+===================================== */
+
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
