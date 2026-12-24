@@ -3,825 +3,103 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050510">
-
-<title>ISAAC✰JR | The Road to Greatness</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Orbitron:wght@500;700;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<title>ISAAC✰JR | Football Journey</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
   --blue:#00c8ff;
   --purple:#a855f7;
   --pink:#ff36b7;
-  --green:#00f5a0;
-  --orange:#ff8c32;
   --bg:#050510;
-  --glass:rgba(255,255,255,.07);
 }
-
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  scroll-behavior:smooth;
-}
-
+* {margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
 body {
-  background:
-    radial-gradient(circle at 10% 10%,#00c8ff22,transparent 35%),
-    radial-gradient(circle at 90% 40%,#a855f722,transparent 35%),
-    radial-gradient(circle at 50% 90%,#ff36b711,transparent 40%),
-    var(--bg);
-  color:white;
-  font-family:Montserrat,sans-serif;
-  overflow-x:hidden;
+  background:radial-gradient(circle at top left,#10203b,var(--bg) 55%);
+  color:white;font-family:Montserrat,sans-serif;overflow-x:hidden;
 }
-
-a {text-decoration:none;color:inherit}
-
-button {font-family:inherit}
-
-/* BACKGROUND */
-
-.ambient {
-  position:fixed;
-  inset:0;
-  overflow:hidden;
-  pointer-events:none;
-  z-index:-1;
-}
-
-.orb {
-  position:absolute;
-  width:350px;
-  height:350px;
-  border-radius:50%;
-  filter:blur(100px);
-  opacity:.22;
-  animation:floatOrb 12s infinite alternate;
-}
-
-.orb:nth-child(1) {
-  background:var(--blue);
-  top:5%;
-  left:-150px;
-}
-
-.orb:nth-child(2) {
-  background:var(--pink);
-  right:-150px;
-  top:40%;
-  animation-delay:3s;
-}
-
-.orb:nth-child(3) {
-  background:var(--purple);
-  bottom:-150px;
-  left:30%;
-  animation-delay:5s;
-}
-
-@keyframes floatOrb {
-  to {transform:translate(100px,-80px) scale(1.3)}
-}
-
-/* PROGRESS */
-
-.progress {
-  position:fixed;
-  top:0;
-  left:0;
-  width:0;
-  height:4px;
-  z-index:5000;
-  background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink),var(--green));
-  box-shadow:0 0 15px var(--blue);
-}
-
-/* NAVIGATION */
-
+a {color:inherit;text-decoration:none}
 nav {
-  position:fixed;
-  top:15px;
-  left:4%;
-  width:92%;
-  padding:16px 23px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  background:#080b20bb;
-  backdrop-filter:blur(25px);
-  border:1px solid #ffffff25;
-  border-radius:20px;
-  z-index:3000;
-  box-shadow:0 10px 40px #0008;
+  position:fixed;top:15px;left:4%;width:92%;z-index:10;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:17px 22px;background:#080b20dd;
+  border:1px solid #ffffff25;border-radius:18px;backdrop-filter:blur(20px);
 }
-
-.logo {
-  font-family:Orbitron;
-  font-weight:900;
-  font-size:23px;
-  background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink));
-  background-clip:text;
-  color:transparent;
-}
-
-nav ul {
-  display:flex;
-  list-style:none;
-  gap:18px;
-}
-
-nav ul a {
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:1px;
-  transition:.3s;
-}
-
-nav ul a:hover,
-nav ul a.active {
-  color:var(--blue);
-  text-shadow:0 0 15px var(--blue);
-}
-
-.menu-btn {
-  display:none;
-  color:white;
-  background:#ffffff15;
-  border:1px solid #ffffff33;
-  border-radius:10px;
-  padding:10px;
-  cursor:pointer;
-}
-
-/* HERO */
-
+.logo {font-family:Orbitron;font-weight:900;font-size:22px;color:var(--blue)}
+nav ul {display:flex;gap:20px;list-style:none}
+nav a {font-size:11px;font-weight:800;transition:.3s}
+nav a:hover {color:var(--blue)}
+.menu {display:none;background:none;color:white;border:0;font-size:25px}
 .hero {
-  min-height:100vh;
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:140px 20px 80px;
-  overflow:hidden;
-}
-
-.slider {
-  position:absolute;
-  inset:0;
-  z-index:-2;
-  background:#050510;
-}
-
-.slide {
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  opacity:0;
-  transform:scale(1.08);
-  transition:opacity 2s,transform 6s;
-}
-
-.slide.active {
-  opacity:.4;
-  transform:scale(1);
-}
-
-.hero:after {
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  background:linear-gradient(0deg,#050510,#05051099,transparent);
-}
-
-.hero-content {
-  max-width:950px;
-  animation:appear 1.5s ease;
-}
-
-@keyframes appear {
-  from {opacity:0;transform:translateY(50px)}
-  to {opacity:1;transform:translateY(0)}
-}
-
-.eyebrow {
-  display:inline-block;
-  padding:12px 22px;
-  border:1px solid #00c8ff66;
-  background:#00c8ff15;
-  border-radius:50px;
-  color:var(--blue);
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:3px;
-  margin-bottom:25px;
-}
-
-.hero h1 {
-  font-family:Orbitron;
-  font-size:clamp(45px,10vw,105px);
-  font-weight:900;
-  background:linear-gradient(90deg,#fff,var(--blue),var(--purple),var(--pink),#fff);
-  background-size:300%;
-  background-clip:text;
-  color:transparent;
-  animation:gradient 7s linear infinite;
-}
-
-@keyframes gradient {
-  to {background-position:300%}
-}
-
-.hero h2 {
-  font-family:Caveat;
-  font-size:clamp(28px,5vw,48px);
-  margin:20px 0;
-}
-
-.hero p {
-  max-width:750px;
-  margin:auto;
-  line-height:2;
-  font-size:14px;
-  color:#d0d3e5;
-}
-
-.buttons {
-  margin-top:35px;
-  display:flex;
-  justify-content:center;
-  gap:15px;
-  flex-wrap:wrap;
-}
-
-.btn {
-  display:inline-block;
-  padding:16px 28px;
-  border-radius:50px;
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:1px;
-  transition:.4s;
-}
-
-.primary {
-  background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink));
-  box-shadow:0 0 25px #00c8ff55;
-}
-
-.secondary {
-  border:1px solid #ffffff55;
-  background:#ffffff10;
-  backdrop-filter:blur(15px);
-}
-
-.btn:hover {
-  transform:translateY(-6px) scale(1.04);
-  box-shadow:0 0 35px var(--purple);
-}
-
-/* GENERAL SECTIONS */
-
-section {
-  padding:100px 8%;
-  position:relative;
-}
-
-.section-heading {
-  text-align:center;
-  margin-bottom:55px;
-}
-
-.section-heading small {
-  color:var(--blue);
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:4px;
-}
-
-.section-heading h2 {
-  font-family:Orbitron;
-  font-size:clamp(27px,5vw,48px);
-  margin-top:15px;
-  background:linear-gradient(90deg,#fff,var(--blue),var(--purple),var(--pink));
-  background-clip:text;
-  color:transparent;
-}
-
-/* GLASS */
-
-.glass {
-  position:relative;
-  background:linear-gradient(135deg,#ffffff18,#ffffff04);
-  backdrop-filter:blur(25px) saturate(160%);
-  -webkit-backdrop-filter:blur(25px) saturate(160%);
-  border:1px solid #ffffff25;
-  border-radius:25px;
-  box-shadow:
-    inset 0 1px 1px #ffffff30,
-    0 20px 50px #0005;
-  overflow:hidden;
-  transition:.4s;
-}
-
-.glass:before {
-  content:"";
-  position:absolute;
-  inset:0;
-  border-radius:inherit;
-  padding:1px;
-  background:linear-gradient(120deg,var(--blue),var(--purple),var(--pink),var(--green),var(--orange));
-  background-size:300%;
-  animation:gradient 8s linear infinite;
-  pointer-events:none;
-  opacity:.4;
-  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-  -webkit-mask-composite:xor;
-  mask-composite:exclude;
-}
-
-.glass:hover {
-  transform:translateY(-8px);
-  box-shadow:0 15px 45px #00c8ff30;
-  border-color:#00c8ff88;
-}
-
-/* REVEAL */
-
-.reveal {
-  opacity:0;
-  transform:translateY(35px);
-  transition:opacity .8s,transform .8s;
-}
-
-.reveal.visible {
-  opacity:1;
-  transform:translateY(0);
-}
-
-/* STATS */
-
-.stats-grid,
-.skills-grid,
-.development-grid,
-.opportunity-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-  gap:22px;
-}
-
-.stat {
-  padding:35px 20px;
-  text-align:center;
-}
-
-.stat .icon {font-size:28px}
-
-.stat h3 {
-  font-family:Orbitron;
-  font-size:40px;
-  margin:15px 0;
-  color:var(--blue);
-}
-
-.stat p {
-  color:#aaa;
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:2px;
-}
-
-/* ABOUT */
-
-.about-grid {
-  display:grid;
-  grid-template-columns:1fr 1.2fr;
-  gap:45px;
-  align-items:center;
-}
-
-.about-image img {
-  width:100%;
-  height:500px;
-  object-fit:cover;
-  border-radius:25px;
-  border:1px solid #00c8ff66;
-  box-shadow:0 0 40px #00c8ff30;
-}
-
-.about-text h3 {
-  font-family:Orbitron;
-  font-size:25px;
-  margin-bottom:20px;
-}
-
-.about-text p {
-  color:#c7c9d9;
-  font-size:13px;
-  line-height:2;
-  margin-bottom:15px;
-}
-
-.info-grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-}
-
-.info {
-  padding:18px;
-  background:#ffffff0a;
-  border:1px solid #ffffff20;
-  border-radius:15px;
-}
-
-.info span {
-  display:block;
-  color:#999;
-  font-size:9px;
-  margin-bottom:8px;
-  letter-spacing:2px;
-}
-
-.info strong {font-size:12px}
-
-/* SKILLS */
-
-.skill-card,
-.development-card,
-.opportunity-card {
-  padding:28px;
-}
-
-.skill-card h3,
-.development-card h3,
-.opportunity-card h3 {
-  margin:15px 0;
-  font-size:16px;
-}
-
-.skill-card p,
-.development-card p,
-.opportunity-card p {
-  font-size:12px;
-  line-height:1.9;
-  color:#aaa;
-}
-
-.skill-icon {font-size:32px}
-
-/* CAREER JOURNEY */
-
-.journey-intro {
-  text-align:center;
-  max-width:750px;
-  margin:-25px auto 50px;
-  color:#b9bed3;
-  font-size:13px;
-  line-height:2;
-}
-
-.journey-line {
-  position:relative;
-  max-width:950px;
-  margin:auto;
-  padding-left:45px;
-}
-
-.journey-line:before {
-  content:"";
-  position:absolute;
-  left:13px;
-  top:0;
-  bottom:0;
-  width:3px;
-  background:linear-gradient(var(--blue),var(--purple),var(--pink),var(--green));
-  box-shadow:0 0 15px var(--purple);
-}
-
-.stage {
-  position:relative;
-  margin-bottom:30px;
-  padding:30px;
-  cursor:pointer;
-  transition:.4s;
-}
-
-.stage:before {
-  content:"⚽";
-  position:absolute;
-  left:-49px;
-  top:28px;
-  font-size:23px;
-  filter:drop-shadow(0 0 8px var(--blue));
-  transition:.4s;
-}
-
-.stage:hover:before {
-  transform:rotate(360deg) scale(1.3);
-}
-
-.stage .tag {
-  color:var(--blue);
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:2px;
-}
-
-.stage h3 {
-  font-family:Orbitron;
-  font-size:19px;
-  margin:13px 0;
-}
-
-.stage p {
-  color:#b8bdd0;
-  font-size:12px;
-  line-height:2;
-}
-
-.stage .future {
-  display:inline-block;
-  margin-top:15px;
-  color:var(--green);
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:1px;
-}
-
-.stage-details {
-  display:none;
-  margin-top:18px;
-  padding:18px;
-  background:#00c8ff0d;
-  border:1px solid #00c8ff33;
-  border-radius:15px;
-  font-size:12px;
-  color:#dce3f5;
-  line-height:2;
-}
-
-.stage.open .stage-details {display:block}
-
-.stage.open {
-  border-color:var(--blue);
-  box-shadow:0 0 30px #00c8ff22;
-}
-
-/* DREAM */
-
-.dream {
-  padding:55px 30px;
-  text-align:center;
-  max-width:950px;
-  margin:auto;
-}
-
-.dream h3 {
-  font-family:Orbitron;
-  font-size:clamp(22px,4vw,32px);
-  margin-bottom:25px;
-}
-
-.dream p {
-  color:#c9cce0;
-  line-height:2.2;
-  font-size:14px;
-}
-
-/* FAITH */
-
-.faith {
-  max-width:950px;
-  padding:50px 30px;
-  margin:auto;
-  text-align:center;
-  border-color:#a855f766;
-  box-shadow:0 0 40px #a855f722;
-}
-
-.faith .cross {
-  font-size:45px;
-  margin-bottom:20px;
-  color:#d9b7ff;
-  text-shadow:0 0 20px var(--purple);
-}
-
-.faith h3 {
-  font-family:Orbitron;
-  font-size:clamp(21px,4vw,30px);
-  margin-bottom:20px;
-}
-
-.faith blockquote {
-  font-family:Caveat;
-  font-size:clamp(23px,4vw,34px);
-  color:#e6d6ff;
-  line-height:1.6;
-  margin-bottom:20px;
-}
-
-.faith p {
-  color:#aaa;
-  font-size:12px;
-  line-height:2;
-}
-
-/* GALLERY */
-
-.gallery-grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:20px;
-}
-
-.gallery-item {
-  height:330px;
-  border-radius:22px;
-  overflow:hidden;
-  position:relative;
-  border:1px solid #ffffff25;
-}
-
-.gallery-item img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  transition:.7s;
-}
-
-.gallery-item:hover img {
-  transform:scale(1.1);
-  filter:saturate(1.5);
-}
-
-.gallery-item span {
-  position:absolute;
-  bottom:20px;
-  left:20px;
-  padding:12px 18px;
-  border-radius:30px;
-  background:#050510bb;
-  backdrop-filter:blur(15px);
-  font-size:11px;
-  font-weight:900;
-}
-
-/* OPPORTUNITIES */
-
-.opportunity-card {
-  text-align:center;
-}
-
-.opportunity-card .icon {font-size:35px}
-
-/* CONTACT */
-
-.contact-box {
-  max-width:900px;
-  margin:auto;
-  padding:50px 25px;
-  text-align:center;
-}
-
-.contact-box h3 {
-  font-family:Orbitron;
-  font-size:25px;
-}
-
-.contact-box p {
-  color:#aaa;
-  font-size:13px;
-  line-height:2;
-  margin:20px auto 30px;
-}
-
-.contact-links {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:15px;
-}
-
-.contact-links a {
-  padding:15px 22px;
-  border-radius:40px;
-  background:#ffffff0c;
-  border:1px solid #ffffff25;
-  font-size:11px;
-  font-weight:900;
-  transition:.3s;
-}
-
-.contact-links a:hover {
-  background:linear-gradient(90deg,var(--blue),var(--purple));
-  transform:translateY(-5px);
-}
-
-/* FOOTER */
-
-footer {
-  text-align:center;
-  padding:45px 20px;
-  background:#020208;
-  border-top:1px solid #ffffff15;
-}
-
-footer h2 {
-  font-family:Orbitron;
-  background:linear-gradient(90deg,var(--blue),var(--pink));
-  background-clip:text;
-  color:transparent;
-}
-
-footer p {
-  margin-top:12px;
-  font-size:11px;
-  color:#888;
-}
-
-/* BACK TO TOP */
-
-.top {
-  position:fixed;
-  right:20px;
-  bottom:20px;
-  width:48px;
-  height:48px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:linear-gradient(135deg,var(--blue),var(--purple));
-  box-shadow:0 0 25px #00c8ff66;
-  z-index:2000;
-  opacity:0;
-  pointer-events:none;
-  transition:.3s;
-}
-
-.top.show {
-  opacity:1;
-  pointer-events:auto;
-}
-
-/* PARTICLES */
-
-#particles {
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:0;
-  opacity:.35;
-}
-
-/* MOBILE */
-
-@media(max-width:850px) {
-  .menu-btn {display:block}
-
-  nav ul {
-    display:none;
-    position:absolute;
-    top:70px;
-    left:0;
-    width:100%;
-    padding:25px;
-    background:#080b20f5;
-    backdrop-filter:blur(25px);
-    border:1px solid #ffffff22;
-    border-radius:18px;
-    flex-direction:column;
-    text-align:center;
-  }
-
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:140px 20px 80px;position:relative;
+  background:linear-gradient(#05051066,#050510dd),url("photo1.jpg") center/cover;
+}
+.hero-content {max-width:850px;animation:rise 1.2s ease}
+@keyframes rise {from{opacity:0;transform:translateY(45px)}to{opacity:1;transform:translateY(0)}}
+.tag {
+  display:inline-block;padding:12px 22px;border:1px solid var(--blue);
+  border-radius:40px;color:var(--blue);font-size:11px;letter-spacing:3px;
+}
+h1 {
+  font-family:Orbitron;font-size:clamp(45px,10vw,100px);
+  margin:25px 0;background:linear-gradient(90deg,#fff,var(--blue),var(--purple),var(--pink));
+  background-size:250%;background-clip:text;color:transparent;
+  animation:shine 5s linear infinite;
+}
+@keyframes shine {to{background-position:250%}}
+.hero h2 {font-size:clamp(22px,4vw,35px);margin-bottom:20px}
+.hero p {color:#c7c9d9;line-height:2;font-size:14px}
+.buttons {margin-top:30px;display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
+.btn {padding:15px 25px;border-radius:40px;font-weight:800;font-size:11px;transition:.3s}
+.primary {background:linear-gradient(90deg,var(--blue),var(--purple))}
+.secondary {border:1px solid #ffffff55}
+.btn:hover {transform:translateY(-5px);box-shadow:0 0 25px var(--blue)}
+section {padding:90px 8%}
+.heading {text-align:center;margin-bottom:45px}
+.heading small {color:var(--blue);letter-spacing:4px;font-weight:800}
+.heading h2 {font-family:Orbitron;font-size:clamp(25px,5vw,42px);margin-top:15px}
+.grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.card {
+  padding:30px;border-radius:22px;
+  background:linear-gradient(135deg,#ffffff18,#ffffff05);
+  border:1px solid #ffffff25;backdrop-filter:blur(15px);
+  transition:.4s;position:relative;overflow:hidden;
+}
+.card:hover {transform:translateY(-9px);border-color:var(--blue);box-shadow:0 0 30px #00c8ff25}
+.card h3 {font-family:Orbitron;font-size:17px;margin:15px 0}
+.card p {font-size:13px;color:#bfc4d5;line-height:2}
+.icon {font-size:32px}
+.about {
+  display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center;
+}
+.about img {width:100%;height:470px;object-fit:cover;border-radius:22px;border:1px solid var(--blue)}
+.about p {color:#c7c9d9;line-height:2;font-size:13px;margin:15px 0}
+.info {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.info div {padding:15px;background:#ffffff0b;border-radius:12px;border:1px solid #ffffff20}
+.info strong {color:var(--blue);font-size:12px}
+.timeline {max-width:850px;margin:auto}
+.timeline .card {margin-bottom:20px}
+.coach {text-align:center;max-width:850px;margin:auto}
+.coach h3 {color:var(--blue)}
+.quote {font-family:Orbitron;font-size:clamp(20px,4vw,30px);text-align:center;line-height:1.7}
+.gallery img {width:100%;height:280px;object-fit:cover;border-radius:18px;transition:.5s}
+.gallery img:hover {transform:scale(1.04);filter:saturate(1.4)}
+.contact {text-align:center;max-width:850px;margin:auto}
+.contact a {display:inline-block;margin:10px;padding:14px 20px;border:1px solid #ffffff35;border-radius:30px;font-size:12px}
+footer {text-align:center;padding:40px 20px;background:#020208;color:#888;font-size:11px}
+footer h2 {font-family:Orbitron;color:var(--blue);margin-bottom:15px}
+.reveal {opacity:0;transform:translateY(30px);transition:.8s}
+.reveal.visible {opacity:1;transform:translateY(0)}
+@media(max-width:800px) {
+  .menu {display:block}
+  nav ul {display:none;position:absolute;top:65px;left:0;width:100%;padding:25px;background:#080b20;flex-direction:column;text-align:center;border-radius:15px}
   nav ul.open {display:flex}
-
-  .about-grid {grid-template-columns:1fr}
+  .about {grid-template-columns:1fr}
+  .about img {height:350px}
 }
-
-@media(max-width:600px) {
-  section {padding:75px 6%}
-  .gallery-grid {grid-template-columns:1fr}
-  .gallery-item {height:280px}
-  .about-image img {height:350px}
-  .info-grid {grid-template-columns:1fr 1fr}
-  .journey-line {padding-left:35px}
-  .stage:before {left:-40px}
-  .logo {font-size:18px}
-}
-
 @media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation:none!important;
-    transition:none!important;
-    scroll-behavior:auto!important;
-  }
+  *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal {opacity:1;transform:none}
 }
 </style>
@@ -829,818 +107,231 @@ footer p {
 
 <body>
 
-<div class="ambient">
-  <div class="orb"></div>
-  <div class="orb"></div>
-  <div class="orb"></div>
-</div>
-
-<canvas id="particles"></canvas>
-<div class="progress" id="progress"></div>
-
 <nav>
   <div class="logo">ISAAC✰JR</div>
-
-  <ul id="navLinks">
+  <button class="menu" id="menu">☰</button>
+  <ul id="links">
     <li><a href="#home">HOME</a></li>
-    <li><a href="#stats">STATS</a></li>
     <li><a href="#about">ABOUT</a></li>
     <li><a href="#journey">JOURNEY</a></li>
-    <li><a href="#faith">FAITH</a></li>
+    <li><a href="#coach">MY COACH</a></li>
     <li><a href="#gallery">GALLERY</a></li>
     <li><a href="#contact">CONTACT</a></li>
   </ul>
-
-  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
 </nav>
 
-<!-- HERO -->
-
-<section class="hero" id="home">
-
-  <div class="slider">
-    <img src="photo1.jpg" class="slide active" alt="Isaac football photo">
-    <img src="photo2.jpg" class="slide" alt="Isaac football photo">
-    <img src="photo3.jpg" class="slide" alt="Isaac football photo">
-    <img src="photo4.jpg" class="slide" alt="Isaac football photo">
-    <img src="photo5.jpg" class="slide" alt="Isaac football photo">
-    <img src="photo6.jpg" class="slide" alt="Isaac football photo">
-    <img src="photo7.jpg" class="slide" alt="Isaac football photo">
-    <img src="photo8.jpg" class="slide" alt="Isaac football photo">
-    <img src="photo9.jpg" class="slide" alt="Isaac football photo">
-    <img src="photo10.jpg" class="slide" alt="Isaac football photo">
-  </div>
-
+<header class="hero" id="home">
   <div class="hero-content">
-    <div class="eyebrow">🇬🇭 GHANA • FOOTBALL • FAITH</div>
-
+    <span class="tag">GHANA 🇬🇭 • YOUNG FOOTBALLER</span>
     <h1>ISAAC✰JR</h1>
-
-    <h2>Beyond Talent. Beyond Limits. ⚽</h2>
-
+    <h2>The dream is bigger than the journey.</h2>
     <p>
-      Welcome to my football journey. I am Isaac Jr, a young
-      footballer from Ghana with big dreams, a strong passion
-      for the beautiful game and a determination to improve
-      every day. My journey is only beginning.
+      A young footballer from Accra, Ghana, building his journey
+      through passion, discipline, faith and hard work.
+      Every training session is another step towards the dream.
     </p>
-
     <div class="buttons">
-      <a href="#journey" class="btn primary">EXPLORE MY JOURNEY ↗</a>
-      <a href="#gallery" class="btn secondary">VIEW MY GALLERY</a>
+      <a class="btn primary" href="#about">DISCOVER MY STORY</a>
+      <a class="btn secondary" href="#contact">CONNECT WITH ME</a>
     </div>
   </div>
+</header>
 
+<section>
+  <div class="heading reveal">
+    <small>PLAYER PROFILE</small>
+    <h2>THE PLAYER</h2>
+  </div>
+  <div class="grid">
+    <div class="card reveal"><div class="icon">⚽</div><h3>POSITION</h3><p>Right Winger</p></div>
+    <div class="card reveal"><div class="icon">👟</div><h3>FOOT</h3><p>Left Foot</p></div>
+    <div class="card reveal"><div class="icon">🇬🇭</div><h3>COUNTRY</h3><p>Ghana</p></div>
+    <div class="card reveal"><div class="icon">🔥</div><h3>AMBITION</h3><p>To keep improving and reach the highest level of football.</p></div>
+  </div>
 </section>
-
-<!-- STATS -->
-
-<section id="stats">
-
-  <div class="section-heading reveal">
-    <small>THE PLAYER</small>
-    <h2>PLAYER STATISTICS</h2>
-  </div>
-
-  <div class="stats-grid">
-    <div class="glass stat reveal">
-      <div class="icon">⚽</div>
-      <h3>23</h3>
-      <p>MATCHES</p>
-    </div>
-
-    <div class="glass stat reveal">
-      <div class="icon">🎯</div>
-      <h3>11</h3>
-      <p>GOALS</p>
-    </div>
-
-    <div class="glass stat reveal">
-      <div class="icon">🤝</div>
-      <h3>12</h3>
-      <p>ASSISTS</p>
-    </div>
-
-    <div class="glass stat reveal">
-      <div class="icon">🔥</div>
-      <h3>13</h3>
-      <p>AGE</p>
-    </div>
-
-    <div class="glass stat reveal">
-      <div class="icon">⚡</div>
-      <h3>RW</h3>
-      <p>POSITION</p>
-    </div>
-  </div>
-
-</section>
-
-<!-- ABOUT -->
 
 <section id="about">
-
-  <div class="section-heading reveal">
-    <small>THE PERSON BEHIND THE DREAM</small>
-    <h2>MEET ISAAC JR</h2>
+  <div class="heading reveal">
+    <small>WHO I AM</small>
+    <h2>MY STORY</h2>
   </div>
-
-  <div class="about-grid">
-
-    <div class="about-image reveal">
-      <img src="about.jpg" alt="Isaac Jr">
+  <div class="about">
+    <div class="reveal">
+      <img src="about.jpg" alt="Isaac Jr football profile photo">
     </div>
-
-    <div class="about-text reveal">
-
-      <h3>A DREAM IN PROGRESS.</h3>
-
+    <div class="reveal">
+      <h2>ABOUT ISAAC JR</h2>
       <p>
-        My name is Isaac Jr. I am a young footballer from Ghana
-        who dreams of reaching the highest level of professional
-        football.
+        My name is Isaac Jr, and I am a young footballer from Accra, Ghana.
+        I started playing football seriously when I was around 8 or 9 years old.
+        Football quickly became an important part of my life.
       </p>
-
       <p>
-        I love playing as a right winger, creating opportunities,
-        challenging defenders and helping my team. I believe
-        discipline, hard work, faith and consistency are important
-        parts of becoming a better player.
+        One of my first inspirations was Neymar Jr. I admired his skills,
+        creativity, abilities and unique style on the field. At that time,
+        I was still learning about football, but his game motivated me.
       </p>
-
       <p>
-        I know the journey takes patience. I am committed to learning,
-        improving and making the most of every opportunity.
+        As I continued my journey, I met Coach Gyasi Joshua, who trained me,
+        guided me and helped me develop as a player. His support played an
+        important role in my football development.
       </p>
-
-      <div class="info-grid">
-        <div class="info"><span>NAME</span><strong>Isaac Jr</strong></div>
-        <div class="info"><span>COUNTRY</span><strong>Ghana 🇬🇭</strong></div>
-        <div class="info"><span>POSITION</span><strong>Right Winger</strong></div>
-        <div class="info"><span>STRONG FOOT</span><strong>Left Foot</strong></div>
-        <div class="info"><span>STYLE</span><strong>Technical & Creative</strong></div>
-        <div class="info"><span>AMBITION</span><strong>Professional Football</strong></div>
+      <p>
+        My journey is still growing. I am focused on learning, working hard,
+        respecting others and becoming a better footballer every day.
+      </p>
+      <div class="info">
+        <div><strong>NAME</strong><br>Isaac Jr</div>
+        <div><strong>LOCATION</strong><br>Accra, Ghana</div>
+        <div><strong>POSITION</strong><br>Right Winger</div>
+        <div><strong>INSPIRATION</strong><br>Neymar Jr</div>
       </div>
-
     </div>
   </div>
-
 </section>
-
-<!-- SKILLS -->
-
-<section id="skills">
-
-  <div class="section-heading reveal">
-    <small>MY FOOTBALL DNA</small>
-    <h2>SKILLS & STRENGTHS</h2>
-  </div>
-
-  <div class="skills-grid">
-
-    <div class="glass skill-card reveal">
-      <div class="skill-icon">⚡</div>
-      <h3>Explosive Pace</h3>
-      <p>Developing acceleration and movement to create attacking opportunities.</p>
-    </div>
-
-    <div class="glass skill-card reveal">
-      <div class="skill-icon">🎮</div>
-      <h3>Ball Control</h3>
-      <p>Improving first touch, close control and confidence with the ball.</p>
-    </div>
-
-    <div class="glass skill-card reveal">
-      <div class="skill-icon">🎯</div>
-      <h3>Finishing</h3>
-      <p>Working on accuracy, composure and intelligent attacking decisions.</p>
-    </div>
-
-    <div class="glass skill-card reveal">
-      <div class="skill-icon">🪄</div>
-      <h3>Dribbling</h3>
-      <p>Developing creativity, balance and one-on-one ability.</p>
-    </div>
-
-    <div class="glass skill-card reveal">
-      <div class="skill-icon">🧠</div>
-      <h3>Game Intelligence</h3>
-      <p>Learning positioning, awareness and decision-making.</p>
-    </div>
-
-    <div class="glass skill-card reveal">
-      <div class="skill-icon">💪</div>
-      <h3>Mental Strength</h3>
-      <p>Building resilience, discipline and a positive attitude.</p>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- CAREER JOURNEY -->
 
 <section id="journey">
-
-  <div class="section-heading reveal">
-    <small>EVERY LEGEND STARTS SOMEWHERE</small>
-    <h2>THE ROAD TO GREATNESS</h2>
+  <div class="heading reveal">
+    <small>EVERY STEP COUNTS</small>
+    <h2>MY FOOTBALL JOURNEY</h2>
   </div>
-
-  <p class="journey-intro reveal">
-    Every football career is a journey. From childhood dreams
-    to professional ambitions, every stage brings new lessons,
-    challenges and opportunities. These are the milestones
-    I am working towards.
-  </p>
-
-  <div class="journey-line">
-
-    <div class="glass stage reveal" tabindex="0">
-      <div class="tag">CHAPTER 01 • THE BEGINNING</div>
-      <h3>⚽ Childhood — Discovering Football</h3>
-      <p>
-        The love of football begins with a ball, imagination
-        and the excitement of playing the game.
-      </p>
-      <span class="future">MY FOUNDATION</span>
-      <div class="stage-details">
-        Learn to love the game, enjoy playing, develop coordination,
-        respect teammates and build a positive relationship with sport.
-      </div>
+  <div class="timeline">
+    <div class="card reveal">
+      <span class="tag">CHAPTER 01</span>
+      <h3>THE BEGINNING</h3>
+      <p>I began playing football around the age of 8 or 9. What started as a passion gradually became a big part of my life.</p>
     </div>
-
-    <div class="glass stage reveal" tabindex="0">
-      <div class="tag">CHAPTER 02 • PRESENT DEVELOPMENT</div>
-      <h3>🔥 Youth Development — Building My Game</h3>
-      <p>
-        Developing technical ability, football intelligence,
-        teamwork and consistency.
-      </p>
-      <span class="future">CURRENT DEVELOPMENT STAGE</span>
-      <div class="stage-details">
-        Focus on training, school, discipline, safe physical development,
-        match experience and learning from coaches.
-      </div>
+    <div class="card reveal">
+      <span class="tag">CHAPTER 02</span>
+      <h3>INSPIRED BY NEYMAR JR</h3>
+      <p>Neymar Jr inspired me with his creativity, skills, confidence and style of playing. He helped me see how exciting football could be.</p>
     </div>
-
-    <div class="glass stage reveal" tabindex="0">
-      <div class="tag">CHAPTER 03 • NEXT AMBITION</div>
-      <h3>🏟️ Academy — Learning at a Higher Level</h3>
-      <p>
-        Working towards suitable academy opportunities,
-        professional coaching and competitive football.
-      </p>
-      <span class="future">FUTURE GOAL</span>
-      <div class="stage-details">
-        Aim to earn a place through genuine trials, improve tactical
-        understanding, gain competitive experience and develop as a team player.
-      </div>
+    <div class="card reveal">
+      <span class="tag">CHAPTER 03</span>
+      <h3>LEARNING AND DEVELOPMENT</h3>
+      <p>Meeting Coach Gyasi Joshua gave me an opportunity to learn, train and develop my understanding of the game.</p>
     </div>
-
-    <div class="glass stage reveal" tabindex="0">
-      <div class="tag">CHAPTER 04 • PROFESSIONAL AMBITION</div>
-      <h3>⭐ Professional Football — The Big Dream</h3>
-      <p>
-        Working towards earning a professional opportunity
-        and competing at a higher level.
-      </p>
-      <span class="future">FUTURE ASPIRATION</span>
-      <div class="stage-details">
-        Continue improving, demonstrate consistency, build a strong
-        football record and work with qualified coaches and representatives.
-      </div>
+    <div class="card reveal">
+      <span class="tag">CHAPTER 04</span>
+      <h3>THE JOURNEY CONTINUES</h3>
+      <p>I am still learning, improving and working towards my goals. This is only the beginning of my story.</p>
     </div>
-
-    <div class="glass stage reveal" tabindex="0">
-      <div class="tag">CHAPTER 05 • INTERNATIONAL DREAM</div>
-      <h3>🌍 International Football — Representing Ghana</h3>
-      <p>
-        A long-term ambition to compete internationally
-        and represent Ghana with pride.
-      </p>
-      <span class="future">LONG-TERM DREAM</span>
-      <div class="stage-details">
-        Aspire to represent my country, inspire young footballers
-        and make a positive difference through the beautiful game.
-      </div>
-    </div>
-
-    <div class="glass stage reveal" tabindex="0">
-      <div class="tag">CHAPTER 06 • THE LEGACY</div>
-      <h3>🏆 Making a Difference</h3>
-      <p>
-        Become a role model, help others and give back
-        to the community that supports my journey.
-      </p>
-      <span class="future">A DREAM WORTH WORKING FOR</span>
-      <div class="stage-details">
-        Use any future success to encourage young people,
-        support football development and inspire others to believe in themselves.
-      </div>
-    </div>
-
   </div>
-
-  <p style="text-align:center;color:#00c8ff;margin-top:35px;font-size:12px">
-    ✨ TAP OR CLICK EACH CHAPTER TO DISCOVER MORE
-  </p>
-
 </section>
 
-<!-- DEVELOPMENT -->
+<section id="coach">
+  <div class="heading reveal">
+    <small>GRATITUDE AND RESPECT</small>
+    <h2>A COACH WHO MADE A DIFFERENCE</h2>
+  </div>
+  <div class="card coach reveal">
+    <div class="icon">🏆</div>
+    <h3>COACH GYASI JOSHUA</h3>
+    <h3>STARLET SOCCER ACADEMY</h3>
+    <p>
+      Coach Gyasi Joshua is an important person in my football journey.
+      He trained me, guided me and helped me develop as a footballer.
+      I appreciate the time and effort he put into helping me grow.
+    </p>
+    <p>
+      He is a respectful and kind-hearted coach. Many children liked him
+      because of the person he is and the way he treated them.
+      I am grateful for the lessons, guidance and encouragement he gave me.
+    </p>
+  </div>
+</section>
 
 <section>
-
-  <div class="section-heading reveal">
-    <small>THE DAILY COMMITMENT</small>
-    <h2>MY DEVELOPMENT PLAN</h2>
+  <div class="heading reveal">
+    <small>MY VALUES</small>
+    <h2>WHAT DRIVES ME</h2>
   </div>
-
-  <div class="development-grid">
-
-    <div class="glass development-card reveal">
-      <div style="font-size:30px">01</div>
-      <h3>Technical Growth</h3>
-      <p>Improve ball control, passing, dribbling, finishing and first touch.</p>
-    </div>
-
-    <div class="glass development-card reveal">
-      <div style="font-size:30px">02</div>
-      <h3>Physical Growth</h3>
-      <p>Develop coordination, agility, balance and fitness safely with guidance.</p>
-    </div>
-
-    <div class="glass development-card reveal">
-      <div style="font-size:30px">03</div>
-      <h3>Football Education</h3>
-      <p>Understand tactics, positioning, teamwork and decision-making.</p>
-    </div>
-
-    <div class="glass development-card reveal">
-      <div style="font-size:30px">04</div>
-      <h3>Personal Growth</h3>
-      <p>Build discipline, humility, confidence, patience and responsibility.</p>
-    </div>
-
+  <div class="grid">
+    <div class="card reveal"><div class="icon">🙏</div><h3>FAITH</h3><p>Trusting God and staying grateful throughout the journey.</p></div>
+    <div class="card reveal"><div class="icon">💪</div><h3>DISCIPLINE</h3><p>Staying committed to learning and improving.</p></div>
+    <div class="card reveal"><div class="icon">🤝</div><h3>RESPECT</h3><p>Respecting coaches, teammates, opponents and everyone around me.</p></div>
+    <div class="card reveal"><div class="icon">🔥</div><h3>AMBITION</h3><p>Working towards my goals one step at a time.</p></div>
   </div>
-
 </section>
-
-<!-- FAITH -->
-
-<section id="faith">
-
-  <div class="section-heading reveal">
-    <small>FAITH • PURPOSE • DETERMINATION</small>
-    <h2>GOD IS MY STRENGTH</h2>
-  </div>
-
-  <div class="glass faith reveal">
-
-    <div class="cross">✝</div>
-
-    <h3>MY FAITH, MY JOURNEY.</h3>
-
-    <blockquote>
-      "I can do all things through Christ which strengtheneth me."
-    </blockquote>
-
-    <p><strong>PHILIPPIANS 4:13 (KJV)</strong></p>
-
-    <p style="margin-top:25px">
-      Football is my passion, but faith reminds me to stay humble,
-      patient and grateful. I know that success takes hard work,
-      discipline and perseverance. Whatever challenges come my way,
-      I will keep believing, learning and giving my best.
-    </p>
-
-  </div>
-
-  <div class="glass faith reveal" style="margin-top:25px">
-
-    <div class="cross">🙏</div>
-
-    <h3>ANOTHER VERSE TO LIVE BY</h3>
-
-    <blockquote>
-      "Let us run with patience the race that is set before us."
-    </blockquote>
-
-    <p><strong>HEBREWS 12:1 (KJV)</strong></p>
-
-    <p style="margin-top:20px">
-      Just like football, life requires patience, endurance
-      and commitment. I will keep working towards my dreams
-      one step at a time.
-    </p>
-
-  </div>
-
-</section>
-
-<!-- PERSONAL MOTIVATION -->
 
 <section>
-
-  <div class="section-heading reveal">
-    <small>MY MINDSET</small>
-    <h2>THE PLAYER I WANT TO BECOME</h2>
+  <div class="card coach reveal">
+    <div class="icon">✝</div>
+    <p class="quote">"I can do all things through Christ which strengtheneth me."</p>
+    <p style="margin-top:20px;color:var(--blue)">PHILIPPIANS 4:13 — KJV</p>
   </div>
-
-  <div class="skills-grid">
-
-    <div class="glass skill-card reveal">
-      <div class="skill-icon">🙏</div>
-      <h3>Faith Before Fear</h3>
-      <p>Trust God, stay hopeful and face challenges with courage.</p>
-    </div>
-
-    <div class="glass skill-card reveal">
-      <div class="skill-icon">📚</div>
-      <h3>Education Matters</h3>
-      <p>Balance football with school, learning and personal development.</p>
-    </div>
-
-    <div class="glass skill-card reveal">
-      <div class="skill-icon">🤝</div>
-      <h3>Respect Everyone</h3>
-      <p>Respect teammates, opponents, coaches, referees and family.</p>
-    </div>
-
-    <div class="glass skill-card reveal">
-      <div class="skill-icon">🔥</div>
-      <h3>Never Give Up</h3>
-      <p>Learn from setbacks and keep making progress.</p>
-    </div>
-
-  </div>
-
 </section>
-
-<!-- GALLERY -->
 
 <section id="gallery">
-
-  <div class="section-heading reveal">
+  <div class="heading reveal">
     <small>CAPTURED MOMENTS</small>
     <h2>FOOTBALL GALLERY</h2>
   </div>
-
-  <div class="gallery-grid">
-
-    <div class="gallery-item reveal">
-      <img src="gallery1.jpg" alt="Isaac football moment">
-      <span>THE GAME</span>
-    </div>
-
-    <div class="gallery-item reveal">
-      <img src="gallery2.jpg" alt="Isaac football action">
-      <span>THE PASSION</span>
-    </div>
-
-    <div class="gallery-item reveal">
-      <img src="gallery3.jpg" alt="Isaac football training">
-      <span>THE GRIND</span>
-    </div>
-
-    <div class="gallery-item reveal">
-      <img src="gallery4.jpg" alt="Isaac football journey">
-      <span>THE JOURNEY</span>
-    </div>
-
+  <div class="grid gallery">
+    <div class="reveal"><img src="gallery1.jpg" alt="Football moment one"></div>
+    <div class="reveal"><img src="gallery2.jpg" alt="Football moment two"></div>
+    <div class="reveal"><img src="gallery3.jpg" alt="Football moment three"></div>
+    <div class="reveal"><img src="gallery4.jpg" alt="Football moment four"></div>
   </div>
-
 </section>
-
-<!-- OPPORTUNITIES -->
-
-<section>
-
-  <div class="section-heading reveal">
-    <small>THE FUTURE IS OPEN</small>
-    <h2>FOOTBALL OPPORTUNITIES</h2>
-  </div>
-
-  <div class="opportunity-grid">
-
-    <div class="glass opportunity-card reveal">
-      <div class="icon">🔍</div>
-      <h3>Scouting</h3>
-      <p>Interested in legitimate opportunities to showcase my abilities.</p>
-    </div>
-
-    <div class="glass opportunity-card reveal">
-      <div class="icon">🏟️</div>
-      <h3>Academy Trials</h3>
-      <p>Working towards suitable academy trials and development programmes.</p>
-    </div>
-
-    <div class="glass opportunity-card reveal">
-      <div class="icon">🤝</div>
-      <h3>Coaching</h3>
-      <p>Interested in learning from experienced and qualified coaches.</p>
-    </div>
-
-    <div class="glass opportunity-card reveal">
-      <div class="icon">🌍</div>
-      <h3>International Pathways</h3>
-      <p>A long-term ambition to experience football at an international level.</p>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- CONTACT -->
 
 <section id="contact">
-
-  <div class="section-heading reveal">
+  <div class="heading reveal">
     <small>LET'S CONNECT</small>
     <h2>THE NEXT CHAPTER</h2>
   </div>
-
-  <div class="glass contact-box reveal">
-
-    <h3>THE DREAM IS BIG. 🌍</h3>
-
-    <p>
-      For football opportunities, academy enquiries, scouting
-      and player development, please contact me through the
-      appropriate channels with parent or guardian involvement.
+  <div class="card contact reveal">
+    <h2>THE DREAM IS BIG. 🌍</h2>
+    <p style="color:#bbb;line-height:2;margin:20px 0">
+      For football opportunities, academy enquiries and player development,
+      please contact me through the appropriate channels with parent
+      or guardian involvement.
     </p>
-
-    <div class="contact-links">
-      <a href="mailto:officialisaacjr@gmail.com">📧 EMAIL</a>
-      <a href="https://instagram.com/official_isaacjr" target="_blank" rel="noopener noreferrer">📸 INSTAGRAM</a>
-      <a href="https://tiktok.com/@official_isaacjr" target="_blank" rel="noopener noreferrer">🎵 TIKTOK</a>
-      <a href="https://youtube.com/@official_isaacjr" target="_blank" rel="noopener noreferrer">▶️ YOUTUBE</a>
-    </div>
-
+    <a href="mailto:officialisaacjr@gmail.com">📧 EMAIL</a>
+    <a href="https://instagram.com/official_isaacjr" target="_blank" rel="noopener">📸 INSTAGRAM</a>
+    <a href="https://tiktok.com/@official_isaacjr" target="_blank" rel="noopener">🎵 TIKTOK</a>
+    <a href="https://youtube.com/@official_isaacjr" target="_blank" rel="noopener">▶️ YOUTUBE</a>
   </div>
-
 </section>
 
 <footer>
-
   <h2>ISAAC✰JR</h2>
-
   <p>GHANA 🇬🇭 • FOOTBALL • FAITH • PASSION • AMBITION</p>
-
-  <p>BEYOND TALENT. BEYOND LIMITS.</p>
-
-  <p>© <span id="year"></span> ISAAC JR. ALL RIGHTS RESERVED.</p>
-
+  <p style="margin-top:12px">BEYOND TALENT. BEYOND LIMITS.</p>
+  <p style="margin-top:12px">© <span id="year"></span> ISAAC JR. ALL RIGHTS RESERVED.</p>
 </footer>
 
-<a href="#home" class="top" id="topBtn" aria-label="Back to top">↑</a>
-
 <script>
+const menu = document.getElementById("menu");
+const links = document.getElementById("links");
 
-/* HERO SLIDESHOW */
-
-const slides = document.querySelectorAll(".slide");
-let current = 0;
-
-if(slides.length > 1) {
-  setInterval(() => {
-    slides[current].classList.remove("active");
-    current = (current + 1) % slides.length;
-    slides[current].classList.add("active");
-  },4500);
-}
-
-/* MOBILE MENU */
-
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
-
-menuBtn.addEventListener("click",() => {
-  navLinks.classList.toggle("open");
-  menuBtn.textContent =
-    navLinks.classList.contains("open") ? "✕" : "☰";
+menu.addEventListener("click", () => {
+  links.classList.toggle("open");
+  menu.textContent = links.classList.contains("open") ? "✕" : "☰";
 });
 
-navLinks.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click",() => {
-    navLinks.classList.remove("open");
-    menuBtn.textContent = "☰";
+links.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    links.classList.remove("open");
+    menu.textContent = "☰";
   });
 });
 
-/* SCROLL REVEAL */
-
-const revealObserver = new IntersectionObserver(entries => {
+const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
-    if(entry.isIntersecting) {
+    if (entry.isIntersecting) {
       entry.target.classList.add("visible");
-      revealObserver.unobserve(entry.target);
+      observer.unobserve(entry.target);
     }
   });
-},{threshold:.12});
+}, {threshold:0.12});
 
-document.querySelectorAll(".reveal").forEach(el => {
-  revealObserver.observe(el);
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
 });
 
-/* CAREER STAGE INTERACTION */
-
-document.querySelectorAll(".stage").forEach(stage => {
-
-  function toggleStage() {
-    stage.classList.toggle("open");
-  }
-
-  stage.addEventListener("click",toggleStage);
-
-  stage.addEventListener("keydown",event => {
-    if(event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      toggleStage();
-    }
-  });
-
-});
-
-/* SCROLL PROGRESS AND BACK TO TOP */
-
-const progress = document.getElementById("progress");
-const topBtn = document.getElementById("topBtn");
-
-window.addEventListener("scroll",() => {
-
-  const total =
-    document.documentElement.scrollHeight - innerHeight;
-
-  progress.style.width =
-    (total > 0 ? scrollY / total * 100 : 0) + "%";
-
-  topBtn.classList.toggle("show",scrollY > 500);
-
-},{passive:true});
-
-/* GLASS SPOTLIGHT */
-
-document.querySelectorAll(".glass").forEach(card => {
-
-  card.addEventListener("pointermove",event => {
-
-    const rect = card.getBoundingClientRect();
-
-    card.style.setProperty(
-      "--mouse-x",
-      (event.clientX - rect.left) + "px"
-    );
-
-    card.style.setProperty(
-      "--mouse-y",
-      (event.clientY - rect.top) + "px"
-    );
-
-  });
-
-});
-
-/* 3D CARD TILT */
-
-if(matchMedia("(hover:hover) and (pointer:fine)").matches) {
-
-  document.querySelectorAll(
-    ".stat,.skill-card,.development-card,.opportunity-card"
-  ).forEach(card => {
-
-    card.addEventListener("pointermove",event => {
-
-      const rect = card.getBoundingClientRect();
-
-      const x = (event.clientX - rect.left) / rect.width;
-      const y = (event.clientY - rect.top) / rect.height;
-
-      card.style.transform =
-        `perspective(900px) rotateX(${(0.5-y)*7}deg) rotateY(${(x-0.5)*7}deg) translateY(-5px)`;
-
-    });
-
-    card.addEventListener("pointerleave",() => {
-      card.style.transform = "";
-    });
-
-  });
-
-}
-
-/* FLOATING PARTICLES */
-
-const canvas = document.getElementById("particles");
-const ctx = canvas.getContext("2d");
-
-let particles = [];
-let animationFrame;
-
-function resizeCanvas() {
-
-  const ratio = Math.min(devicePixelRatio || 1,2);
-
-  canvas.width = innerWidth * ratio;
-  canvas.height = innerHeight * ratio;
-
-  ctx.setTransform(ratio,0,0,ratio,0,0);
-
-  particles = Array.from(
-    {length:Math.min(65,Math.floor(innerWidth/18))},
-    () => ({
-      x:Math.random()*innerWidth,
-      y:Math.random()*innerHeight,
-      size:Math.random()*2+0.5,
-      speed:Math.random()*0.4+0.1,
-      color:["#00c8ff","#a855f7","#ff36b7","#00f5a0"][
-        Math.floor(Math.random()*4)
-      ]
-    })
-  );
-
-}
-
-function animateParticles() {
-
-  ctx.clearRect(0,0,innerWidth,innerHeight);
-
-  particles.forEach(p => {
-
-    p.y -= p.speed;
-
-    if(p.y < -5) {
-      p.y = innerHeight+5;
-      p.x = Math.random()*innerWidth;
-    }
-
-    ctx.beginPath();
-    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
-    ctx.fillStyle = p.color;
-    ctx.shadowBlur = 12;
-    ctx.shadowColor = p.color;
-    ctx.fill();
-
-  });
-
-  animationFrame = requestAnimationFrame(animateParticles);
-
-}
-
-const reduceMotion = matchMedia(
-  "(prefers-reduced-motion:reduce)"
-).matches;
-
-if(!reduceMotion) {
-  resizeCanvas();
-  animateParticles();
-
-  window.addEventListener("resize",resizeCanvas);
-
-  document.addEventListener("visibilitychange",() => {
-    if(document.hidden) {
-      cancelAnimationFrame(animationFrame);
-    } else {
-      animateParticles();
-    }
-  });
-}
-
-/* ACTIVE NAVIGATION */
-
-const navObserver = new IntersectionObserver(entries => {
-
-  entries.forEach(entry => {
-
-    if(entry.isIntersecting) {
-
-      navLinks.querySelectorAll("a").forEach(link => {
-
-        link.classList.toggle(
-          "active",
-          link.getAttribute("href") === "#" + entry.target.id
-        );
-
-      });
-
-    }
-
-  });
-
-},{threshold:.3});
-
-document.querySelectorAll("section[id]").forEach(section => {
-  navObserver.observe(section);
-});
-
-/* COPYRIGHT */
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </body>
 </html>
-
