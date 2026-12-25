@@ -2,28 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#05090c">
-<title>ISAAC JR | Official Football Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b10">
+<title>ISAAC✰JR | Official Football Portfolio</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
-  --bg:#05090c;
-  --surface:#0d171b;
-  --surface2:#14242a;
-  --green:#40ffb0;
-  --lime:#baff52;
-  --white:#f5f8fa;
-  --muted:#a2b2bc;
-  --line:rgba(210,240,255,.13);
-  --heading:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --bg:#070b10;
+  --panel:#101a21;
+  --panel2:#17272e;
+  --green:#46ffb1;
+  --lime:#c6ff55;
+  --white:#f3f7fa;
+  --muted:#a7b6c1;
+  --line:rgba(202,235,255,.15);
+  --heading:"Barlow Condensed",Impact,"Arial Narrow",sans-serif;
   --body:"Space Grotesk","Segoe UI",Arial,sans-serif;
   --ease:cubic-bezier(.2,.75,.2,1);
 }
+
 * { box-sizing:border-box; }
-html { scroll-behavior:smooth; scroll-padding-top:95px; }
+html { scroll-behavior:smooth; scroll-padding-top:90px; }
 body {
   margin:0;
   background:var(--bg);
@@ -35,327 +36,631 @@ a { color:inherit; text-decoration:none; }
 button { font:inherit; color:inherit; cursor:pointer; }
 button,a { -webkit-tap-highlight-color:transparent; }
 button:focus-visible,a:focus-visible {
-  outline:2px solid var(--green); outline-offset:5px;
+  outline:2px solid var(--green);
+  outline-offset:5px;
 }
 img { display:block; width:100%; object-fit:cover; }
-p { color:var(--muted); line-height:1.85; }
 h1,h2,h3,p,figure { margin:0; }
+p { color:var(--muted); line-height:1.8; }
 ::selection { background:var(--green); color:var(--bg); }
-.wrap { width:min(1320px,90%); margin:auto; }
-section { position:relative; padding:110px 0; }
-section[id] { scroll-margin-top:20px; }
+.wrap { width:min(1280px,90%); margin:auto; }
+section { position:relative; padding:100px 0; }
+section[id] { scroll-margin-top:15px; }
+.accent { color:var(--green); }
+.outline {
+  color:transparent;
+  -webkit-text-stroke:1px var(--muted);
+}
 .kicker {
-  display:flex; align-items:center; gap:12px;
-  color:var(--green); font-size:11px; font-weight:700;
-  letter-spacing:3px; text-transform:uppercase;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--green);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
 }
 .kicker::before {
-  content:""; width:32px; height:2px; background:var(--green);
-  box-shadow:0 0 14px var(--green);
+  content:"";
+  width:30px;
+  height:2px;
+  background:var(--green);
+  box-shadow:0 0 15px var(--green);
 }
 .heading {
-  font-family:var(--heading); font-weight:800; text-transform:uppercase;
-  font-size:clamp(52px,7.5vw,110px); line-height:.88;
-  letter-spacing:-.035em; margin:20px 0 28px;
+  font:800 clamp(48px,7vw,105px)/.92 var(--heading);
+  letter-spacing:-.025em;
+  text-transform:uppercase;
+  margin:20px 0 30px;
 }
-.outline {
-  color:transparent; -webkit-text-stroke:1px var(--muted);
-}
-.accent { color:var(--green); }
-.section-intro { max-width:720px; margin-bottom:40px; }
+.section-intro { max-width:700px; margin-bottom:30px; }
 .section-number {
-  position:absolute; top:30px; right:5%;
-  font:700 70px/1 var(--heading); color:rgba(255,255,255,.055);
+  position:absolute;
+  right:5%;
+  top:25px;
+  font:800 76px/1 var(--heading);
+  color:rgba(255,255,255,.06);
   pointer-events:none;
 }
-#scrollProgress {
-  position:fixed; top:0; left:0; height:3px; width:0;
-  z-index:110; background:linear-gradient(90deg,var(--green),var(--lime));
-  box-shadow:0 0 16px var(--green);
+#progress {
+  position:fixed;
+  top:0;
+  left:0;
+  height:3px;
+  width:0;
+  z-index:120;
+  background:linear-gradient(90deg,var(--green),var(--lime));
+  box-shadow:0 0 15px var(--green);
 }
 header {
-  position:fixed; top:0; left:0; width:100%; z-index:100;
-  background:rgba(5,9,12,.78); backdrop-filter:blur(22px);
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:100;
+  background:rgba(7,11,16,.84);
+  backdrop-filter:blur(20px);
   border-bottom:1px solid var(--line);
 }
-nav { height:76px; display:flex; align-items:center; justify-content:space-between; }
+nav {
+  height:76px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
 .logo {
-  font:italic 900 34px/.9 var(--heading);
-  letter-spacing:-1.5px; white-space:nowrap;
+  font:italic 900 36px/.9 var(--heading);
+  letter-spacing:-1.5px;
+  white-space:nowrap;
 }
 .logo span { color:var(--green); }
-.navlinks { display:flex; gap:clamp(14px,2vw,30px); align-items:center; }
+.navlinks { display:flex; align-items:center; gap:22px; }
 .navlinks a {
-  font-size:11px; font-weight:700; letter-spacing:1.3px;
-  color:var(--muted); position:relative; padding:12px 0;
-  transition:color .3s;
+  position:relative;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1px;
+  color:var(--muted);
+  padding:12px 0;
+  transition:color .25s;
 }
 .navlinks a::after {
-  content:""; position:absolute; bottom:4px; left:0;
-  width:100%; height:2px; background:var(--green);
-  transform:scaleX(0); transform-origin:left; transition:transform .3s;
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:4px;
+  width:100%;
+  height:2px;
+  background:var(--green);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .3s;
 }
 .navlinks a:hover,.navlinks a.active { color:var(--white); }
-.navlinks a:hover::after,.navlinks a.active::after { transform:scaleX(1); }
-#menu {
-  display:none; border:1px solid var(--line); background:var(--surface);
-  border-radius:10px; padding:10px 15px;
+.navlinks a:hover::after,.navlinks a.active::after {
+  transform:scaleX(1);
 }
+#menu {
+  display:none;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:10px 14px;
+}
+
 .hero {
-  position:relative; min-height:100svh; display:flex; align-items:center;
-  isolation:isolate; overflow:hidden; padding:140px 0 100px;
+  min-height:100svh;
+  position:relative;
+  display:flex;
+  align-items:center;
+  isolation:isolate;
+  overflow:hidden;
+  padding:145px 0 105px;
 }
 .stadium {
-  position:absolute; inset:0; z-index:-3;
-  background:#101d26 url("stadium.jpg") center/cover no-repeat;
+  position:absolute;
+  inset:0;
+  z-index:-4;
+  background:#10232a url("stadium.jpg") center/cover no-repeat;
 }
-.stadium video { width:100%; height:100%; object-fit:cover; }
+.stadium video {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
 .stadium::after {
-  content:""; position:absolute; inset:0;
+  content:"";
+  position:absolute;
+  inset:0;
   background:
-    linear-gradient(90deg,rgba(5,9,12,.92),rgba(5,9,12,.42) 55%,rgba(5,9,12,.12)),
-    linear-gradient(0deg,var(--bg),transparent 40%,rgba(5,9,12,.35));
+    linear-gradient(90deg,rgba(7,11,16,.91),rgba(7,11,16,.42) 60%,rgba(7,11,16,.18)),
+    linear-gradient(0deg,var(--bg),transparent 40%,rgba(7,11,16,.3));
 }
-.beams {
-  position:absolute; inset:-20%; z-index:-2; pointer-events:none;
-  background:conic-gradient(from 210deg at 85% 0%,
-    transparent 0deg,rgba(110,255,225,.12) 9deg,
+.floodlights {
+  position:absolute;
+  inset:-20%;
+  z-index:-2;
+  pointer-events:none;
+  background:conic-gradient(from 205deg at 82% 0%,
+    transparent 0deg,rgba(125,255,224,.16) 8deg,
     transparent 20deg,transparent 360deg);
-  animation:lights 12s ease-in-out infinite alternate;
+  animation:lights 10s ease-in-out infinite alternate;
 }
 @keyframes lights {
-  from { transform:rotate(-8deg); opacity:.4; }
-  to { transform:rotate(8deg); opacity:1; }
+  from { transform:rotate(-7deg); opacity:.4; }
+  to { transform:rotate(7deg); opacity:1; }
 }
 .hero-grid {
-  position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.16;
-  background-image:linear-gradient(var(--line) 1px,transparent 1px),
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.16;
+  background-image:
+    linear-gradient(var(--line) 1px,transparent 1px),
     linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:90px 90px;
-  mask-image:linear-gradient(transparent 30%,black);
+  background-size:80px 80px;
+  mask-image:linear-gradient(transparent 25%,black);
 }
-.hero-content { position:relative; }
 .hero h1 {
-  font:italic 900 clamp(90px,17vw,250px)/.78 var(--heading);
-  letter-spacing:-.055em; margin:32px 0 24px;
-  background:linear-gradient(180deg,#fff 12%,#d9e3e8 44%,#71848f 80%,#e9f2f5);
-  -webkit-background-clip:text; background-clip:text; color:transparent;
-  animation:enter .9s var(--ease) both;
+  font:italic 900 clamp(85px,16vw,235px)/.82 var(--heading);
+  letter-spacing:-.05em;
+  margin:32px 0 22px;
+  background:linear-gradient(180deg,#fff 10%,#d5e1e7 42%,#80939e 78%,#e8f1f5);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:entrance 1s var(--ease) both;
 }
 .hero h1 span {
-  color:var(--green); -webkit-text-stroke:1px var(--green);
-  filter:drop-shadow(0 0 16px #40ffb055);
+  color:var(--green);
+  filter:drop-shadow(0 0 15px #46ffb166);
 }
 .hero h2 {
-  font:italic 700 clamp(30px,4.5vw,64px)/1 var(--heading);
-  text-transform:uppercase; letter-spacing:.02em;
+  font:italic 800 clamp(32px,4.8vw,68px)/1 var(--heading);
+  text-transform:uppercase;
 }
-.hero p { max-width:540px; margin-top:20px; font-size:17px; }
-@keyframes enter {
-  from { opacity:0; transform:translateY(45px) skewY(3deg); }
+.hero p { max-width:560px; margin-top:18px; font-size:17px; }
+@keyframes entrance {
+  from { opacity:0; transform:translateY(40px) skewY(3deg); }
   to { opacity:1; transform:translateY(0) skewY(0); }
 }
-.actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:30px; }
-.btn {
-  display:inline-flex; align-items:center; justify-content:center; gap:12px;
-  padding:16px 26px; border:1px solid var(--green); border-radius:4px;
-  background:var(--green); color:#06150e; font-weight:700;
-  text-transform:uppercase; font-size:12px; letter-spacing:1.2px;
-  transition:transform .3s var(--ease),box-shadow .3s,background .3s;
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:28px;
 }
-.btn:hover { transform:translateY(-4px); box-shadow:0 8px 32px #40ffb044; }
-.btn.secondary { color:var(--white); background:rgba(10,20,25,.65); border-color:var(--line); }
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:16px 24px;
+  border:1px solid var(--green);
+  border-radius:5px;
+  background:var(--green);
+  color:#07150f;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  transition:transform .3s var(--ease),box-shadow .3s;
+}
+.btn:hover {
+  transform:translateY(-4px);
+  box-shadow:0 8px 30px #46ffb144;
+}
+.btn.secondary {
+  color:var(--white);
+  background:rgba(10,20,25,.7);
+  border-color:var(--line);
+}
 .hero-bottom {
-  position:absolute; bottom:28px; left:5%; right:5%;
-  display:flex; justify-content:space-between; align-items:center;
-  color:var(--muted); font-size:10px; letter-spacing:2px; text-transform:uppercase;
+  position:absolute;
+  bottom:28px;
+  left:5%;
+  right:5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
 }
 .live-dot {
-  display:inline-block; width:8px; height:8px; border-radius:50%;
-  background:var(--green); box-shadow:0 0 12px var(--green); margin-right:8px;
+  display:inline-block;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 12px var(--green);
+  margin-right:8px;
   animation:pulse 2s infinite;
 }
-@keyframes pulse { 50% { opacity:.45; } }
+@keyframes pulse { 50% { opacity:.4; } }
 #motionToggle {
-  background:rgba(5,9,12,.65); border:1px solid var(--line);
-  padding:8px 12px; border-radius:6px; font-size:11px;
+  background:rgba(7,11,16,.8);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:8px 12px;
+  font-size:11px;
 }
 .ticker {
-  overflow:hidden; background:var(--green); color:#06150e;
-  transform:rotate(-1deg) scale(1.015); position:relative; z-index:2;
+  position:relative;
+  z-index:2;
+  overflow:hidden;
+  background:var(--green);
+  color:#07150f;
+  transform:rotate(-1deg) scale(1.015);
 }
-.ticker-track { display:flex; width:max-content; animation:marquee 30s linear infinite; }
-.ticker-group { display:flex; align-items:center; flex-shrink:0; }
+.ticker-track {
+  display:flex;
+  width:max-content;
+  animation:marquee 28s linear infinite;
+}
+.ticker-group { display:flex; flex-shrink:0; }
 .ticker span {
-  padding:17px 26px; font:800 22px/1 var(--heading); letter-spacing:2px;
+  padding:17px 26px;
+  font:800 23px/1 var(--heading);
+  letter-spacing:2px;
 }
 @keyframes marquee { to { transform:translateX(-50%); } }
+
 .profile-bg {
-  background:radial-gradient(ellipse at 80% 20%,#11362c 0%,transparent 48%);
+  background:radial-gradient(ellipse at 85% 15%,#123b30,transparent 55%);
 }
-.stats { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
 .stat {
-  position:relative; padding:30px 24px; border:1px solid var(--line);
-  background:linear-gradient(145deg,#14242a,#0b1217);
-  border-radius:8px; overflow:hidden;
+  position:relative;
+  padding:28px 22px;
+  background:linear-gradient(145deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow:hidden;
 }
 .stat::before {
-  content:""; position:absolute; top:0; left:0; width:40%; height:3px;
-  background:var(--green); box-shadow:0 0 14px var(--green);
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:45%;
+  height:3px;
+  background:var(--green);
+  box-shadow:0 0 16px var(--green);
 }
-.stat strong { display:block; font:800 clamp(48px,6vw,88px)/1 var(--heading); }
-.stat small { color:var(--green); font-size:11px; letter-spacing:2px; font-weight:700; }
-.split { display:grid; grid-template-columns:1fr 1.1fr; gap:clamp(30px,6vw,90px); align-items:center; }
+.stat strong {
+  display:block;
+  font:800 clamp(48px,6vw,88px)/1 var(--heading);
+}
+.stat small {
+  color:var(--green);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2px;
+}
+.split {
+  display:grid;
+  grid-template-columns:1fr 1.1fr;
+  align-items:center;
+  gap:clamp(30px,6vw,85px);
+}
 .frame {
-  position:relative; overflow:hidden; border:1px solid var(--line);
-  border-radius:12px; background:var(--surface);
+  position:relative;
+  overflow:hidden;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
 }
-.frame img { height:100%; min-height:400px; transition:transform .8s var(--ease); }
-.frame:hover img { transform:scale(1.045); }
+.frame img {
+  min-height:380px;
+  max-height:620px;
+  transition:transform .8s var(--ease);
+}
+.frame:hover img { transform:scale(1.05); }
 .frame::after {
-  content:""; position:absolute; inset:0; pointer-events:none;
-  background:linear-gradient(0deg,rgba(5,9,12,.8),transparent 45%);
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(0deg,rgba(7,11,16,.85),transparent 45%);
 }
 .frame figcaption {
-  position:absolute; z-index:1; bottom:20px; left:22px;
-  font:700 20px var(--heading); text-transform:uppercase; letter-spacing:2px;
+  position:absolute;
+  z-index:1;
+  bottom:22px;
+  left:22px;
+  font:700 22px var(--heading);
+  text-transform:uppercase;
+  letter-spacing:2px;
 }
-.chips { display:flex; flex-wrap:wrap; gap:9px; margin-top:24px; }
+.chips {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:22px;
+}
 .chip {
-  padding:9px 15px; border:1px solid #40ffb044; border-radius:30px;
-  color:var(--green); font-size:12px; font-weight:600;
+  padding:9px 15px;
+  border:1px solid #46ffb144;
+  border-radius:30px;
+  color:var(--green);
+  font-size:12px;
+  font-weight:600;
 }
 #about p + p,#journey p + p { margin-top:14px; }
+
 .tactical {
-  background:linear-gradient(150deg,#0e1d22,#07110e);
-  border:1px solid var(--line); border-radius:18px; padding:clamp(20px,4vw,48px);
-  display:grid; grid-template-columns:1.2fr .8fr; gap:40px; align-items:center;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  align-items:center;
+  gap:40px;
+  padding:clamp(20px,4vw,48px);
+  background:linear-gradient(150deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);
+  border-radius:18px;
 }
 .pitch {
-  position:relative; aspect-ratio:1.55; border:2px solid #a0ffcf77;
+  position:relative;
+  aspect-ratio:1.55;
+  border:2px solid #baffd188;
   background:repeating-linear-gradient(90deg,#124d37 0 10%,#103e2f 10% 20%);
-  border-radius:4px; overflow:hidden;
+  border-radius:5px;
+  overflow:hidden;
 }
 .pitch::before {
-  content:""; position:absolute; top:0; bottom:0; left:50%; border-left:2px solid #baffd177;
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:50%;
+  border-left:2px solid #baffd177;
 }
 .circle {
-  position:absolute; top:50%; left:50%; width:24%; aspect-ratio:1;
-  border:2px solid #baffd177; border-radius:50%; transform:translate(-50%,-50%);
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:24%;
+  aspect-ratio:1;
+  border:2px solid #baffd177;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
 }
-.penalty { position:absolute; top:23%; height:54%; width:16%; border:2px solid #baffd177; }
+.penalty {
+  position:absolute;
+  top:23%;
+  height:54%;
+  width:16%;
+  border:2px solid #baffd177;
+}
 .penalty.left { left:-2px; }
 .penalty.right { right:-2px; }
 .pitch-dot {
-  position:absolute; width:9px; height:9px; background:#a4d8bc;
-  border-radius:50%; transform:translate(-50%,-50%);
+  position:absolute;
+  width:9px;
+  height:9px;
+  background:#baffd1;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
 }
 .winger {
-  position:absolute; left:80%; top:22%; width:36px; height:36px;
-  display:grid; place-items:center; border-radius:50%; background:var(--green);
-  color:#06150e; font-weight:700; transform:translate(-50%,-50%);
-  box-shadow:0 0 25px var(--green);
-  animation:positionPulse 2s ease-in-out infinite;
+  position:absolute;
+  left:76%;
+  top:76%;
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--green);
+  color:#07150f;
+  font-weight:700;
+  box-shadow:0 0 22px var(--green);
+  transform:translate(-50%,-50%);
+  transition:left .8s var(--ease),top .8s var(--ease);
 }
-@keyframes positionPulse {
-  50% { box-shadow:0 0 0 14px #40ffb020,0 0 28px #40ffb055; }
+.tactical h3 {
+  font:800 44px/1 var(--heading);
+  text-transform:uppercase;
+  margin:14px 0;
 }
-.tactical h3 { font:800 44px/1 var(--heading); text-transform:uppercase; margin:12px 0; }
-.skills { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.mode-buttons { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+.mode-buttons button {
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:var(--panel);
+  padding:10px 14px;
+  font-size:12px;
+}
+.mode-buttons button[aria-pressed="true"] {
+  color:var(--bg);
+  background:var(--green);
+  border-color:var(--green);
+}
+
+.skills {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
 .skill {
-  position:relative; padding:30px; min-height:210px;
-  background:linear-gradient(140deg,#15252b,#0b1318);
-  border:1px solid var(--line); border-radius:12px;
-  transition:transform .35s var(--ease),border-color .35s,box-shadow .35s;
+  position:relative;
+  padding:28px;
+  min-height:200px;
   overflow:hidden;
+  background:linear-gradient(140deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);
+  border-radius:12px;
+  transition:transform .35s var(--ease),border-color .35s;
 }
-.skill:hover { transform:translateY(-8px); border-color:#40ffb088; box-shadow:0 15px 40px #0005; }
-.skill .index { color:var(--green); font-size:12px; letter-spacing:2px; }
-.skill h3 { font:800 36px/1 var(--heading); text-transform:uppercase; margin:24px 0 10px; }
+.skill:hover { transform:translateY(-7px); border-color:var(--green); }
+.skill .index {
+  color:var(--green);
+  font-size:11px;
+  letter-spacing:2px;
+}
+.skill h3 {
+  font:800 36px/1 var(--heading);
+  text-transform:uppercase;
+  margin:22px 0 10px;
+}
 .skill p { font-size:14px; }
 #journey {
-  background:linear-gradient(180deg,transparent,#0c1a20 40%,transparent);
+  background:linear-gradient(180deg,transparent,#0e1c23 40%,transparent);
 }
-.timeline { margin:30px 0 0 12px; border-left:2px solid #40ffb055; padding-left:34px; }
-.event { position:relative; padding:0 0 40px; }
+.timeline {
+  margin:30px 0 0 12px;
+  border-left:2px solid #46ffb155;
+  padding-left:32px;
+}
+.event { position:relative; padding:0 0 35px; }
 .event:last-child { padding-bottom:0; }
 .event::before {
-  content:""; position:absolute; left:-42px; top:4px; width:14px; height:14px;
-  background:var(--green); border-radius:50%; box-shadow:0 0 18px #40ffb077;
+  content:"";
+  position:absolute;
+  left:-40px;
+  top:4px;
+  width:14px;
+  height:14px;
+  background:var(--green);
+  border-radius:50%;
+  box-shadow:0 0 18px #46ffb177;
 }
 .event small { color:var(--green); font-weight:700; letter-spacing:2px; }
 .event h3 { font:800 34px/1 var(--heading); margin:9px 0; }
 .quote {
-  position:relative; padding:clamp(35px,7vw,100px);
-  border:1px solid #40ffb044; border-radius:16px; overflow:hidden;
-  background:radial-gradient(ellipse at 90% 10%,#1b533d,transparent 55%),var(--surface);
+  position:relative;
+  padding:clamp(30px,7vw,90px);
+  border:1px solid #46ffb144;
+  border-radius:18px;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 90% 10%,#1b533d,transparent 55%),var(--panel);
 }
 .quote blockquote {
-  margin:24px 0; max-width:900px;
-  font:italic 800 clamp(40px,6.5vw,92px)/.98 var(--heading);
+  margin:24px 0;
+  max-width:900px;
+  font:italic 800 clamp(38px,6vw,85px)/.98 var(--heading);
   text-transform:uppercase;
 }
-.gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
-.gallery button {
-  position:relative; padding:0; border:1px solid var(--line); border-radius:12px;
-  overflow:hidden; background:var(--surface); text-align:left;
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
 }
-.gallery img { aspect-ratio:3/4; transition:transform .65s var(--ease); }
-.gallery button:hover img { transform:scale(1.08); }
+.gallery button {
+  position:relative;
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  background:var(--panel);
+}
+.gallery img {
+  aspect-ratio:3/4;
+  transition:transform .65s var(--ease);
+}
+.gallery button:hover img { transform:scale(1.07); }
 .gallery button::after {
-  content:"↗"; position:absolute; right:12px; bottom:12px;
-  background:rgba(5,9,12,.8); border:1px solid var(--line);
-  width:36px; height:36px; display:grid; place-items:center; border-radius:50%;
+  content:"↗";
+  position:absolute;
+  right:12px;
+  bottom:12px;
+  background:rgba(7,11,16,.8);
+  border:1px solid var(--line);
+  width:36px;
+  height:36px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
 }
 dialog {
-  width:min(1000px,94vw); max-height:92vh; padding:16px;
-  background:var(--surface); color:var(--white); border:1px solid var(--line);
+  width:min(1000px,94vw);
+  max-height:92vh;
+  padding:16px;
+  background:var(--panel);
+  color:var(--white);
+  border:1px solid var(--line);
   border-radius:14px;
 }
-dialog::backdrop { background:rgba(0,0,0,.88); backdrop-filter:blur(8px); }
-#viewerImg { width:100%; height:min(70vh,720px); object-fit:contain; }
-.viewer-controls { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:12px; }
+dialog::backdrop { background:#000e; backdrop-filter:blur(8px); }
+#viewerImg { height:min(70vh,720px); object-fit:contain; }
+.viewer-controls {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-top:12px;
+}
 .viewer-controls button {
-  background:var(--surface2); border:1px solid var(--line); border-radius:8px; padding:10px 14px;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:10px;
 }
 .contact { text-align:center; }
-.contact .kicker,.contact .actions,.contact .chips { justify-content:center; }
-.contact .quote p { max-width:650px; margin:auto; }
-footer { border-top:1px solid var(--line); padding:36px 0; text-align:center; }
+.contact .kicker,.contact .actions,.contact .chips {
+  justify-content:center;
+}
+.contact p { max-width:650px; margin:auto; }
+footer {
+  border-top:1px solid var(--line);
+  padding:36px 0;
+  text-align:center;
+}
 footer p { font-size:12px; margin-top:12px; }
-.reveal { opacity:1; }
-.motion .reveal { opacity:0; transform:translateY(36px); transition:opacity .8s var(--ease),transform .8s var(--ease); }
+
+.motion .reveal {
+  opacity:0;
+  transform:translateY(32px);
+  transition:opacity .8s var(--ease),transform .8s var(--ease);
+}
 .motion .reveal.visible { opacity:1; transform:translateY(0); }
-.motion .reveal .stagger { transition-delay:var(--delay,0ms); }
-.paused *,.paused *::before,.paused *::after { animation-play-state:paused!important; }
-@media(max-width:900px) {
+.paused *,.paused *::before,.paused *::after {
+  animation-play-state:paused!important;
+}
+@media(max-width:950px) {
   #menu { display:block; }
   .navlinks {
-    display:none; position:absolute; top:76px; left:0; width:100%;
-    padding:18px 5%; background:#0b151a; flex-direction:column; align-items:stretch;
+    display:none;
+    position:absolute;
+    top:76px;
+    left:0;
+    width:100%;
+    padding:18px 5%;
+    background:var(--panel);
+    flex-direction:column;
+    align-items:stretch;
+    gap:5px;
   }
   .navlinks.open { display:flex; }
   .split,.tactical { grid-template-columns:1fr; }
   .skills { grid-template-columns:repeat(2,1fr); }
   .gallery { grid-template-columns:repeat(2,1fr); }
-  .hero h1 { font-size:clamp(80px,17vw,160px); }
 }
 @media(max-width:560px) {
   section { padding:65px 0; }
-  .stats,.skills { grid-template-columns:repeat(2,1fr); }
-  .stat,.skill { padding:20px 15px; }
-  .skill h3 { font-size:27px; }
-  .hero { min-height:90svh; }
+  .stats { grid-template-columns:repeat(2,1fr); }
+  .skills { grid-template-columns:1fr; }
   .hero h1 { font-size:19vw; }
   .hero p { font-size:15px; }
   .hero-bottom { letter-spacing:.5px; }
-  .frame img { min-height:300px; }
-  .section-number { font-size:44px; }
+  .frame img { min-height:280px; }
+  .section-number { font-size:45px; }
+  .viewer-controls { flex-wrap:wrap; }
 }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {
-    animation-duration:.01ms!important; animation-iteration-count:1!important;
-    transition-duration:.01ms!important; scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
   }
   .motion .reveal { opacity:1; transform:none; }
 }
@@ -363,7 +668,7 @@ footer p { font-size:12px; margin-top:12px; }
 </head>
 
 <body>
-<div id="scrollProgress"></div>
+<div id="progress"></div>
 
 <header>
   <nav class="wrap">
@@ -372,6 +677,7 @@ footer p { font-size:12px; margin-top:12px; }
     <div class="navlinks" id="navlinks">
       <a href="#home">HOME</a>
       <a href="#about">PROFILE</a>
+      <a href="#tactics">TACTICS</a>
       <a href="#skills">SKILLS</a>
       <a href="#journey">JOURNEY</a>
       <a href="#gallery">GALLERY</a>
@@ -388,9 +694,9 @@ footer p { font-size:12px; margin-top:12px; }
       <source src="stadium.mp4" type="video/mp4">
     </video>
   </div>
-  <div class="beams"></div>
+  <div class="floodlights"></div>
   <div class="hero-grid"></div>
-  <div class="wrap hero-content">
+  <div class="wrap">
     <div class="kicker">Ghana · Football Player Portfolio</div>
     <h1>ISAAC<span>✰</span>JR</h1>
     <h2>The Road to Greatness</h2>
@@ -420,16 +726,16 @@ footer p { font-size:12px; margin-top:12px; }
   </div>
 </div>
 
-<section class="profile-bg">
+<section class="profile-bg" id="stats">
   <span class="section-number">01</span>
   <div class="wrap reveal">
     <div class="kicker">Player performance</div>
     <h2 class="heading">Match <span class="outline">numbers.</span></h2>
     <div class="stats">
-      <div class="stat"><strong data-count="23">23</strong><small>MATCHES</small></div>
-      <div class="stat"><strong data-count="11">11</strong><small>GOALS</small></div>
-      <div class="stat"><strong data-count="12">12</strong><small>ASSISTS</small></div>
-      <div class="stat"><strong data-count="13">13</strong><small>AGE</small></div>
+      <div class="stat"><strong id="matches">23</strong><small>MATCHES</small></div>
+      <div class="stat"><strong id="goals">11</strong><small>GOALS</small></div>
+      <div class="stat"><strong id="assists">12</strong><small>ASSISTS</small></div>
+      <div class="stat"><strong id="age">13</strong><small>AGE</small></div>
     </div>
   </div>
 </section>
@@ -460,68 +766,79 @@ footer p { font-size:12px; margin-top:12px; }
   </div>
 </section>
 
-<section>
+<section id="tactics">
+  <span class="section-number">03</span>
   <div class="wrap reveal">
     <div class="kicker">Tactical profile</div>
     <h2 class="heading">On the <span class="accent">pitch.</span></h2>
     <div class="tactical">
       <div class="pitch" role="img" aria-label="Illustrative football pitch with right-wing position highlighted">
         <div class="circle"></div>
-        <div class="penalty left"></div><div class="penalty right"></div>
+        <div class="penalty left"></div>
+        <div class="penalty right"></div>
         <i class="pitch-dot" style="left:20%;top:50%"></i>
         <i class="pitch-dot" style="left:35%;top:30%"></i>
         <i class="pitch-dot" style="left:35%;top:70%"></i>
         <i class="pitch-dot" style="left:55%;top:50%"></i>
-        <i class="pitch-dot" style="left:70%;top:70%"></i>
-        <div class="winger">RW</div>
+        <i class="pitch-dot" style="left:70%;top:30%"></i>
+        <div class="winger" id="winger">RW</div>
       </div>
       <div>
         <div class="kicker">Position 01</div>
-        <h3>Right winger</h3>
-        <p>Left-footed attacking player focused on movement, dribbling,
-          creating chances and developing finishing ability.</p>
-        <div class="chips"><span class="chip">RW</span><span class="chip">Left foot</span></div>
+        <h3 id="tacticTitle">Right winger</h3>
+        <p id="tacticText">Left-footed attacking player focused on movement,
+          dribbling, creating chances and developing finishing ability.</p>
+        <div class="mode-buttons">
+          <button id="positionMode" aria-pressed="true">Starting position</button>
+          <button id="attackMode" aria-pressed="false">Attacking movement</button>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <section id="skills">
-  <span class="section-number">03</span>
+  <span class="section-number">04</span>
   <div class="wrap reveal">
     <div class="kicker">Playing identity</div>
     <h2 class="heading">Skills &amp; <span class="outline">attributes.</span></h2>
     <div class="skills">
       <article class="skill">
         <span class="index">01 / TECHNIQUE</span>
-        <h3>Dribbling</h3><p>Close control and changes of direction to move past opponents.</p>
+        <h3>Dribbling</h3>
+        <p>Close control and changes of direction to move past opponents.</p>
       </article>
       <article class="skill">
         <span class="index">02 / MOVEMENT</span>
-        <h3>Speed</h3><p>Accelerating into space and making forward runs down the wing.</p>
+        <h3>Speed</h3>
+        <p>Accelerating into space and making forward runs down the wing.</p>
       </article>
       <article class="skill">
         <span class="index">03 / CREATIVITY</span>
-        <h3>Chance creation</h3><p>Looking for passing lanes and opportunities for teammates.</p>
+        <h3>Chance creation</h3>
+        <p>Looking for passing lanes and opportunities for teammates.</p>
       </article>
       <article class="skill">
         <span class="index">04 / ATTACK</span>
-        <h3>Finishing</h3><p>Developing left-footed shooting and movement in attacking areas.</p>
+        <h3>Finishing</h3>
+        <p>Developing left-footed shooting and movement in attacking areas.</p>
       </article>
       <article class="skill">
         <span class="index">05 / GAME IQ</span>
-        <h3>Decision-making</h3><p>Reading the game and choosing when to pass, dribble or shoot.</p>
+        <h3>Decision-making</h3>
+        <p>Reading the game and choosing when to pass, dribble or shoot.</p>
       </article>
       <article class="skill">
         <span class="index">06 / MINDSET</span>
-        <h3>Discipline</h3><p>Learning from coaching, practising consistently and respecting the team.</p>
+        <h3>Discipline</h3>
+        <p>Learning from coaching, practising consistently and respecting the team.</p>
       </article>
     </div>
   </div>
 </section>
 
 <section id="journey">
-  <span class="section-number">04</span>
+  <span class="section-number">05</span>
   <div class="wrap split reveal">
     <div>
       <div class="kicker">The story so far</div>
@@ -556,10 +873,37 @@ footer p { font-size:12px; margin-top:12px; }
   </div>
 </section>
 
-<section>
+<section id="development">
+  <span class="section-number">06</span>
+  <div class="wrap reveal">
+    <div class="kicker">Player development</div>
+    <h2 class="heading">The next <span class="accent">level.</span></h2>
+    <p class="section-intro">My football development is about learning,
+      improving and becoming a dependable player on and off the pitch.</p>
+    <div class="skills">
+      <article class="skill">
+        <span class="index">FOCUS / 01</span>
+        <h3>Technical growth</h3>
+        <p>Developing first touch, ball control, passing and confident use of both feet.</p>
+      </article>
+      <article class="skill">
+        <span class="index">FOCUS / 02</span>
+        <h3>Game awareness</h3>
+        <p>Understanding space, movement, teamwork and attacking decisions.</p>
+      </article>
+      <article class="skill">
+        <span class="index">FOCUS / 03</span>
+        <h3>Player mindset</h3>
+        <p>Listening to coaches, staying disciplined and balancing training with rest and school.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="coaching">
   <div class="wrap split reveal">
     <figure class="frame">
-      <img src="photo1.jpg" alt="Isaac Jr on the football journey" loading="lazy">
+      <img src="photo1.jpg" alt="Isaac Jr football journey" loading="lazy">
       <figcaption>Football development</figcaption>
     </figure>
     <div>
@@ -576,7 +920,7 @@ footer p { font-size:12px; margin-top:12px; }
   </div>
 </section>
 
-<section>
+<section id="mindset">
   <div class="wrap reveal">
     <div class="quote">
       <div class="kicker">Faith &amp; mindset</div>
@@ -587,40 +931,35 @@ footer p { font-size:12px; margin-top:12px; }
 </section>
 
 <section id="gallery">
-  <span class="section-number">05</span>
+  <span class="section-number">07</span>
   <div class="wrap reveal">
     <div class="kicker">Football moments</div>
     <h2 class="heading">Matchday <span class="accent">gallery.</span></h2>
-    <p class="section-intro">Explore the football moments behind the journey. Select a photo to open it.</p>
+    <p class="section-intro">Explore the football moments behind the journey.
+      Select a photo to open the full-screen viewer.</p>
     <div class="gallery" id="galleryGrid"></div>
   </div>
 </section>
 
 <section id="contact">
-  <span class="section-number">06</span>
+  <span class="section-number">08</span>
   <div class="wrap reveal">
     <div class="quote contact">
       <div class="kicker">Opportunities &amp; contact</div>
       <h2 class="heading">Connect with <span class="accent">the team.</span></h2>
       <p>For academy opportunities, scouting enquiries and football
-        collaborations, contact my parent or guardian through the email below.</p>
+        collaborations, contact my parent or guardian.</p>
       <div class="actions">
-        <!-- Replace with your parent or guardian's approved email. -->
-        <a class="btn" href="mailto:YOUR_EMAIL@example.com">Send an enquiry ↗</a>
+        <a class="btn" id="emailLink" href="#">Send an enquiry ↗</a>
         <a class="btn secondary" href="#home">Back to top ↑</a>
       </div>
-      <div class="chips">
-        <!-- Replace these with your approved social profile URLs. -->
-        <a class="chip" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-        <a class="chip" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
-        <a class="chip" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-      </div>
+      <div class="chips" id="socialLinks"></div>
     </div>
   </div>
 </section>
 </main>
 
-<dialog id="viewer">
+<dialog id="viewer" aria-label="Football photo viewer">
   <img id="viewerImg" alt="Football gallery photo">
   <div class="viewer-controls">
     <button id="prevPhoto">← Previous</button>
@@ -638,45 +977,110 @@ footer p { font-size:12px; margin-top:12px; }
 </footer>
 
 <script>
-const menu = document.getElementById("menu");
-const navlinks = document.getElementById("navlinks");
-const video = document.getElementById("stadiumVideo");
+/* ==================================================
+   EDIT YOUR WEBSITE DETAILS HERE
+================================================== */
+
+const CONFIG = {
+  matches:23,
+  goals:11,
+  assists:12,
+  age:13,
+
+  // Use a parent or guardian's approved contact email.
+  // Leave blank until you have permission.
+  email:"",
+
+  // Paste approved profile URLs inside the quotation marks.
+  instagram:"",
+  tiktok:"",
+  youtube:"",
+
+  photos:[
+    "gallery1.jpg",
+    "gallery2.jpg",
+    "gallery3.jpg",
+    "gallery4.jpg",
+    "photo3.jpg",
+    "photo4.jpg",
+    "photo5.jpg",
+    "photo6.jpg",
+    "photo7.jpg",
+    "photo8.jpg",
+    "photo9.jpg",
+    "photo10.jpg"
+  ]
+};
+
+/* PLAYER STATISTICS */
+
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const video = document.getElementById("stadiumVideo");
 const motionToggle = document.getElementById("motionToggle");
 let paused = reduced;
 
 function setMotion() {
-  document.body.classList.toggle("paused", paused);
+  document.body.classList.toggle("paused",paused);
   motionToggle.textContent = paused ? "Resume motion" : "Pause motion";
-  if (paused) video.pause();
-  else video.play().catch(() => {});
-  if (paused) {
+  if(paused) {
+    video.pause();
     document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
+  } else {
+    video.play().catch(() => {});
   }
 }
-motionToggle.addEventListener("click", () => {
+
+motionToggle.addEventListener("click",() => {
   paused = !paused;
   setMotion();
 });
+
+video.addEventListener("error",() => {
+  video.style.display = "none";
+});
+video.querySelector("source").addEventListener("error",() => {
+  video.style.display = "none";
+});
+
 setMotion();
-video.addEventListener("error", () => { video.style.display = "none"; });
+
+const statKeys = ["matches","goals","assists","age"];
+statKeys.forEach(key => {
+  document.getElementById(key).textContent = CONFIG[key];
+});
+
+/* MOBILE NAVIGATION */
+
+const menu = document.getElementById("menu");
+const navlinks = document.getElementById("navlinks");
 
 function closeMenu() {
   navlinks.classList.remove("open");
   menu.setAttribute("aria-expanded","false");
   menu.textContent = "☰ Menu";
 }
-menu.addEventListener("click", () => {
+
+menu.addEventListener("click",() => {
   const open = navlinks.classList.toggle("open");
   menu.setAttribute("aria-expanded",String(open));
   menu.textContent = open ? "✕ Close" : "☰ Menu";
 });
-navlinks.querySelectorAll("a").forEach(a => a.addEventListener("click",closeMenu));
-document.addEventListener("keydown", e => { if(e.key === "Escape") closeMenu(); });
+
+navlinks.querySelectorAll("a").forEach(a => {
+  a.addEventListener("click",closeMenu);
+});
+
+document.addEventListener("keydown",e => {
+  if(e.key === "Escape") closeMenu();
+});
+
 document.getElementById("year").textContent = new Date().getFullYear();
 
-if ("IntersectionObserver" in window && !reduced) {
+/* SCROLL REVEALS AND NUMBER ANIMATION */
+
+if("IntersectionObserver" in window && !reduced && !paused) {
   document.body.classList.add("motion");
+
   const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if(entry.isIntersecting) {
@@ -684,83 +1088,176 @@ if ("IntersectionObserver" in window && !reduced) {
         revealObserver.unobserve(entry.target);
       }
     });
-  },{threshold:0.05});
-  document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+  },{threshold:.05});
+
+  document.querySelectorAll(".reveal").forEach(el => {
+    revealObserver.observe(el);
+  });
 
   const counterObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if(!entry.isIntersecting) return;
       const el = entry.target;
-      const end = Number(el.dataset.count);
+      const end = Number(CONFIG[el.id]);
       counterObserver.unobserve(el);
       let start;
+
       function tick(now) {
-        if(paused) { el.textContent = end; return; }
+        if(paused) {
+          el.textContent = end;
+          return;
+        }
         if(start === undefined) start = now;
         const t = Math.min((now-start)/1100,1);
         el.textContent = Math.round(end*(1-Math.pow(1-t,3)));
         if(t<1) requestAnimationFrame(tick);
       }
+
       requestAnimationFrame(tick);
     });
-  },{threshold:0.4});
-  document.querySelectorAll("[data-count]").forEach(el => counterObserver.observe(el));
+  },{threshold:.4});
+
+  statKeys.forEach(key => {
+    counterObserver.observe(document.getElementById(key));
+  });
 }
 
-const sections = [...document.querySelectorAll("main [id]")].filter(el => el.id !== "stadiumVideo");
+/* SCROLL PROGRESS AND ACTIVE NAVIGATION */
+
+const navItems = [...navlinks.querySelectorAll("a")];
+const navSections = navItems.map(a => {
+  return document.querySelector(a.getAttribute("href"));
+}).filter(Boolean);
+
+let scrollPending = false;
+
 function updateScroll() {
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  document.getElementById("scrollProgress").style.width =
-    (max > 0 ? window.scrollY/max*100 : 0) + "%";
+  const max = document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById("progress").style.width =
+    (max>0 ? window.scrollY/max*100 : 0)+"%";
+
   let current = "home";
-  sections.forEach(el => {
+  navSections.forEach(el => {
     if(el.getBoundingClientRect().top <= 150) current = el.id;
   });
-  navlinks.querySelectorAll("a").forEach(a => {
-    a.classList.toggle("active",a.getAttribute("href") === "#" + current);
+
+  navItems.forEach(a => {
+    a.classList.toggle("active",a.getAttribute("href") === "#"+current);
   });
+
+  scrollPending = false;
 }
-window.addEventListener("scroll",updateScroll,{passive:true});
+
+window.addEventListener("scroll",() => {
+  if(!scrollPending) {
+    scrollPending = true;
+    requestAnimationFrame(updateScroll);
+  }
+},{passive:true});
+
+window.addEventListener("resize",updateScroll);
 updateScroll();
 
-const photos = [
-  "gallery1.jpg","gallery2.jpg","gallery3.jpg","gallery4.jpg",
-  "photo3.jpg","photo4.jpg","photo5.jpg","photo6.jpg",
-  "photo7.jpg","photo8.jpg","photo9.jpg","photo10.jpg"
-];
+/* INTERACTIVE TACTICAL BOARD */
+
+const winger = document.getElementById("winger");
+const positionMode = document.getElementById("positionMode");
+const attackMode = document.getElementById("attackMode");
+const tacticTitle = document.getElementById("tacticTitle");
+const tacticText = document.getElementById("tacticText");
+
+function setTactic(attacking) {
+  winger.style.left = attacking ? "88%" : "76%";
+  winger.style.top = attacking ? "48%" : "76%";
+  positionMode.setAttribute("aria-pressed",String(!attacking));
+  attackMode.setAttribute("aria-pressed",String(attacking));
+  tacticTitle.textContent = attacking ? "Cutting inside" : "Right winger";
+  tacticText.textContent = attacking
+    ? "An illustrative attacking movement from the right wing into central space, looking for a pass or a left-footed shooting opportunity."
+    : "Left-footed attacking player focused on movement, dribbling, creating chances and developing finishing ability.";
+}
+
+positionMode.addEventListener("click",() => setTactic(false));
+attackMode.addEventListener("click",() => setTactic(true));
+
+/* PHOTO GALLERY */
+
 const grid = document.getElementById("galleryGrid");
 const viewer = document.getElementById("viewer");
 const viewerImg = document.getElementById("viewerImg");
 let photoIndex = 0;
+
 function showPhoto(index) {
-  photoIndex = (index + photos.length) % photos.length;
-  viewerImg.src = photos[photoIndex];
-  viewerImg.alt = "Football moment " + (photoIndex+1);
+  const total = CONFIG.photos.length;
+  if(!total) return;
+  photoIndex = (index+total)%total;
+  viewerImg.src = CONFIG.photos[photoIndex];
+  viewerImg.alt = "Football moment "+(photoIndex+1);
   document.getElementById("photoNumber").textContent =
-    (photoIndex+1) + " / " + photos.length;
+    (photoIndex+1)+" / "+total;
 }
-photos.forEach((src,i) => {
+
+CONFIG.photos.forEach((src,i) => {
   const button = document.createElement("button");
   button.type = "button";
-  button.setAttribute("aria-label","Open football photo " + (i+1));
+  button.setAttribute("aria-label","Open football photo "+(i+1));
+
   const img = document.createElement("img");
   img.src = src;
-  img.alt = "Football moment " + (i+1);
+  img.alt = "Football moment "+(i+1);
   img.loading = "lazy";
+
+  img.addEventListener("error",() => button.remove());
+
   button.appendChild(img);
   button.addEventListener("click",() => {
     showPhoto(i);
     viewer.showModal();
   });
+
   grid.appendChild(button);
 });
+
 document.getElementById("prevPhoto").onclick = () => showPhoto(photoIndex-1);
 document.getElementById("nextPhoto").onclick = () => showPhoto(photoIndex+1);
 document.getElementById("closeViewer").onclick = () => viewer.close();
-viewer.addEventListener("click",e => { if(e.target === viewer) viewer.close(); });
+
+viewer.addEventListener("click",e => {
+  if(e.target === viewer) viewer.close();
+});
+
 viewer.addEventListener("keydown",e => {
   if(e.key === "ArrowLeft") showPhoto(photoIndex-1);
   if(e.key === "ArrowRight") showPhoto(photoIndex+1);
+});
+
+/* CONTACT AND SOCIAL LINKS */
+
+const emailLink = document.getElementById("emailLink");
+
+if(CONFIG.email.trim()) {
+  emailLink.href = "mailto:"+CONFIG.email.trim()+"?subject=Football%20Enquiry";
+} else {
+  emailLink.textContent = "Contact details coming soon";
+  emailLink.removeAttribute("href");
+  emailLink.setAttribute("aria-disabled","true");
+}
+
+const socials = [
+  ["Instagram",CONFIG.instagram],
+  ["TikTok",CONFIG.tiktok],
+  ["YouTube",CONFIG.youtube]
+];
+
+socials.forEach(([name,url]) => {
+  if(!url || !url.startsWith("https://")) return;
+  const a = document.createElement("a");
+  a.className = "chip";
+  a.href = url;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  a.textContent = name+" ↗";
+  document.getElementById("socialLinks").appendChild(a);
 });
 </script>
 </body>
