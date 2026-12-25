@@ -1,520 +1,681 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080808">
-<title>ISAAC✰JR | Elite Player Archive</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISAAC JR | Football Universe</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 :root{
- --black:#080808;
- --surface:#121212;
- --glass:rgba(23,23,25,.83);
- --red:#ff2846;
- --deep:#8d1025;
- --silver:#e8e8ec;
- --muted:#a2a2aa;
- --line:rgba(255,255,255,.15);
- --display:"Barlow Condensed",Impact,sans-serif;
- --body:"Space Grotesk",Arial,sans-serif;
+  --bg:#050810;
+  --panel:#101827;
+  --blue:#27b9ff;
+  --lime:#c5ff39;
+  --white:#f4f7ff;
+  --muted:#a7b4c8;
+  --line:rgba(160,200,255,.19);
+  --display:'Orbitron',sans-serif;
+  --body:'Rajdhani',Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{margin:0;background:var(--black);color:var(--silver);font-family:var(--body);overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:105px}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:var(--body);overflow-x:hidden;
+}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;cursor:pointer}
-button,a{touch-action:manipulation}
-h1,h2,h3,p{margin:0}
-h1,h2,h3{font-family:var(--display);text-transform:uppercase}
-p{line-height:1.75;color:var(--muted)}
-button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
- background:radial-gradient(ellipse at 95% 30%,#280b13 0,transparent 40%),
- radial-gradient(ellipse at 0 75%,#17171c 0,transparent 40%),#080808;
+button{font:inherit;cursor:pointer;color:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{
+  outline:2px solid var(--lime);outline-offset:5px
 }
-header{
- position:fixed;top:16px;left:5%;width:90%;z-index:50;
+#progress{
+  position:fixed;top:0;left:0;height:3px;width:0;
+  background:linear-gradient(90deg,var(--blue),var(--lime));
+  z-index:1000;box-shadow:0 0 16px var(--blue)
 }
-.navbar{
- display:flex;align-items:center;justify-content:space-between;
- padding:14px 22px;background:rgba(12,12,14,.88);
- backdrop-filter:blur(24px);border:1px solid var(--line);
- box-shadow:0 8px 30px #0007;
+#intro{
+  position:fixed;inset:0;background:#050810;z-index:999;
+  display:grid;place-items:center;
+  animation:leaveIntro .65s 1.1s forwards;
+  pointer-events:none
 }
-.logo{font:900 30px var(--display);letter-spacing:-1px}
-.logo b{color:var(--red)}
-nav{display:flex;gap:24px;align-items:center}
-nav a,.micro,.tag,.button{
- font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;
+.introLogo{
+  font:900 clamp(65px,15vw,150px) var(--display);
+  letter-spacing:-.12em;color:var(--lime);
+  animation:logoIn 1s both
 }
-nav a{color:var(--muted);transition:color .2s}
-nav a:hover,nav a.active{color:var(--red)}
-#menu{display:none;background:transparent;border:1px solid var(--line);padding:8px 12px}
+@keyframes logoIn{
+  from{opacity:0;transform:scale(.65);filter:blur(12px)}
+  to{opacity:1;transform:scale(1);filter:blur(0)}
+}
+@keyframes leaveIntro{
+  to{opacity:0;visibility:hidden;transform:scale(1.1)}
+}
+nav{
+  position:fixed;top:17px;left:50%;transform:translateX(-50%);
+  width:min(1160px,94%);z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 20px;border:1px solid var(--line);
+  border-radius:22px;background:rgba(5,10,20,.78);
+  backdrop-filter:blur(22px);
+  box-shadow:0 12px 45px #0006
+}
+.brand{
+  font:900 27px var(--display);letter-spacing:-.12em;
+  color:var(--lime)
+}
+.navLinks{display:flex;gap:7px;align-items:center}
+.navLinks a{
+  padding:10px 14px;border:1px solid transparent;
+  border-radius:12px;font-size:15px;font-weight:700;
+  text-transform:uppercase;letter-spacing:1px;
+  transition:.3s
+}
+.navLinks a:hover,.navLinks a.active{
+  color:var(--lime);background:#c5ff3910;border-color:#c5ff3940;
+  box-shadow:0 0 20px #c5ff3915
+}
+#menu{display:none;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:8px 14px}
 .hero{
- min-height:100svh;position:relative;isolation:isolate;
- display:flex;align-items:center;overflow:hidden;
- padding:150px 7% 110px;
- background:#111 url("stadium.jpg") center/cover no-repeat;
+  position:relative;min-height:100svh;display:flex;
+  align-items:center;overflow:hidden;isolation:isolate;
+  padding:140px 6% 90px;
+  background:
+  linear-gradient(90deg,#050810 5%,#050810e8 35%,#05081065 100%),
+  url('stadium.jpg') center/cover,
+  radial-gradient(ellipse at 80% 40%,#164c82,#050810 65%);
 }
-.hero video,.hero-shade,.beam{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.hero video{object-fit:cover}
-.hero-shade{
- background:linear-gradient(90deg,#080808f5 0%,#0a090bc4 48%,#0b090a55),
- linear-gradient(0deg,#080808 0%,transparent 40%,#080808a8 100%);
+.heroVideo{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;z-index:-3;opacity:.42
 }
-.beam{
- background:radial-gradient(ellipse at 85% 25%,#ff264b40,transparent 35%);
- animation:glow 5s ease-in-out infinite alternate;pointer-events:none;
+.heroShade{
+  position:absolute;inset:0;z-index:-2;
+  background:linear-gradient(90deg,#050810 4%,#050810c9 45%,#05081035),
+  linear-gradient(0deg,var(--bg),transparent 30%)
 }
-.hero-content{max-width:1000px;position:relative}
-.micro,.tag{color:var(--red)}
-.micro{display:flex;align-items:center;gap:12px}
-.micro:before{content:"";width:36px;height:2px;background:var(--red)}
-.hero h1{
- font-size:clamp(82px,17vw,245px);font-weight:900;
- letter-spacing:-.065em;line-height:.8;margin:32px 0 25px;
- background:linear-gradient(#fff 8%,#c8c8d0 36%,#55555e 58%,#e3e3e8 82%,#88888f);
- -webkit-background-clip:text;background-clip:text;color:transparent;
+.gridFX{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(#54adff14 1px,transparent 1px),
+  linear-gradient(90deg,#54adff14 1px,transparent 1px);
+  background-size:65px 65px;
+  mask-image:linear-gradient(transparent,#000);
+  animation:gridMove 16s linear infinite
 }
-.hero h1 span{
- color:var(--red);-webkit-text-fill-color:var(--red);
- filter:drop-shadow(0 0 18px #ff284666);
+@keyframes gridMove{to{background-position:65px 65px}}
+.heroInner{
+  width:min(1280px,100%);margin:auto;display:grid;
+  grid-template-columns:1.15fr .85fr;align-items:center;gap:45px
 }
-.role{font:700 clamp(24px,4vw,48px) var(--display);letter-spacing:3px}
-.hero p{max-width:570px;margin-top:15px;color:#c5c5cb}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.button{
- display:inline-flex;align-items:center;justify-content:center;
- padding:16px 24px;border:1px solid var(--line);
- background:#151517b3;transition:.25s;
+.kicker{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--lime);font-weight:700;font-size:14px;
+  letter-spacing:3px;text-transform:uppercase
 }
-.button.primary{background:var(--red);color:white;border-color:var(--red)}
-.button:hover{transform:translateY(-3px);box-shadow:0 0 22px #ff284644}
-.hero-bottom{
- position:absolute;bottom:28px;left:7%;right:7%;
- display:flex;justify-content:space-between;align-items:center;
- color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase;
+.dot{
+  width:9px;height:9px;border-radius:50%;background:var(--lime);
+  box-shadow:0 0 15px var(--lime);animation:pulse 2s infinite
 }
-.hero-bottom i{width:60px;height:1px;background:var(--red)}
-main{width:min(1280px,90%);margin:auto}
-section{margin:90px 0}
-.section-head{margin-bottom:28px}
-.tag{display:block;margin-bottom:8px}
-h2{font-size:clamp(44px,7vw,90px);line-height:.9;font-weight:800;letter-spacing:-.025em}
-h3{font-size:32px;line-height:1.05}
+@keyframes pulse{50%{opacity:.4;transform:scale(.8)}}
+h1,h2,h3,p{margin:0}
+h1{
+  font:900 clamp(55px,8vw,125px)/.98 var(--display);
+  letter-spacing:-.075em;margin:24px 0;
+  background:linear-gradient(115deg,#fff 15%,#a5d9ff 45%,#fff 65%,var(--blue));
+  background-size:220% auto;background-clip:text;color:transparent;
+  animation:shine 7s linear infinite
+}
+@keyframes shine{to{background-position:220% center}}
+.heroText{
+  font-size:clamp(20px,2.4vw,32px);font-weight:600;
+  color:#d8e8fa;letter-spacing:2px;text-transform:uppercase
+}
+.description{
+  font-size:19px;line-height:1.6;color:var(--muted);
+  max-width:570px;margin:18px 0 28px
+}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  position:relative;display:inline-flex;align-items:center;
+  justify-content:center;gap:12px;padding:16px 24px;
+  border:1px solid var(--line);border-radius:12px;
+  font-weight:700;font-size:16px;letter-spacing:1px;
+  text-transform:uppercase;overflow:hidden;transition:.3s
+}
+.btn.primary{background:var(--lime);color:#101a00;border-color:var(--lime)}
+.btn.secondary{background:#142238b0}
+.btn:hover{transform:translateY(-5px);box-shadow:0 0 28px #27b9ff45}
+.btn.primary:hover{box-shadow:0 0 30px #c5ff3960}
+.btn:after{
+  content:"";position:absolute;inset:-50%;
+  background:linear-gradient(110deg,transparent 40%,#ffffff40 50%,transparent 60%);
+  transform:translateX(-100%);transition:.6s
+}
+.btn:hover:after{transform:translateX(100%)}
+.cardStage{
+  position:relative;display:grid;place-items:center;
+  min-height:450px;perspective:1100px
+}
+.orbit{
+  position:absolute;width:95%;aspect-ratio:1;
+  border:1px solid #27b9ff45;border-radius:50%;
+  box-shadow:0 0 50px #27b9ff13,inset 0 0 35px #27b9ff10;
+  animation:orbit 14s linear infinite
+}
+.orbit:before,.orbit:after{
+  content:"";position:absolute;border-radius:50%;width:12px;height:12px;
+  background:var(--blue);box-shadow:0 0 22px var(--blue)
+}
+.orbit:before{top:12%;left:15%}
+.orbit:after{bottom:12%;right:15%;background:var(--lime)}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.player{
+  position:relative;width:min(320px,85%);min-height:390px;
+  padding:25px;border:1px solid #69caff75;
+  border-radius:30px;overflow:hidden;
+  background:linear-gradient(145deg,#12335c,#0a1020 55%,#172c24);
+  box-shadow:0 0 55px #27b9ff30;
+  transform-style:preserve-3d;
+  transition:transform .2s ease-out
+}
+.player:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(120deg,transparent 25%,#ffffff20 45%,transparent 60%);
+  background-size:250% 250%;animation:glass 5s ease-in-out infinite
+}
+@keyframes glass{
+  0%,100%{background-position:100% 0}
+  50%{background-position:0 100%}
+}
+.playerTop{display:flex;justify-content:space-between;align-items:center}
+.playerTop span{font:700 11px var(--display);color:var(--blue)}
+.monogram{
+  display:grid;place-items:center;height:215px;
+  font:900 clamp(75px,10vw,140px) var(--display);
+  letter-spacing:-.14em;color:var(--lime);
+  text-shadow:0 0 35px #c5ff3955;
+  position:relative
+}
+.player h3{font:800 25px var(--display)}
+.player p{color:var(--muted);font-size:16px;margin-top:6px}
+.playerFoot{
+  display:flex;justify-content:space-between;
+  border-top:1px solid var(--line);margin-top:18px;padding-top:14px;
+  color:var(--lime);font-weight:700
+}
+.floatTag{
+  position:absolute;z-index:2;padding:10px 16px;
+  border-radius:12px;background:#0d1c30d9;border:1px solid #27b9ff60;
+  font-weight:700;color:var(--blue);backdrop-filter:blur(12px);
+  animation:float 4s ease-in-out infinite
+}
+.tag1{top:8%;right:0}
+.tag2{bottom:8%;left:0;animation-delay:-2s;color:var(--lime)}
+@keyframes float{50%{transform:translateY(-13px)}}
+.particles{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.particle{
+  position:absolute;width:4px;height:4px;border-radius:50%;
+  background:var(--blue);opacity:.6;animation:drift 9s linear infinite
+}
+@keyframes drift{
+  from{transform:translateY(40px);opacity:0}
+  20%{opacity:.7}
+  to{transform:translateY(-180px);opacity:0}
+}
+section.content{
+  position:relative;width:min(1180px,90%);margin:auto;
+  padding:85px 0
+}
+.sectionHead{margin-bottom:35px}
+.sectionHead h2{
+  font:800 clamp(30px,5vw,58px)/1.15 var(--display);
+  letter-spacing:-.055em;margin-top:13px
+}
+.sectionHead h2 span{color:var(--blue)}
 .panel{
- position:relative;overflow:hidden;
- background:linear-gradient(135deg,rgba(42,42,46,.7),rgba(15,15,17,.88));
- border:1px solid var(--line);backdrop-filter:blur(18px);
- box-shadow:inset 0 1px 0 #ffffff15,0 12px 35px #0004;
+  border:1px solid var(--line);border-radius:24px;
+  background:linear-gradient(145deg,#111c2c,#090f1c);
+  padding:28px;transition:border-color .3s,transform .3s,box-shadow .3s
 }
-.panel:before{
- content:"";position:absolute;inset:0;pointer-events:none;
- background:linear-gradient(120deg,#ffffff0b,transparent 40%);
+.panel:hover{
+  border-color:#27b9ff80;box-shadow:0 0 28px #27b9ff14
 }
-.tile{transition:transform .3s,border-color .3s}
-.tile:hover{transform:translateY(-4px);border-color:var(--red)}
-.identity{
- display:grid;grid-template-columns:1fr 1.35fr;gap:18px;
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:18px;margin-top:25px
 }
-.portrait{
- min-height:420px;display:flex;align-items:end;
- background:#19191d url("about.jpg") center top/cover no-repeat;
+.stat{position:relative;overflow:hidden}
+.stat:before{
+  content:"";position:absolute;top:0;left:0;width:45%;height:2px;
+  background:linear-gradient(90deg,var(--lime),transparent)
 }
-.portrait-caption{
- width:100%;padding:28px;background:linear-gradient(transparent,#080808 65%);
+.number{font:800 clamp(38px,6vw,72px) var(--display);color:var(--lime)}
+.stat label{display:block;color:var(--muted);font-weight:700;
+  text-transform:uppercase;letter-spacing:2px}
+.aboutGrid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
+.aboutGrid p{font-size:19px;line-height:1.7;color:var(--muted);margin-top:14px}
+.infoList{display:grid;gap:0}
+.infoRow{
+  display:flex;justify-content:space-between;gap:15px;
+  border-bottom:1px solid var(--line);padding:14px 0
 }
-.portrait-caption h3{font-size:48px}
-.bio{padding:clamp(25px,4vw,50px);display:flex;flex-direction:column;justify-content:center}
-.bio p{margin-top:15px}
-.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
-.info{padding:23px;min-height:130px}
-.code{font:800 24px var(--display);color:var(--red);margin-bottom:12px}
-.label{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);font-weight:700}
-.value{font:700 29px var(--display);text-transform:uppercase;margin-top:5px}
-.performance{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.stat{padding:28px;border-top:2px solid var(--red)}
-.stat strong{display:block;font:900 clamp(65px,9vw,130px) var(--display);line-height:1}
-.stat .label{margin-top:8px}
-.stat-bar{height:3px;background:#ffffff15;margin-top:20px}
-.stat-bar i{display:block;height:100%;background:var(--red)}
-.style-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.skill{padding:26px;min-height:160px}
-.skill h3{margin-bottom:10px}
-.skill p{font-size:14px}
-.tactics{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
-.pitch{min-height:320px;background:repeating-linear-gradient(90deg,#18181b 0 12.5%,#212125 12.5% 25%)}
-.field{position:absolute;inset:24px;border:2px solid #aaaaaf}
-.field:before{content:"";position:absolute;left:50%;height:100%;border-left:2px solid #aaaaaf}
-.circle{position:absolute;left:50%;top:50%;width:65px;height:65px;border:2px solid #aaaaaf;border-radius:50%;transform:translate(-50%,-50%)}
-.box{position:absolute;top:24%;height:52%;width:17%;border:2px solid #aaaaaf}
-.box.left{left:0;border-left:0}.box.right{right:0;border-right:0}
-.marker{
- position:absolute;right:13%;top:15%;width:48px;height:48px;
- display:grid;place-items:center;background:var(--red);color:white;
- font-weight:700;border-radius:50%;box-shadow:0 0 0 9px #ff284633,0 0 30px #ff2846;
- animation:glow 2s infinite alternate;
+.infoRow:last-child{border:0}
+.infoRow span{color:var(--muted)}
+.infoRow b{text-align:right;color:var(--white)}
+.timeline{display:grid;gap:18px;position:relative}
+.timeline:before{
+  content:"";position:absolute;left:17px;top:15px;bottom:15px;
+  width:2px;background:linear-gradient(var(--blue),var(--lime))
 }
-.tactic-info{padding:32px;display:flex;flex-direction:column;justify-content:center}
-.tactic-info p{margin-top:15px}
-.timeline{position:relative;padding-left:28px;border-left:1px solid var(--deep)}
-.step{position:relative;padding:24px 30px;margin-bottom:14px}
-.step:after{content:"";position:absolute;left:-35px;top:32px;width:12px;height:12px;background:var(--red);border-radius:50%;box-shadow:0 0 15px var(--red)}
-.step h3{margin:6px 0}
-.quote{
- padding:50px 30px;text-align:center;border-left:3px solid var(--red);
+.milestone{position:relative;padding-left:55px}
+.milestone:before{
+  content:"";position:absolute;left:9px;top:30px;width:17px;height:17px;
+  background:var(--bg);border:3px solid var(--blue);border-radius:50%;
+  box-shadow:0 0 15px var(--blue)
 }
-.quote blockquote{font:800 clamp(32px,5vw,64px) var(--display);text-transform:uppercase;margin:20px auto;max-width:850px}
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.gallery button{padding:0;text-align:left}
-.gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#222;transition:transform .4s}
-.gallery button:hover img{transform:scale(1.04)}
-.gallery span{display:block;padding:15px;font-weight:700;font-size:12px;text-transform:uppercase}
-dialog{background:#111;color:white;border:1px solid var(--line);max-width:92vw;max-height:92vh;padding:12px}
-dialog::backdrop{background:#000c;backdrop-filter:blur(8px)}
-dialog img{display:block;max-width:80vw;max-height:75vh}
-#close{display:block;margin:0 0 10px auto}
-.socials{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.social{padding:24px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:150px}
-.social h3{margin-bottom:8px}
-.social small{color:var(--muted);overflow-wrap:anywhere}
-.social .open{color:var(--red);margin-top:18px;font-size:12px;font-weight:700}
-footer{padding:36px 5%;border-top:1px solid var(--line);text-align:center}
-footer p{font-size:12px;margin-top:8px}
-.reveal{opacity:1}
-.js .reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
-.js .reveal.visible{opacity:1;transform:none}
-@keyframes glow{from{opacity:.6}to{opacity:1}}
-@media(max-width:950px){
- nav{gap:12px}
- .info-grid{grid-template-columns:repeat(3,1fr)}
+.milestone h3{font:700 20px var(--display);margin-bottom:8px}
+.milestone p{font-size:18px;color:var(--muted);line-height:1.5}
+.gallery{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:18px
 }
-@media(max-width:760px){
- #menu{display:block}
- nav{display:none;position:absolute;top:64px;left:0;right:0;background:#111;flex-direction:column;align-items:stretch;padding:16px;border:1px solid var(--line)}
- nav.open{display:flex}
- nav a{padding:10px}
- .navbar{padding:12px 16px}
- .hero{padding:130px 6% 85px;min-height:85svh}
- .hero h1{font-size:clamp(70px,16vw,120px)}
- .identity,.tactics{grid-template-columns:1fr}
- .portrait{min-height:320px}
- .info-grid,.style-grid,.socials,.gallery{grid-template-columns:repeat(2,1fr)}
- .info,.skill,.social{padding:17px}
- .value{font-size:24px}
- .stat{padding:18px 10px}
- .stat strong{font-size:54px}
- .performance{gap:8px}
- section{margin:55px 0}
- .hero-bottom{font-size:8px}
+.photo{
+  position:relative;overflow:hidden;border:1px solid var(--line);
+  border-radius:20px;background:#102037;aspect-ratio:16/10;
+  padding:0;text-align:left
+}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.photo:hover img{transform:scale(1.1)}
+.photo span{
+  position:absolute;bottom:0;left:0;right:0;padding:30px 20px 18px;
+  background:linear-gradient(transparent,#050810e8);
+  font-weight:700;letter-spacing:2px;text-transform:uppercase
+}
+#lightbox{
+  position:fixed;inset:0;z-index:100;background:#000e;
+  display:none;align-items:center;justify-content:center;padding:25px
+}
+#lightbox.open{display:flex}
+#lightbox img{max-width:95%;max-height:85vh;border-radius:15px}
+#close{
+  position:absolute;right:22px;top:22px;border:1px solid var(--line);
+  border-radius:50%;background:var(--panel);width:45px;height:45px;font-size:25px
+}
+.socials{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.social{
+  display:flex;align-items:center;justify-content:space-between;
+  font-weight:700;font-size:20px
+}
+.social:hover{transform:translateY(-6px)}
+.social i{font-style:normal;color:var(--lime)}
+footer{
+  border-top:1px solid var(--line);padding:35px 5%;
+  display:flex;justify-content:space-between;align-items:center;
+  color:var(--muted);gap:15px;flex-wrap:wrap
+}
+.reveal{opacity:0;transform:translateY(35px);
+  transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:850px){
+  .heroInner,.aboutGrid{grid-template-columns:1fr}
+  .hero{padding:130px 6% 55px}
+  .cardStage{min-height:410px}
+  .orbit{width:min(360px,90%)}
+  #menu{display:block}
+  .navLinks{
+    display:none;position:absolute;top:75px;left:0;right:0;
+    flex-direction:column;align-items:stretch;padding:14px;
+    background:#0a1324;border:1px solid var(--line);border-radius:18px
+  }
+  .navLinks.open{display:flex}
+  .socials{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+  .stats{gap:8px}
+  .stat{padding:14px 8px;text-align:center}
+  .stat label{font-size:11px;letter-spacing:1px}
+  .gallery,.socials{grid-template-columns:1fr}
+  .panel{padding:20px}
+  .stat{padding:14px 8px}
+  section.content{padding:55px 0}
+  .floatTag{font-size:12px}
+  .player{min-height:350px}
 }
 @media(prefers-reduced-motion:reduce){
- *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
- .js .reveal{opacity:1;transform:none}
+  *,*:before,*:after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important
+  }
+  .reveal{opacity:1;transform:none}
+  #intro{display:none}
 }
 </style>
 </head>
+
 <body>
-<header>
- <div class="navbar">
-  <a class="logo" href="#home">ISAAC<b>✰</b>JR</a>
-  <button id="menu" aria-expanded="false">☰ Menu</button>
-  <nav id="nav">
-   <a href="#home">Home</a>
-   <a href="#profile">Player ID</a>
-   <a href="#stats">Stats</a>
-   <a href="#tactics">Tactics</a>
-   <a href="#journey">Journey</a>
-   <a href="#gallery">Gallery</a>
-   <a href="#connect">Connect</a>
-  </nav>
- </div>
+<div id="progress"></div>
+<div id="intro"><div class="introLogo">IJ</div></div>
+
+<nav>
+  <a href="#home" class="brand">IJ</a>
+  <button id="menu" aria-expanded="false">MENU ☰</button>
+  <div class="navLinks" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#profile">Profile</a>
+    <a href="#journey">Journey</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#social">Socials</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <video class="heroVideo" autoplay muted loop playsinline
+    onerror="this.style.display='none'">
+    <source src="stadium.mp4" type="video/mp4">
+  </video>
+  <div class="heroShade"></div>
+  <div class="gridFX"></div>
+  <div class="particles" id="particles"></div>
+
+  <div class="heroInner">
+    <div>
+      <div class="kicker"><span class="dot"></span> Football identity</div>
+      <h1>ISAAC<br>JR.</h1>
+      <div class="heroText">Left-footed right winger</div>
+      <p class="description">
+        A young footballer from Ghana, building his journey
+        through creativity, dedication, skill and ambition.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="#profile">Player profile →</a>
+        <a class="btn secondary" href="#journey">My journey ↓</a>
+      </div>
+    </div>
+
+    <div class="cardStage">
+      <div class="orbit"></div>
+      <div class="floatTag tag1">✦ LEFT FOOT</div>
+      <div class="player" id="playerCard">
+        <div class="playerTop">
+          <span>PLAYER ID</span>
+          <span>GHA</span>
+        </div>
+        <div class="monogram">IJ</div>
+        <h3>ISAAC JR</h3>
+        <p>Starlet Soccer Academy</p>
+        <div class="playerFoot">
+          <span>RW</span><span>GHANA</span>
+        </div>
+      </div>
+      <div class="floatTag tag2">⚡ WINGER</div>
+    </div>
+  </div>
 </header>
-<div class="hero" id="home">
- <video id="stadiumVideo" autoplay muted loop playsinline poster="stadium.jpg" aria-hidden="true">
-  <source src="stadium.mp4" type="video/mp4">
- </video>
- <div class="hero-shade"></div>
- <div class="beam"></div>
- <div class="hero-content">
-  <div class="micro">Official Player Archive</div>
-  <h1>ISAAC<span>✰</span>JR</h1>
-  <div class="role">Left-Footed Right Winger</div>
-  <p>Ghanaian footballer. Creative attacking play, disciplined development and a vision to compete at the highest level.</p>
-  <div class="actions">
-   <a class="button primary" href="#profile">Player Profile →</a>
-   <a class="button" href="#stats">Performance</a>
+
+<section class="content" id="profile">
+  <div class="sectionHead reveal">
+    <div class="kicker">01 / Player dossier</div>
+    <h2>About <span>Isaac Jr</span></h2>
   </div>
- </div>
- <div class="hero-bottom"><span>Accra / Ghana</span><i></i><span>Elite Edition / 01</span></div>
+  <div class="aboutGrid reveal">
+    <article class="panel">
+      <h3 style="font:700 23px var(--display)">My story</h3>
+      <p>
+        I am Isaac Jr, a young footballer from Accra, Ghana.
+        I started playing football around the age of eight or nine.
+        Neymar Jr first inspired me through his skills, creativity
+        and unique style on the pitch.
+      </p>
+      <p>
+        I play as a left-footed right winger for Starlet Soccer
+        Academy, under coach Gyasi Joshua. My ambition is to
+        keep improving and build a professional football career.
+      </p>
+    </article>
+    <div class="panel infoList">
+      <div class="infoRow"><span>Player</span><b>Isaac Jr</b></div>
+      <div class="infoRow"><span>Country</span><b>Ghana</b></div>
+      <div class="infoRow"><span>Position</span><b>Right winger</b></div>
+      <div class="infoRow"><span>Preferred foot</span><b>Left</b></div>
+      <div class="infoRow"><span>Academy</span><b>Starlet Soccer</b></div>
+      <div class="infoRow"><span>Coach</span><b>Gyasi Joshua</b></div>
+    </div>
+  </div>
+
+  <div class="stats reveal">
+    <div class="panel stat">
+      <div class="number" data-count="23">0</div>
+      <label>Matches</label>
+    </div>
+    <div class="panel stat">
+      <div class="number" data-count="11">0</div>
+      <label>Goals</label>
+    </div>
+    <div class="panel stat">
+      <div class="number" data-count="12">0</div>
+      <label>Assists</label>
+    </div>
+  </div>
+</section>
+
+<section class="content" id="journey">
+  <div class="sectionHead reveal">
+    <div class="kicker">02 / Career timeline</div>
+    <h2>The <span>Journey</span></h2>
+  </div>
+  <div class="timeline">
+    <div class="milestone reveal">
+      <div class="panel">
+        <h3>Early inspiration</h3>
+        <p>Neymar Jr inspired my love for skill, flair and creative football.</p>
+      </div>
+    </div>
+    <div class="milestone reveal">
+      <div class="panel">
+        <h3>First steps</h3>
+        <p>I began playing football around the age of eight or nine.</p>
+      </div>
+    </div>
+    <div class="milestone reveal">
+      <div class="panel">
+        <h3>Academy football</h3>
+        <p>Developing as a left-footed winger at Starlet Soccer Academy.</p>
+      </div>
+    </div>
+    <div class="milestone reveal">
+      <div class="panel">
+        <h3>The next chapter</h3>
+        <p>Working towards becoming a professional footballer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content" id="gallery">
+  <div class="sectionHead reveal">
+    <div class="kicker">03 / Visual archive</div>
+    <h2>Football <span>Gallery</span></h2>
+  </div>
+  <div class="gallery reveal">
+    <button class="photo" data-img="gallery1.jpg">
+      <img src="gallery1.jpg" alt="Football match photo" loading="lazy">
+      <span>Matchday ↗</span>
+    </button>
+    <button class="photo" data-img="gallery2.jpg">
+      <img src="gallery2.jpg" alt="Football training photo" loading="lazy">
+      <span>Training ↗</span>
+    </button>
+    <button class="photo" data-img="gallery3.jpg">
+      <img src="gallery3.jpg" alt="Football action photo" loading="lazy">
+      <span>On the pitch ↗</span>
+    </button>
+    <button class="photo" data-img="gallery4.jpg">
+      <img src="gallery4.jpg" alt="Football journey photo" loading="lazy">
+      <span>Journey ↗</span>
+    </button>
+  </div>
+</section>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image">
+  <button id="close" aria-label="Close image">×</button>
+  <img id="largeImage" alt="Expanded football gallery photo">
 </div>
-<main>
-<section id="profile" class="reveal">
- <div class="section-head">
-  <span class="tag">01 / Player Passport</span>
-  <h2>Player Identity</h2>
- </div>
- <div class="identity">
-  <div class="panel portrait">
-   <div class="portrait-caption">
-    <span class="tag">Ghana / RW</span>
-    <h3>ISAAC✰JR</h3>
-   </div>
+
+<section class="content" id="social">
+  <div class="sectionHead reveal">
+    <div class="kicker">04 / Digital channels</div>
+    <h2>Follow <span>the journey</span></h2>
   </div>
-  <div class="panel bio">
-   <span class="tag">Biography</span>
-   <h3>My Football Story</h3>
-   <p>My name is Isaac Jr, a young footballer from Accra, Ghana. I was born on 7 May 2013 and started playing football at around eight or nine years old.</p>
-   <p>Neymar Jr was my early inspiration. His creativity, skills and expressive style encouraged me to develop my own football identity.</p>
-   <p>I am a left-footed right winger developing at Starlet Soccer Academy under Coach Gyasi Joshua. My focus is technical improvement, intelligent movement, teamwork and discipline.</p>
-   <p>My ambition is to keep growing, compete at higher levels and represent Ghana proudly.</p>
+  <div class="socials reveal">
+    <a class="panel social" href="https://instagram.com/official_isaacjr"
+      target="_blank" rel="noopener noreferrer">Instagram <i>↗</i></a>
+    <a class="panel social" href="https://www.tiktok.com/@official_isaacjr"
+      target="_blank" rel="noopener noreferrer">TikTok <i>↗</i></a>
+    <a class="panel social" href="https://www.youtube.com/@official_isaacjr"
+      target="_blank" rel="noopener noreferrer">YouTube <i>↗</i></a>
   </div>
- </div>
- <div class="info-grid" id="infoGrid"></div>
 </section>
-<section id="stats" class="reveal">
- <div class="section-head">
-  <span class="tag">02 / Performance Record</span>
-  <h2>Match Numbers</h2>
- </div>
- <div class="performance">
-  <div class="panel stat"><strong data-count="23">23</strong><div class="label">Matches</div><div class="stat-bar"><i style="width:100%"></i></div></div>
-  <div class="panel stat"><strong data-count="11">11</strong><div class="label">Goals</div><div class="stat-bar"><i style="width:48%"></i></div></div>
-  <div class="panel stat"><strong data-count="12">12</strong><div class="label">Assists</div><div class="stat-bar"><i style="width:52%"></i></div></div>
- </div>
- <p style="font-size:12px;margin-top:14px">Player-reported statistics.</p>
-</section>
-<section id="tactics" class="reveal">
- <div class="section-head">
-  <span class="tag">03 / Tactical Analysis</span>
-  <h2>Playing Position</h2>
- </div>
- <div class="tactics">
-  <div class="panel pitch">
-   <div class="field">
-    <div class="circle"></div>
-    <div class="box left"></div>
-    <div class="box right"></div>
-    <div class="marker">RW</div>
-   </div>
-  </div>
-  <div class="panel tactic-info">
-   <span class="tag">Attacking Role</span>
-   <h3>Right Winger</h3>
-   <p>Playing on the right with my left foot allows me to cut inside, create chances, combine with teammates and attack space.</p>
-  </div>
- </div>
-</section>
-<section class="reveal">
- <div class="section-head">
-  <span class="tag">04 / Development</span>
-  <h2>Playing Focus</h2>
- </div>
- <div class="style-grid" id="skills"></div>
-</section>
-<section id="journey" class="reveal">
- <div class="section-head">
-  <span class="tag">05 / Career Timeline</span>
-  <h2>My Journey</h2>
- </div>
- <div class="timeline" id="timeline"></div>
-</section>
-<section class="reveal">
- <div class="panel quote">
-  <span class="tag">Faith / Discipline / Football</span>
-  <blockquote>With faith, discipline and hard work, every training session is a step towards my dream.</blockquote>
-  <div class="logo">ISAAC<b>✰</b>JR</div>
- </div>
-</section>
-<section id="gallery" class="reveal">
- <div class="section-head">
-  <span class="tag">06 / Media Centre</span>
-  <h2>Football Gallery</h2>
- </div>
- <div class="gallery" id="galleryGrid"></div>
-</section>
-<section id="connect" class="reveal">
- <div class="section-head">
-  <span class="tag">07 / Official Network</span>
-  <h2>Connect With Me</h2>
-  <p>Official football updates, media and enquiries.</p>
- </div>
- <div class="socials" id="socialGrid"></div>
- <p id="status" role="status" style="margin-top:12px"></p>
-</section>
-</main>
+
 <footer>
- <a class="logo" href="#home">ISAAC<b>✰</b>JR</a>
- <p>Official Football Portfolio / Ghana</p>
- <p>© <span id="year"></span> ISAAC✰JR</p>
- <a class="button" href="#home" style="margin-top:18px">Back to Top ↑</a>
+  <a class="brand" href="#home">IJ</a>
+  <span>ISAAC JR · FOOTBALL UNIVERSE</span>
+  <a href="#home">Back to top ↑</a>
 </footer>
-<dialog id="viewer">
- <button class="button" id="close">Close ×</button>
- <img id="preview" alt="Football photo preview">
-</dialog>
+
 <script>
-const CONFIG={
- name:"Isaac Jr",
- birthYear:2013,
- academy:"Starlet Soccer Academy",
- coach:"Gyasi Joshua",
- email:"officialisaacjr@gmail.com",
- instagram:"https://www.instagram.com/official_isaacjr/",
- tiktok:"https://www.tiktok.com/@isofficial_isaacjr",
- youtube:"https://www.youtube.com/@official_isaacjr",
- whatsappUsername:"isaacjr_1",
- whatsappUrl:"",
- stats:{matches:23,goals:11,assists:12},
- gallery:[
-  ["gallery1.jpg","Match Day"],
-  ["gallery2.jpg","Training"],
-  ["gallery3.jpg","Football Journey"],
-  ["gallery4.jpg","Player Highlights"]
- ]
-};
-const $=id=>document.getElementById(id);
-function el(tag,cls,text){
- const node=document.createElement(tag);
- if(cls)node.className=cls;
- if(text!==undefined)node.textContent=text;
- return node;
-}
-const today=new Date();
-let age=today.getFullYear()-CONFIG.birthYear;
-if(today.getMonth()<4||(today.getMonth()===4&&today.getDate()<7))age--;
-const details=[
- ["ID","Player Name",CONFIG.name],
- ["RW","Position","Right Winger"],
- ["LF","Preferred Foot","Left"],
- ["GH","Nationality","Ghanaian"],
- ["AGE","Age",age],
- ["★","Academy",CONFIG.academy],
- ["CJ","Coach",CONFIG.coach],
- ["AC","City","Accra, Ghana"],
- ["07","Date of Birth","7 May 2013"],
- ["AM","Playing Role","Attacking Winger"],
- ["NJ","Inspiration","Neymar Jr"],
- ["08–09","Started Football","Age 8–9"]
-];
-details.forEach(([code,label,value])=>{
- const card=el("div","panel tile info");
- card.append(el("div","code",code),el("div","label",label),el("div","value",value));
- $("infoGrid").append(card);
+const menu=document.getElementById('menu');
+const links=document.getElementById('navLinks');
+
+menu.addEventListener('click',()=>{
+  const open=links.classList.toggle('open');
+  menu.setAttribute('aria-expanded',String(open));
+  menu.textContent=open?'CLOSE ×':'MENU ☰';
 });
-const skills=[
- ["01","Dribbling","Close control and creativity in one-on-one situations."],
- ["02","Finishing","Developing shooting technique and composure."],
- ["03","Playmaking","Creating chances through intelligent passing."],
- ["04","Movement","Finding space and making attacking runs."],
- ["05","Teamwork","Communication and supporting teammates."],
- ["06","Mindset","Discipline, confidence and learning from every match."]
-];
-skills.forEach(([code,title,desc])=>{
- const card=el("div","panel tile skill");
- card.append(el("div","code",code),el("h3","",title),el("p","",desc));
- $("skills").append(card);
-});
-const steps=[
- ["2013","Born in Ghana","Born on 7 May 2013 in Accra."],
- ["Age 8–9","Football Beginnings","Started playing football and discovered a passion for the game."],
- ["Inspiration","Neymar Jr","Inspired by his creativity, skills and expressive style."],
- ["Current Development",CONFIG.academy,"Developing as a winger under Coach "+CONFIG.coach+"."],
- ["Future","The Next Chapter","Working towards higher levels through training, education, rest and dedication."]
-];
-steps.forEach(([date,title,desc])=>{
- const card=el("div","panel step");
- card.append(el("span","tag",date),el("h3","",title),el("p","",desc));
- $("timeline").append(card);
-});
-$("menu").onclick=()=>{
- const open=$("nav").classList.toggle("open");
- $("menu").setAttribute("aria-expanded",String(open));
-};
-$("nav").querySelectorAll("a").forEach(a=>a.onclick=()=>{
- $("nav").classList.remove("open");
- $("menu").setAttribute("aria-expanded","false");
-});
-const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(reduced)$("stadiumVideo").pause();
-const counts=Object.values(CONFIG.stats);
-document.querySelectorAll("[data-count]").forEach((n,i)=>{
- n.dataset.count=counts[i];n.textContent=counts[i];
-});
-if("IntersectionObserver" in window&&!reduced){
- document.documentElement.classList.add("js");
- const observer=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-   if(e.isIntersecting){
-    e.target.classList.add("visible");
-    observer.unobserve(e.target);
-   }
+document.querySelectorAll('.navLinks a').forEach(a=>{
+  a.addEventListener('click',()=>{
+    links.classList.remove('open');
+    menu.setAttribute('aria-expanded','false');
+    menu.textContent='MENU ☰';
   });
- },{threshold:.04});
- document.querySelectorAll(".reveal").forEach(n=>observer.observe(n));
- const counter=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-   if(!e.isIntersecting)return;
-   const n=e.target,total=Number(n.dataset.count),start=performance.now();
-   function tick(now){
-    const t=Math.min((now-start)/1100,1);
-    n.textContent=Math.round(total*(1-Math.pow(1-t,3)));
-    if(t<1)requestAnimationFrame(tick);
-   }
-   requestAnimationFrame(tick);
-   counter.unobserve(n);
-  });
- },{threshold:.5});
- document.querySelectorAll("[data-count]").forEach(n=>counter.observe(n));
+});
+
+const progress=document.getElementById('progress');
+function updateScroll(){
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  progress.style.width=(max>0?window.scrollY/max*100:0)+'%';
 }
-CONFIG.gallery.forEach(([src,title])=>{
- const btn=el("button","panel tile");
- const img=el("img");
- img.src=src;img.alt=title;img.loading="lazy";
- btn.append(img,el("span","",title+" ↗"));
- btn.onclick=()=>{
-  $("preview").src=src;$("preview").alt=title;
-  $("viewer").showModal();
- };
- $("galleryGrid").append(btn);
-});
-$("close").onclick=()=>$("viewer").close();
-$("viewer").addEventListener("click",e=>{
- if(e.target===$("viewer"))$("viewer").close();
-});
-const channels=[
- ["Email",CONFIG.email,"mailto:"+CONFIG.email,"@"],
- ["Instagram","@official_isaacjr",CONFIG.instagram,"IG"],
- ["TikTok","@official_isaacjr",CONFIG.tiktok,"TT"],
- ["YouTube","@official_isaacjr",CONFIG.youtube,"YT"],
- ["WhatsApp",CONFIG.whatsappUsername,CONFIG.whatsappUrl,"WA"]
-];
-channels.forEach(([name,handle,url,code])=>{
- const card=el(url?"a":"button","panel tile social");
- card.append(el("div","code",code),el("h3","",name),el("small","",handle));
- if(url){
-  card.href=url;
-  if(url.startsWith("https://")){
-   card.target="_blank";card.rel="noopener noreferrer";
+window.addEventListener('scroll',updateScroll,{passive:true});
+window.addEventListener('resize',updateScroll);
+updateScroll();
+
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const particleBox=document.getElementById('particles');
+if(!reduced){
+  for(let i=0;i<35;i++){
+    const p=document.createElement('span');
+    p.className='particle';
+    p.style.left=Math.random()*100+'%';
+    p.style.top=Math.random()*100+'%';
+    p.style.animationDelay=-Math.random()*9+'s';
+    p.style.animationDuration=6+Math.random()*7+'s';
+    particleBox.appendChild(p);
   }
-  card.append(el("div","open","Open ↗"));
- }else{
-  card.append(el("div","open","Copy Username"));
-  card.onclick=async()=>{
-   try{
-    await navigator.clipboard.writeText(handle);
-    $("status").textContent="Username copied.";
-   }catch{
-    $("status").textContent="WhatsApp username: "+handle;
-   }
-  };
- }
- $("socialGrid").append(card);
+}
+
+const card=document.getElementById('playerCard');
+if(!reduced && window.matchMedia('(pointer:fine)').matches){
+  card.addEventListener('pointermove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5;
+    const y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`rotateX(${-y*18}deg) rotateY(${x*18}deg)`;
+  });
+  card.addEventListener('pointerleave',()=>{
+    card.style.transform='rotateX(0) rotateY(0)';
+  });
+}
+
+function countUp(el){
+  const target=Number(el.dataset.count);
+  if(reduced){el.textContent=target;return}
+  const start=performance.now();
+  function tick(now){
+    const t=Math.min((now-start)/1400,1);
+    el.textContent=Math.round(target*(1-Math.pow(1-t,3)));
+    if(t<1)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+if('IntersectionObserver' in window){
+  const revealObserver=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        revealObserver.unobserve(e.target);
+      }
+    });
+  },{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+
+  const countObserver=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        countUp(e.target);
+        countObserver.unobserve(e.target);
+      }
+    });
+  },{threshold:.4});
+  document.querySelectorAll('[data-count]').forEach(el=>countObserver.observe(el));
+
+  const navObserver=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        document.querySelectorAll('.navLinks a').forEach(a=>{
+          a.classList.toggle('active',a.hash==='#'+e.target.id);
+        });
+      }
+    });
+  },{rootMargin:'-20% 0px -55% 0px'});
+  document.querySelectorAll('header[id],section[id]').forEach(el=>navObserver.observe(el));
+}else{
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+  document.querySelectorAll('[data-count]').forEach(countUp);
+}
+
+const lightbox=document.getElementById('lightbox');
+const largeImage=document.getElementById('largeImage');
+let previousFocus=null;
+function closeLightbox(){
+  lightbox.classList.remove('open');
+  document.body.style.overflow='';
+  if(previousFocus)previousFocus.focus();
+}
+document.querySelectorAll('.photo').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    previousFocus=btn;
+    largeImage.src=btn.dataset.img;
+    lightbox.classList.add('open');
+    document.body.style.overflow='hidden';
+    document.getElementById('close').focus();
+  });
 });
-$("year").textContent=today.getFullYear();
+document.getElementById('close').addEventListener('click',closeLightbox);
+lightbox.addEventListener('click',e=>{
+  if(e.target===lightbox)closeLightbox();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(lightbox.classList.contains('open'))closeLightbox();
+    links.classList.remove('open');
+    menu.setAttribute('aria-expanded','false');
+    menu.textContent='MENU ☰';
+  }
+});
 </script>
 </body>
 </html>
