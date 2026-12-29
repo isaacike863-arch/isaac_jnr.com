@@ -1,550 +1,520 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080e1c">
-<title>Isaac Jr | The Christmas Story</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Montserrat:wght@400;500;600;700;800;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>ISAAC✰JR | Elite Player Archive</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#080e1c;
-  --panel:#111c2c;
-  --gold:#ffd479;
-  --red:#ff405c;
-  --green:#25e6a2;
-  --ice:#9fe7ff;
-  --white:#f7f8ff;
-  --muted:#b9c7d9;
+ --black:#080808;
+ --surface:#121212;
+ --glass:rgba(23,23,25,.83);
+ --red:#ff2846;
+ --deep:#8d1025;
+ --silver:#e8e8ec;
+ --muted:#a2a2aa;
+ --line:rgba(255,255,255,.15);
+ --display:"Barlow Condensed",Impact,sans-serif;
+ --body:"Space Grotesk",Arial,sans-serif;
 }
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{
-  background:radial-gradient(ellipse at 10% 20%,#173c3b 0,transparent 35%),
-  radial-gradient(ellipse at 95% 50%,#351629 0,transparent 40%),var(--bg);
-  color:var(--white);font-family:Montserrat,Arial,sans-serif;
-  overflow-x:hidden;
-}
+body{margin:0;background:var(--black);color:var(--silver);font-family:var(--body);overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-button{font:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
-h1,h2,h3,.logo{font-family:Orbitron,Arial,sans-serif}
-p{line-height:1.9}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:1000}
-#progress{position:fixed;top:0;left:0;height:4px;width:0;
-background:linear-gradient(90deg,var(--red),var(--gold),var(--green));z-index:3000}
-nav{
-  position:fixed;top:15px;left:4%;width:92%;z-index:2000;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:15px 22px;background:#080e1ce8;backdrop-filter:blur(18px);
-  border:1px solid #ffd47955;border-radius:18px;box-shadow:0 8px 35px #0006;
+button{font:inherit;color:inherit;cursor:pointer}
+button,a{touch-action:manipulation}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase}
+p{line-height:1.75;color:var(--muted)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse at 95% 30%,#280b13 0,transparent 40%),
+ radial-gradient(ellipse at 0 75%,#17171c 0,transparent 40%),#080808;
 }
-.logo{font-size:22px;font-weight:900;color:var(--gold);text-shadow:0 0 18px #ffd47977}
-nav ul{display:flex;gap:20px;list-style:none}
-nav li a{font-size:11px;font-weight:800;letter-spacing:1px}
-nav a:hover,nav a.active{color:var(--gold)}
-#menuBtn,#snowBtn{
-  background:#ffffff12;color:white;border:1px solid #ffffff35;
-  border-radius:12px;padding:10px;
+header{
+ position:fixed;top:16px;left:5%;width:90%;z-index:50;
 }
-#menuBtn{display:none}
+.navbar{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:14px 22px;background:rgba(12,12,14,.88);
+ backdrop-filter:blur(24px);border:1px solid var(--line);
+ box-shadow:0 8px 30px #0007;
+}
+.logo{font:900 30px var(--display);letter-spacing:-1px}
+.logo b{color:var(--red)}
+nav{display:flex;gap:24px;align-items:center}
+nav a,.micro,.tag,.button{
+ font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;
+}
+nav a{color:var(--muted);transition:color .2s}
+nav a:hover,nav a.active{color:var(--red)}
+#menu{display:none;background:transparent;border:1px solid var(--line);padding:8px 12px}
 .hero{
-  min-height:100vh;position:relative;isolation:isolate;
-  display:grid;place-items:center;text-align:center;padding:140px 20px 90px;
-  overflow:hidden;background:#0c1828;
+ min-height:100svh;position:relative;isolation:isolate;
+ display:flex;align-items:center;overflow:hidden;
+ padding:150px 7% 110px;
+ background:#111 url("stadium.jpg") center/cover no-repeat;
 }
-.slides,.slides img,.hero-overlay{position:absolute;inset:0;width:100%;height:100%}
-.slides{z-index:-3}
-.slides img{object-fit:cover;opacity:0;transition:opacity 1.8s,transform 6s;transform:scale(1.08)}
-.slides img.active{opacity:.6;transform:scale(1)}
-.hero-overlay{z-index:-2;background:linear-gradient(180deg,#080e1c66,#080e1c55 45%,var(--bg))}
+.hero video,.hero-shade,.beam{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero video{object-fit:cover}
+.hero-shade{
+ background:linear-gradient(90deg,#080808f5 0%,#0a090bc4 48%,#0b090a55),
+ linear-gradient(0deg,#080808 0%,transparent 40%,#080808a8 100%);
+}
+.beam{
+ background:radial-gradient(ellipse at 85% 25%,#ff264b40,transparent 35%);
+ animation:glow 5s ease-in-out infinite alternate;pointer-events:none;
+}
 .hero-content{max-width:1000px;position:relative}
-.badge{
-  display:inline-block;padding:10px 20px;border:1px solid #ffd47988;
-  border-radius:50px;background:#121c2dba;color:var(--gold);
-  font-size:11px;letter-spacing:3px;font-weight:800;
+.micro,.tag{color:var(--red)}
+.micro{display:flex;align-items:center;gap:12px}
+.micro:before{content:"";width:36px;height:2px;background:var(--red)}
+.hero h1{
+ font-size:clamp(82px,17vw,245px);font-weight:900;
+ letter-spacing:-.065em;line-height:.8;margin:32px 0 25px;
+ background:linear-gradient(#fff 8%,#c8c8d0 36%,#55555e 58%,#e3e3e8 82%,#88888f);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.floating-name{
-  display:flex;justify-content:center;flex-wrap:wrap;gap:2px;
-  font-size:clamp(44px,10vw,112px);font-weight:900;
-  margin:24px 0 12px;line-height:1.15;
+.hero h1 span{
+ color:var(--red);-webkit-text-fill-color:var(--red);
+ filter:drop-shadow(0 0 18px #ff284666);
 }
-.floating-name span{
-  display:inline-block;color:var(--gold);
-  text-shadow:0 0 25px #ffd47988,0 5px 0 #9a531b;
-  animation:letterFloat 3s ease-in-out infinite;
-  animation-delay:calc(var(--i)*.12s);
+.role{font:700 clamp(24px,4vw,48px) var(--display);letter-spacing:3px}
+.hero p{max-width:570px;margin-top:15px;color:#c5c5cb}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.button{
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:16px 24px;border:1px solid var(--line);
+ background:#151517b3;transition:.25s;
 }
-.floating-name span:nth-child(3n){color:var(--red);text-shadow:0 0 20px #ff405c88}
-@keyframes letterFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(3deg)}}
-.hero h2{font-family:Caveat,cursive;font-size:clamp(32px,6vw,65px);color:white;margin:15px 0}
-.hero p{max-width:680px;margin:auto;color:#e0e8f3;font-size:15px}
-.actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:28px}
-.btn{
-  display:inline-block;border:1px solid #ffffff44;border-radius:40px;
-  padding:15px 24px;background:#ffffff12;color:white;font-size:12px;
-  font-weight:800;letter-spacing:1px;transition:transform .25s,box-shadow .25s;
+.button.primary{background:var(--red);color:white;border-color:var(--red)}
+.button:hover{transform:translateY(-3px);box-shadow:0 0 22px #ff284644}
+.hero-bottom{
+ position:absolute;bottom:28px;left:7%;right:7%;
+ display:flex;justify-content:space-between;align-items:center;
+ color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase;
 }
-.btn.gold{background:linear-gradient(110deg,#ffe5a0,#e9a638);color:#271707;border:0}
-.btn:hover{transform:translateY(-5px);box-shadow:0 0 24px #ffd47955}
-.decor{position:absolute;pointer-events:none;animation:float 5s ease-in-out infinite;font-size:clamp(30px,6vw,75px);filter:drop-shadow(0 0 15px #ffd47955)}
-.decor.one{top:22%;left:7%}.decor.two{right:8%;top:30%;animation-delay:1s}
-.decor.three{bottom:14%;left:13%;animation-delay:2s}
-@keyframes float{50%{transform:translateY(-20px) rotate(10deg)}}
-.lights{
-  position:absolute;top:0;left:0;width:100%;display:flex;
-  justify-content:space-around;border-top:3px solid #506358;pointer-events:none;
-}
-.lights i{width:12px;height:21px;border-radius:4px 4px 50% 50%;background:var(--c);
-box-shadow:0 0 18px var(--c);animation:blink 1.8s infinite alternate;animation-delay:var(--d)}
-@keyframes blink{to{opacity:.45}}
-section{padding:90px 8%;position:relative}
-.heading{text-align:center;margin-bottom:40px}
-.heading small{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:3px}
-.heading h2{font-size:clamp(26px,5vw,48px);margin-top:12px;color:var(--white)}
-.heading h2 em{font-style:normal;color:var(--gold)}
+.hero-bottom i{width:60px;height:1px;background:var(--red)}
+main{width:min(1280px,90%);margin:auto}
+section{margin:90px 0}
+.section-head{margin-bottom:28px}
+.tag{display:block;margin-bottom:8px}
+h2{font-size:clamp(44px,7vw,90px);line-height:.9;font-weight:800;letter-spacing:-.025em}
+h3{font-size:32px;line-height:1.05}
 .panel{
-  background:linear-gradient(135deg,#ffffff12,#ffffff05),var(--panel);
-  border:1px solid #ffffff22;border-radius:24px;
-  box-shadow:0 16px 40px #0003;overflow:hidden;
+ position:relative;overflow:hidden;
+ background:linear-gradient(135deg,rgba(42,42,46,.7),rgba(15,15,17,.88));
+ border:1px solid var(--line);backdrop-filter:blur(18px);
+ box-shadow:inset 0 1px 0 #ffffff15,0 12px 35px #0004;
 }
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px}
-.stat,.skill{padding:28px;text-align:center;transition:transform .3s,border-color .3s}
-.stat:hover,.skill:hover{transform:translateY(-7px);border-color:var(--gold)}
-.icon{font-size:34px;margin-bottom:12px}
-.stat strong{font-family:Orbitron,sans-serif;font-size:38px;color:var(--gold);display:block}
-.stat small{display:block;color:var(--muted);font-weight:700;letter-spacing:2px;margin-top:8px}
-.story-layout{display:grid;grid-template-columns: .9fr 1.2fr;gap:36px;align-items:start}
-.portrait{position:relative;min-height:460px}
-.portrait img{width:100%;height:460px;object-fit:cover;display:block}
-.portrait-label{position:absolute;bottom:0;left:0;right:0;padding:50px 22px 22px;
-background:linear-gradient(transparent,#080e1c);font-weight:800;color:var(--gold)}
-.story{padding:30px}
-.story h3{font-size:20px;color:var(--gold);margin-bottom:16px}
-.story p,.skill p,.chapter p,.faith p,.contact p{color:var(--muted);font-size:14px}
-.story p{margin-bottom:16px}
-.info{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
-.info div{padding:15px;background:#ffffff08;border:1px solid #ffffff18;border-radius:12px}
-.info small{display:block;color:var(--gold);font-size:10px;letter-spacing:1px;margin-bottom:7px}
-.info b{font-size:13px}
-.skill h3{font-size:16px;margin:12px 0}
-.timeline{max-width:900px;margin:auto;border-left:3px solid var(--gold);padding-left:28px}
-.chapter{margin:0 0 18px;position:relative}
-.chapter:before{content:"";position:absolute;left:-37px;top:30px;width:15px;height:15px;background:var(--gold);border-radius:50%;box-shadow:0 0 14px var(--gold)}
-.chapter button{
-  width:100%;text-align:left;background:transparent;color:white;border:0;
-  padding:25px;display:flex;align-items:center;justify-content:space-between;gap:15px;
+.panel:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(120deg,#ffffff0b,transparent 40%);
 }
-.chapter button small{display:block;color:var(--gold);font-size:10px;letter-spacing:2px;margin-bottom:10px}
-.chapter button b{font-family:Orbitron,sans-serif;font-size:17px}
-.chapter button .plus{font-size:24px;color:var(--gold)}
-.chapter .details{padding:0 25px 25px}
-.chapter .details[hidden]{display:none}
-.faith,.contact{padding:40px 25px;text-align:center;max-width:900px;margin:auto}
-.faith blockquote{font-family:Caveat,cursive;font-size:clamp(30px,5vw,48px);color:var(--gold);margin:20px 0}
-.faith h3,.contact h3{font-size:23px;margin:15px 0}
-.gift{border-color:#ff405c66;background:linear-gradient(135deg,#3d1825,#132b29)}
-#giftMessage{margin:20px auto 0;color:var(--gold);font-weight:700}
-.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.gallery figure{position:relative;overflow:hidden;border-radius:20px;height:300px;background:var(--panel)}
-.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.gallery figure:hover img{transform:scale(1.08)}
-.gallery figcaption{position:absolute;bottom:18px;left:18px;background:#080e1cce;border:1px solid #ffd47966;
-padding:10px 18px;border-radius:30px;font-size:11px;font-weight:800;color:var(--gold)}
-footer{text-align:center;padding:45px 20px;background:#050a13;border-top:1px solid #ffd47933}
-footer h2{color:var(--gold);margin-bottom:12px}
-footer p{font-size:12px;color:var(--muted)}
-#topBtn{position:fixed;bottom:20px;right:20px;z-index:1500;display:none}
-#topBtn.show{display:block}
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
-.reveal.visible{opacity:1;transform:translateY(0)}
-@media(max-width:900px){
-  #menuBtn{display:block}
-  nav ul{display:none;position:absolute;top:72px;left:0;width:100%;padding:22px;
-  background:#101b2b;border:1px solid #ffffff33;border-radius:16px;flex-direction:column;text-align:center}
-  nav ul.open{display:flex}
-  .story-layout{grid-template-columns:1fr}
-  .portrait,.portrait img{min-height:0;height:380px}
+.tile{transition:transform .3s,border-color .3s}
+.tile:hover{transform:translateY(-4px);border-color:var(--red)}
+.identity{
+ display:grid;grid-template-columns:1fr 1.35fr;gap:18px;
 }
-@media(max-width:600px){
-  section{padding:65px 6%}
-  .gallery{grid-template-columns:1fr}
-  .gallery figure{height:260px}
-  .decor{opacity:.6}
-  .story{padding:22px}
-  .floating-name{gap:0}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stat,.skill{padding:20px 12px}
-  .logo{font-size:17px}
-  .chapter button b{font-size:14px}
+.portrait{
+ min-height:420px;display:flex;align-items:end;
+ background:#19191d url("about.jpg") center top/cover no-repeat;
+}
+.portrait-caption{
+ width:100%;padding:28px;background:linear-gradient(transparent,#080808 65%);
+}
+.portrait-caption h3{font-size:48px}
+.bio{padding:clamp(25px,4vw,50px);display:flex;flex-direction:column;justify-content:center}
+.bio p{margin-top:15px}
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.info{padding:23px;min-height:130px}
+.code{font:800 24px var(--display);color:var(--red);margin-bottom:12px}
+.label{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.value{font:700 29px var(--display);text-transform:uppercase;margin-top:5px}
+.performance{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{padding:28px;border-top:2px solid var(--red)}
+.stat strong{display:block;font:900 clamp(65px,9vw,130px) var(--display);line-height:1}
+.stat .label{margin-top:8px}
+.stat-bar{height:3px;background:#ffffff15;margin-top:20px}
+.stat-bar i{display:block;height:100%;background:var(--red)}
+.style-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.skill{padding:26px;min-height:160px}
+.skill h3{margin-bottom:10px}
+.skill p{font-size:14px}
+.tactics{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.pitch{min-height:320px;background:repeating-linear-gradient(90deg,#18181b 0 12.5%,#212125 12.5% 25%)}
+.field{position:absolute;inset:24px;border:2px solid #aaaaaf}
+.field:before{content:"";position:absolute;left:50%;height:100%;border-left:2px solid #aaaaaf}
+.circle{position:absolute;left:50%;top:50%;width:65px;height:65px;border:2px solid #aaaaaf;border-radius:50%;transform:translate(-50%,-50%)}
+.box{position:absolute;top:24%;height:52%;width:17%;border:2px solid #aaaaaf}
+.box.left{left:0;border-left:0}.box.right{right:0;border-right:0}
+.marker{
+ position:absolute;right:13%;top:15%;width:48px;height:48px;
+ display:grid;place-items:center;background:var(--red);color:white;
+ font-weight:700;border-radius:50%;box-shadow:0 0 0 9px #ff284633,0 0 30px #ff2846;
+ animation:glow 2s infinite alternate;
+}
+.tactic-info{padding:32px;display:flex;flex-direction:column;justify-content:center}
+.tactic-info p{margin-top:15px}
+.timeline{position:relative;padding-left:28px;border-left:1px solid var(--deep)}
+.step{position:relative;padding:24px 30px;margin-bottom:14px}
+.step:after{content:"";position:absolute;left:-35px;top:32px;width:12px;height:12px;background:var(--red);border-radius:50%;box-shadow:0 0 15px var(--red)}
+.step h3{margin:6px 0}
+.quote{
+ padding:50px 30px;text-align:center;border-left:3px solid var(--red);
+}
+.quote blockquote{font:800 clamp(32px,5vw,64px) var(--display);text-transform:uppercase;margin:20px auto;max-width:850px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gallery button{padding:0;text-align:left}
+.gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#222;transition:transform .4s}
+.gallery button:hover img{transform:scale(1.04)}
+.gallery span{display:block;padding:15px;font-weight:700;font-size:12px;text-transform:uppercase}
+dialog{background:#111;color:white;border:1px solid var(--line);max-width:92vw;max-height:92vh;padding:12px}
+dialog::backdrop{background:#000c;backdrop-filter:blur(8px)}
+dialog img{display:block;max-width:80vw;max-height:75vh}
+#close{display:block;margin:0 0 10px auto}
+.socials{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.social{padding:24px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:150px}
+.social h3{margin-bottom:8px}
+.social small{color:var(--muted);overflow-wrap:anywhere}
+.social .open{color:var(--red);margin-top:18px;font-size:12px;font-weight:700}
+footer{padding:36px 5%;border-top:1px solid var(--line);text-align:center}
+footer p{font-size:12px;margin-top:8px}
+.reveal{opacity:1}
+.js .reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
+.js .reveal.visible{opacity:1;transform:none}
+@keyframes glow{from{opacity:.6}to{opacity:1}}
+@media(max-width:950px){
+ nav{gap:12px}
+ .info-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:760px){
+ #menu{display:block}
+ nav{display:none;position:absolute;top:64px;left:0;right:0;background:#111;flex-direction:column;align-items:stretch;padding:16px;border:1px solid var(--line)}
+ nav.open{display:flex}
+ nav a{padding:10px}
+ .navbar{padding:12px 16px}
+ .hero{padding:130px 6% 85px;min-height:85svh}
+ .hero h1{font-size:clamp(70px,16vw,120px)}
+ .identity,.tactics{grid-template-columns:1fr}
+ .portrait{min-height:320px}
+ .info-grid,.style-grid,.socials,.gallery{grid-template-columns:repeat(2,1fr)}
+ .info,.skill,.social{padding:17px}
+ .value{font-size:24px}
+ .stat{padding:18px 10px}
+ .stat strong{font-size:54px}
+ .performance{gap:8px}
+ section{margin:55px 0}
+ .hero-bottom{font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .reveal{opacity:1;transform:none}
+ *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .js .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
-<canvas id="snow" aria-hidden="true"></canvas>
-<div id="progress"></div>
-
-<nav>
-  <a class="logo" href="#home">ISAAC✰JR</a>
-  <ul id="navLinks">
-    <li><a href="#home">HOME</a></li>
-    <li><a href="#story">MY STORY</a></li>
-    <li><a href="#stats">STATS</a></li>
-    <li><a href="#journey">JOURNEY</a></li>
-    <li><a href="#christmas">CHRISTMAS</a></li>
-    <li><a href="#gallery">GALLERY</a></li>
-    <li><a href="#contact">CONTACT</a></li>
-  </ul>
-  <div style="display:flex;gap:8px">
-    <button id="snowBtn" aria-label="Toggle snow" aria-pressed="true">❄</button>
-    <button id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+<header>
+ <div class="navbar">
+  <a class="logo" href="#home">ISAAC<b>✰</b>JR</a>
+  <button id="menu" aria-expanded="false">☰ Menu</button>
+  <nav id="nav">
+   <a href="#home">Home</a>
+   <a href="#profile">Player ID</a>
+   <a href="#stats">Stats</a>
+   <a href="#tactics">Tactics</a>
+   <a href="#journey">Journey</a>
+   <a href="#gallery">Gallery</a>
+   <a href="#connect">Connect</a>
+  </nav>
+ </div>
+</header>
+<div class="hero" id="home">
+ <video id="stadiumVideo" autoplay muted loop playsinline poster="stadium.jpg" aria-hidden="true">
+  <source src="stadium.mp4" type="video/mp4">
+ </video>
+ <div class="hero-shade"></div>
+ <div class="beam"></div>
+ <div class="hero-content">
+  <div class="micro">Official Player Archive</div>
+  <h1>ISAAC<span>✰</span>JR</h1>
+  <div class="role">Left-Footed Right Winger</div>
+  <p>Ghanaian footballer. Creative attacking play, disciplined development and a vision to compete at the highest level.</p>
+  <div class="actions">
+   <a class="button primary" href="#profile">Player Profile →</a>
+   <a class="button" href="#stats">Performance</a>
   </div>
-</nav>
-
-<section class="hero" id="home">
-  <div class="slides">
-    <img src="photo1.jpg" class="active" alt="Football portrait">
-    <img src="photo2.jpg" alt="Football action">
-    <img src="photo3.jpg" alt="Football training">
-    <img src="photo4.jpg" alt="Football match">
-    <img src="photo5.jpg" alt="Football journey">
-    <img src="photo6.jpg" alt="Football moment">
-    <img src="photo7.jpg" alt="Football practice">
-    <img src="photo8.jpg" alt="Football skills">
-    <img src="photo9.jpg" alt="Football portrait">
-    <img src="photo10.jpg" alt="Football memory">
+ </div>
+ <div class="hero-bottom"><span>Accra / Ghana</span><i></i><span>Elite Edition / 01</span></div>
+</div>
+<main>
+<section id="profile" class="reveal">
+ <div class="section-head">
+  <span class="tag">01 / Player Passport</span>
+  <h2>Player Identity</h2>
+ </div>
+ <div class="identity">
+  <div class="panel portrait">
+   <div class="portrait-caption">
+    <span class="tag">Ghana / RW</span>
+    <h3>ISAAC✰JR</h3>
+   </div>
   </div>
-  <div class="hero-overlay"></div>
-  <div class="lights" aria-hidden="true" id="lights"></div>
-  <div class="decor one" aria-hidden="true">🎄</div>
-  <div class="decor two" aria-hidden="true">⭐</div>
-  <div class="decor three" aria-hidden="true">⚽</div>
-  <div class="hero-content">
-    <div class="badge">CHRISTMAS SPECIAL • GHANA 🇬🇭</div>
-    <h1 class="floating-name" aria-label="Isaac Jr" id="nameLetters"></h1>
-    <h2>The Story of a Young Footballer</h2>
-    <p>From the football pitches of Accra to dreams of the world stage.
-    A journey of faith, creativity, determination and love for the beautiful game.</p>
-    <div class="actions">
-      <a class="btn gold" href="#story">📖 READ MY STORY</a>
-      <a class="btn" href="#christmas">🎁 CHRISTMAS MESSAGE</a>
-    </div>
+  <div class="panel bio">
+   <span class="tag">Biography</span>
+   <h3>My Football Story</h3>
+   <p>My name is Isaac Jr, a young footballer from Accra, Ghana. I was born on 7 May 2013 and started playing football at around eight or nine years old.</p>
+   <p>Neymar Jr was my early inspiration. His creativity, skills and expressive style encouraged me to develop my own football identity.</p>
+   <p>I am a left-footed right winger developing at Starlet Soccer Academy under Coach Gyasi Joshua. My focus is technical improvement, intelligent movement, teamwork and discipline.</p>
+   <p>My ambition is to keep growing, compete at higher levels and represent Ghana proudly.</p>
   </div>
+ </div>
+ <div class="info-grid" id="infoGrid"></div>
 </section>
-
-<section id="story">
-  <div class="heading reveal">
-    <small>CHAPTER ONE • MY ORIGIN</small>
-    <h2>The Story of <em>Isaac Jr</em></h2>
-  </div>
-  <div class="story-layout">
-    <div class="panel portrait reveal">
-      <img src="about.jpg" alt="Isaac Jr football portrait">
-      <div class="portrait-label">ISAAC JR • GHANA 🇬🇭</div>
-    </div>
-    <article class="panel story reveal">
-      <h3>From Accra to a Bigger Dream</h3>
-      <p>My name is Isaac Jr, a young footballer from Accra, Ghana.
-      My journey began when I was around eight or nine years old,
-      when football became more than just a game to me.</p>
-      <p>One of my earliest inspirations was Neymar Jr. I admired
-      his creativity, skill, confidence and unique style on the pitch.
-      Watching him encouraged me to express myself through football
-      and develop my own identity as a player.</p>
-      <p>Along the way, I met Coach Gyasi Joshua, who trained,
-      guided and supported me. His coaching helped me understand
-      the importance of discipline, learning and commitment.</p>
-      <p>Today, I enjoy playing as a left-footed right winger.
-      I want to create chances, improve my dribbling, make intelligent
-      decisions and contribute to my team.</p>
-      <p>My ambition is to grow as a player, earn opportunities
-      at a good academy and work towards professional football.
-      I believe in God, education, patience and the power of hard work.</p>
-      <div class="info">
-        <div><small>PLAYER</small><b>Isaac Jr</b></div>
-        <div><small>COUNTRY</small><b>Ghana 🇬🇭</b></div>
-        <div><small>POSITION</small><b>Right Winger</b></div>
-        <div><small>STRONG FOOT</small><b>Left</b></div>
-        <div><small>PLAYING STYLE</small><b>Technical & Creative</b></div>
-        <div><small>AMBITION</small><b>Professional Football</b></div>
-      </div>
-    </article>
-  </div>
+<section id="stats" class="reveal">
+ <div class="section-head">
+  <span class="tag">02 / Performance Record</span>
+  <h2>Match Numbers</h2>
+ </div>
+ <div class="performance">
+  <div class="panel stat"><strong data-count="23">23</strong><div class="label">Matches</div><div class="stat-bar"><i style="width:100%"></i></div></div>
+  <div class="panel stat"><strong data-count="11">11</strong><div class="label">Goals</div><div class="stat-bar"><i style="width:48%"></i></div></div>
+  <div class="panel stat"><strong data-count="12">12</strong><div class="label">Assists</div><div class="stat-bar"><i style="width:52%"></i></div></div>
+ </div>
+ <p style="font-size:12px;margin-top:14px">Player-reported statistics.</p>
 </section>
-
-<section id="stats">
-  <div class="heading reveal">
-    <small>PLAYER PROFILE</small>
-    <h2>Football <em>Statistics</em></h2>
+<section id="tactics" class="reveal">
+ <div class="section-head">
+  <span class="tag">03 / Tactical Analysis</span>
+  <h2>Playing Position</h2>
+ </div>
+ <div class="tactics">
+  <div class="panel pitch">
+   <div class="field">
+    <div class="circle"></div>
+    <div class="box left"></div>
+    <div class="box right"></div>
+    <div class="marker">RW</div>
+   </div>
   </div>
-  <!-- Update these numbers with your verified statistics -->
-  <div class="grid">
-    <div class="panel stat reveal"><div class="icon">⚽</div><strong>23</strong><small>MATCHES</small></div>
-    <div class="panel stat reveal"><div class="icon">🎯</div><strong>11</strong><small>GOALS</small></div>
-    <div class="panel stat reveal"><div class="icon">🤝</div><strong>12</strong><small>ASSISTS</small></div>
-    <div class="panel stat reveal"><div class="icon">⚡</div><strong>RW</strong><small>POSITION</small></div>
+  <div class="panel tactic-info">
+   <span class="tag">Attacking Role</span>
+   <h3>Right Winger</h3>
+   <p>Playing on the right with my left foot allows me to cut inside, create chances, combine with teammates and attack space.</p>
   </div>
+ </div>
 </section>
-
-<section id="skills">
-  <div class="heading reveal">
-    <small>MY FOOTBALL DNA</small>
-    <h2>Skills & <em>Development</em></h2>
-  </div>
-  <div class="grid">
-    <div class="panel skill reveal"><div class="icon">⚡</div><h3>Acceleration</h3><p>Developing movement and pace to create space.</p></div>
-    <div class="panel skill reveal"><div class="icon">🪄</div><h3>Dribbling</h3><p>Building close control, creativity and confidence.</p></div>
-    <div class="panel skill reveal"><div class="icon">🎯</div><h3>Finishing</h3><p>Improving accuracy and composure in front of goal.</p></div>
-    <div class="panel skill reveal"><div class="icon">🧠</div><h3>Game Intelligence</h3><p>Learning positioning, awareness and decision-making.</p></div>
-    <div class="panel skill reveal"><div class="icon">🤝</div><h3>Teamwork</h3><p>Supporting teammates and respecting the game.</p></div>
-    <div class="panel skill reveal"><div class="icon">📚</div><h3>Discipline</h3><p>Balancing school, training, rest and personal growth.</p></div>
-  </div>
+<section class="reveal">
+ <div class="section-head">
+  <span class="tag">04 / Development</span>
+  <h2>Playing Focus</h2>
+ </div>
+ <div class="style-grid" id="skills"></div>
 </section>
-
-<section id="journey">
-  <div class="heading reveal">
-    <small>THE ROAD TO GREATNESS</small>
-    <h2>My Football <em>Journey</em></h2>
-  </div>
-  <div class="timeline">
-    <div class="panel chapter reveal">
-      <button aria-expanded="false"><span><small>CHAPTER 01 • THE BEGINNING</small><b>⚽ Discovering Football</b></span><span class="plus">+</span></button>
-      <div class="details" hidden><p>At around eight or nine years old, I discovered my passion for football in Ghana. Every game became a chance to learn.</p></div>
-    </div>
-    <div class="panel chapter reveal">
-      <button aria-expanded="false"><span><small>CHAPTER 02 • INSPIRATION</small><b>🌟 Neymar Jr</b></span><span class="plus">+</span></button>
-      <div class="details" hidden><p>Neymar's creativity and skill inspired me to practise with the ball and develop a style of my own.</p></div>
-    </div>
-    <div class="panel chapter reveal">
-      <button aria-expanded="false"><span><small>CHAPTER 03 • GUIDANCE</small><b>🤝 Coach Gyasi Joshua</b></span><span class="plus">+</span></button>
-      <div class="details" hidden><p>My coach helped guide my development, teaching me to value discipline, teamwork and consistent learning.</p></div>
-    </div>
-    <div class="panel chapter reveal">
-      <button aria-expanded="false"><span><small>CHAPTER 04 • PRESENT</small><b>🔥 Building My Game</b></span><span class="plus">+</span></button>
-      <div class="details" hidden><p>I am working on my technical ability, football intelligence and confidence while keeping education and healthy development important.</p></div>
-    </div>
-    <div class="panel chapter reveal">
-      <button aria-expanded="false"><span><small>CHAPTER 05 • FUTURE GOAL</small><b>🏟️ Academy Football</b></span><span class="plus">+</span></button>
-      <div class="details" hidden><p>I hope to earn a place in a suitable academy, learn from qualified coaches and gain competitive experience.</p></div>
-    </div>
-    <div class="panel chapter reveal">
-      <button aria-expanded="false"><span><small>CHAPTER 06 • THE BIG DREAM</small><b>🌍 Professional Football</b></span><span class="plus">+</span></button>
-      <div class="details" hidden><p>My long-term dream is to become a professional footballer, represent Ghana and inspire other young players.</p></div>
-    </div>
-  </div>
-  <p style="text-align:center;color:var(--gold);font-size:12px">Tap each chapter to discover more.</p>
+<section id="journey" class="reveal">
+ <div class="section-head">
+  <span class="tag">05 / Career Timeline</span>
+  <h2>My Journey</h2>
+ </div>
+ <div class="timeline" id="timeline"></div>
 </section>
-
-<section id="christmas">
-  <div class="heading reveal">
-    <small>CHRISTMAS SPECIAL</small>
-    <h2>Merry <em>Christmas</em> 🎄</h2>
-  </div>
-  <div class="panel faith gift reveal">
-    <div class="icon">🎁</div>
-    <h3>A Christmas Message from Isaac Jr</h3>
-    <p>Christmas is a season of faith, gratitude, love and hope.
-    I am thankful for my family, my coaches, my teammates and
-    everyone who supports my football journey. May this season
-    bring peace and happiness to every home.</p>
-    <div class="actions">
-      <button class="btn gold" id="giftBtn" aria-expanded="false">OPEN CHRISTMAS CARD ✨</button>
-    </div>
-    <p id="giftMessage" hidden>🎄 Merry Christmas and a blessed New Year!
-    Keep believing, keep learning and keep working towards your dreams. ⚽</p>
-  </div>
-  <div class="panel faith reveal" style="margin-top:24px">
-    <div class="icon">✝️</div>
-    <h3>Faith Before Fear</h3>
-    <blockquote>“I can do all things through Christ which strengtheneth me.”</blockquote>
-    <p>PHILIPPIANS 4:13 • KJV</p>
-  </div>
+<section class="reveal">
+ <div class="panel quote">
+  <span class="tag">Faith / Discipline / Football</span>
+  <blockquote>With faith, discipline and hard work, every training session is a step towards my dream.</blockquote>
+  <div class="logo">ISAAC<b>✰</b>JR</div>
+ </div>
 </section>
-
-<section id="gallery">
-  <div class="heading reveal">
-    <small>CAPTURED MOMENTS</small>
-    <h2>Football <em>Gallery</em></h2>
-  </div>
-  <div class="gallery">
-    <figure class="reveal"><img loading="lazy" src="gallery1.jpg" alt="Football match"><figcaption>THE GAME</figcaption></figure>
-    <figure class="reveal"><img loading="lazy" src="gallery2.jpg" alt="Football action"><figcaption>THE PASSION</figcaption></figure>
-    <figure class="reveal"><img loading="lazy" src="gallery3.jpg" alt="Football training"><figcaption>THE TRAINING</figcaption></figure>
-    <figure class="reveal"><img loading="lazy" src="gallery4.jpg" alt="Football memories"><figcaption>THE JOURNEY</figcaption></figure>
-  </div>
+<section id="gallery" class="reveal">
+ <div class="section-head">
+  <span class="tag">06 / Media Centre</span>
+  <h2>Football Gallery</h2>
+ </div>
+ <div class="gallery" id="galleryGrid"></div>
 </section>
-
-<section id="contact">
-  <div class="heading reveal">
-    <small>THE NEXT CHAPTER</small>
-    <h2>Football <em>Opportunities</em></h2>
-  </div>
-  <div class="panel contact reveal">
-    <h3>Let's Connect</h3>
-    <p>For genuine football development, academy and scouting enquiries,
-    please contact my parent or guardian through the official channels below.</p>
-    <div class="actions">
-      <a class="btn gold" href="mailto:officialisaacjr@gmail.com">📧 EMAIL</a>
-      <a class="btn" href="https://instagram.com/official_isaacjr" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
-      <a class="btn" href="https://youtube.com/@official_isaacjr" target="_blank" rel="noopener noreferrer">YOUTUBE</a>
-    </div>
-  </div>
+<section id="connect" class="reveal">
+ <div class="section-head">
+  <span class="tag">07 / Official Network</span>
+  <h2>Connect With Me</h2>
+  <p>Official football updates, media and enquiries.</p>
+ </div>
+ <div class="socials" id="socialGrid"></div>
+ <p id="status" role="status" style="margin-top:12px"></p>
 </section>
-
+</main>
 <footer>
-  <h2>ISAAC✰JR</h2>
-  <p>GHANA 🇬🇭 • FOOTBALL • FAITH • AMBITION</p>
-  <p>Beyond Talent. Beyond Limits.</p>
-  <p>© <span id="year"></span> Isaac Jr</p>
+ <a class="logo" href="#home">ISAAC<b>✰</b>JR</a>
+ <p>Official Football Portfolio / Ghana</p>
+ <p>© <span id="year"></span> ISAAC✰JR</p>
+ <a class="button" href="#home" style="margin-top:18px">Back to Top ↑</a>
 </footer>
-<a href="#home" class="btn gold" id="topBtn" aria-label="Back to top">↑</a>
-
+<dialog id="viewer">
+ <button class="button" id="close">Close ×</button>
+ <img id="preview" alt="Football photo preview">
+</dialog>
 <script>
-const $=s=>document.querySelector(s);
-const $$=s=>document.querySelectorAll(s);
+const CONFIG={
+ name:"Isaac Jr",
+ birthYear:2013,
+ academy:"Starlet Soccer Academy",
+ coach:"Gyasi Joshua",
+ email:"officialisaacjr@gmail.com",
+ instagram:"https://www.instagram.com/official_isaacjr/",
+ tiktok:"https://www.tiktok.com/@isofficial_isaacjr",
+ youtube:"https://www.youtube.com/@official_isaacjr",
+ whatsappUsername:"isaacjr_1",
+ whatsappUrl:"",
+ stats:{matches:23,goals:11,assists:12},
+ gallery:[
+  ["gallery1.jpg","Match Day"],
+  ["gallery2.jpg","Training"],
+  ["gallery3.jpg","Football Journey"],
+  ["gallery4.jpg","Player Highlights"]
+ ]
+};
+const $=id=>document.getElementById(id);
+function el(tag,cls,text){
+ const node=document.createElement(tag);
+ if(cls)node.className=cls;
+ if(text!==undefined)node.textContent=text;
+ return node;
+}
+const today=new Date();
+let age=today.getFullYear()-CONFIG.birthYear;
+if(today.getMonth()<4||(today.getMonth()===4&&today.getDate()<7))age--;
+const details=[
+ ["ID","Player Name",CONFIG.name],
+ ["RW","Position","Right Winger"],
+ ["LF","Preferred Foot","Left"],
+ ["GH","Nationality","Ghanaian"],
+ ["AGE","Age",age],
+ ["★","Academy",CONFIG.academy],
+ ["CJ","Coach",CONFIG.coach],
+ ["AC","City","Accra, Ghana"],
+ ["07","Date of Birth","7 May 2013"],
+ ["AM","Playing Role","Attacking Winger"],
+ ["NJ","Inspiration","Neymar Jr"],
+ ["08–09","Started Football","Age 8–9"]
+];
+details.forEach(([code,label,value])=>{
+ const card=el("div","panel tile info");
+ card.append(el("div","code",code),el("div","label",label),el("div","value",value));
+ $("infoGrid").append(card);
+});
+const skills=[
+ ["01","Dribbling","Close control and creativity in one-on-one situations."],
+ ["02","Finishing","Developing shooting technique and composure."],
+ ["03","Playmaking","Creating chances through intelligent passing."],
+ ["04","Movement","Finding space and making attacking runs."],
+ ["05","Teamwork","Communication and supporting teammates."],
+ ["06","Mindset","Discipline, confidence and learning from every match."]
+];
+skills.forEach(([code,title,desc])=>{
+ const card=el("div","panel tile skill");
+ card.append(el("div","code",code),el("h3","",title),el("p","",desc));
+ $("skills").append(card);
+});
+const steps=[
+ ["2013","Born in Ghana","Born on 7 May 2013 in Accra."],
+ ["Age 8–9","Football Beginnings","Started playing football and discovered a passion for the game."],
+ ["Inspiration","Neymar Jr","Inspired by his creativity, skills and expressive style."],
+ ["Current Development",CONFIG.academy,"Developing as a winger under Coach "+CONFIG.coach+"."],
+ ["Future","The Next Chapter","Working towards higher levels through training, education, rest and dedication."]
+];
+steps.forEach(([date,title,desc])=>{
+ const card=el("div","panel step");
+ card.append(el("span","tag",date),el("h3","",title),el("p","",desc));
+ $("timeline").append(card);
+});
+$("menu").onclick=()=>{
+ const open=$("nav").classList.toggle("open");
+ $("menu").setAttribute("aria-expanded",String(open));
+};
+$("nav").querySelectorAll("a").forEach(a=>a.onclick=()=>{
+ $("nav").classList.remove("open");
+ $("menu").setAttribute("aria-expanded","false");
+});
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// Floating name
-Array.from("ISAAC✰JR").forEach((letter,i)=>{
-  const span=document.createElement("span");
-  span.textContent=letter;
-  span.style.setProperty("--i",i);
-  span.setAttribute("aria-hidden","true");
-  $("#nameLetters").appendChild(span);
+if(reduced)$("stadiumVideo").pause();
+const counts=Object.values(CONFIG.stats);
+document.querySelectorAll("[data-count]").forEach((n,i)=>{
+ n.dataset.count=counts[i];n.textContent=counts[i];
 });
-
-// Christmas lights
-const colors=["#ff405c","#ffd479","#25e6a2","#9fe7ff"];
-for(let i=0;i<40;i++){
-  const light=document.createElement("i");
-  light.style.setProperty("--c",colors[i%4]);
-  light.style.setProperty("--d",(i%5)*.2+"s");
-  $("#lights").appendChild(light);
-}
-
-// Slideshow: skip missing photos
-const slides=[...$$(".slides img")];
-let current=0;
-slides.forEach(img=>{
-  img.addEventListener("error",()=>img.dataset.failed="true");
-  if(img.complete&&!img.naturalWidth)img.dataset.failed="true";
-});
-if(!reduced)setInterval(()=>{
-  const available=slides.filter(img=>!img.dataset.failed);
-  if(available.length<2||document.hidden)return;
-  slides.forEach(img=>img.classList.remove("active"));
-  current=(current+1)%available.length;
-  available[current].classList.add("active");
-},4500);
-
-// Mobile menu
-const menu=$("#menuBtn"),links=$("#navLinks");
-function closeMenu(){
-  links.classList.remove("open");
-  menu.textContent="☰";
-  menu.setAttribute("aria-expanded","false");
-}
-menu.addEventListener("click",()=>{
-  const open=links.classList.toggle("open");
-  menu.textContent=open?"✕":"☰";
-  menu.setAttribute("aria-expanded",String(open));
-});
-links.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
-
-// Story chapters
-$$(".chapter button").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-    const details=btn.nextElementSibling;
-    const open=details.hidden;
-    details.hidden=!open;
-    btn.setAttribute("aria-expanded",String(open));
-    btn.querySelector(".plus").textContent=open?"−":"+";
-  });
-});
-$("#giftBtn").addEventListener("click",()=>{
-  const msg=$("#giftMessage");
-  msg.hidden=!msg.hidden;
-  $("#giftBtn").setAttribute("aria-expanded",String(!msg.hidden));
-  $("#giftBtn").textContent=msg.hidden?"OPEN CHRISTMAS CARD ✨":"CLOSE CARD";
-});
-
-// Reveal sections
 if("IntersectionObserver" in window&&!reduced){
-  const observer=new IntersectionObserver(entries=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){
-        e.target.classList.add("visible");
-        observer.unobserve(e.target);
-      }
-    });
-  },{threshold:.08});
-  $$(".reveal").forEach(el=>observer.observe(el));
-}else $$(".reveal").forEach(el=>el.classList.add("visible"));
-
-// Snow animation
-const canvas=$("#snow"),ctx=canvas.getContext("2d");
-let w=innerWidth,h=innerHeight,flakes=[],frame=0,last=0;
-let snowOn=!reduced;
-function resize(){
-  w=innerWidth;h=innerHeight;
-  const dpr=Math.min(devicePixelRatio||1,2);
-  canvas.width=w*dpr;canvas.height=h*dpr;
-  canvas.style.width=w+"px";canvas.style.height=h+"px";
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  flakes=Array.from({length:Math.min(100,Math.floor(w/12))},()=>({
-    x:Math.random()*w,y:Math.random()*h,
-    r:Math.random()*2.8+1,s:Math.random()*45+20,
-    phase:Math.random()*6.28
-  }));
-}
-function draw(t){
-  if(!snowOn||document.hidden){frame=0;return}
-  const dt=last?Math.min((t-last)/1000,.05):0;
-  last=t;
-  ctx.clearRect(0,0,w,h);
-  ctx.fillStyle="rgba(235,248,255,.85)";
-  flakes.forEach(f=>{
-    f.y+=f.s*dt;
-    f.x+=Math.sin(t/1200+f.phase)*13*dt;
-    if(f.y>h+5){f.y=-5;f.x=Math.random()*w}
-    if(f.x< -5)f.x=w+5;
-    if(f.x>w+5)f.x=-5;
-    ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
+ document.documentElement.classList.add("js");
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+   if(e.isIntersecting){
+    e.target.classList.add("visible");
+    observer.unobserve(e.target);
+   }
   });
-  frame=requestAnimationFrame(draw);
-}
-function updateSnow(){
-  cancelAnimationFrame(frame);frame=0;last=0;
-  ctx.clearRect(0,0,w,h);
-  $("#snowBtn").setAttribute("aria-pressed",String(snowOn));
-  if(snowOn&&!document.hidden)frame=requestAnimationFrame(draw);
-}
-resize();updateSnow();
-window.addEventListener("resize",resize);
-document.addEventListener("visibilitychange",updateSnow);
-$("#snowBtn").addEventListener("click",()=>{snowOn=!snowOn;updateSnow()});
-
-// Scroll progress and active navigation
-function scrollUpdate(){
-  const total=document.documentElement.scrollHeight-innerHeight;
-  $("#progress").style.width=(total>0?scrollY/total*100:0)+"%";
-  $("#topBtn").classList.toggle("show",scrollY>500);
-  let active="home";
-  $$("section[id]").forEach(s=>{
-    if(s.getBoundingClientRect().top<innerHeight*.35)active=s.id;
+ },{threshold:.04});
+ document.querySelectorAll(".reveal").forEach(n=>observer.observe(n));
+ const counter=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+   if(!e.isIntersecting)return;
+   const n=e.target,total=Number(n.dataset.count),start=performance.now();
+   function tick(now){
+    const t=Math.min((now-start)/1100,1);
+    n.textContent=Math.round(total*(1-Math.pow(1-t,3)));
+    if(t<1)requestAnimationFrame(tick);
+   }
+   requestAnimationFrame(tick);
+   counter.unobserve(n);
   });
-  links.querySelectorAll("a").forEach(a=>a.classList.toggle("active",a.hash==="#"+active));
+ },{threshold:.5});
+ document.querySelectorAll("[data-count]").forEach(n=>counter.observe(n));
 }
-window.addEventListener("scroll",scrollUpdate,{passive:true});
-scrollUpdate();
-$("#year").textContent=new Date().getFullYear();
+CONFIG.gallery.forEach(([src,title])=>{
+ const btn=el("button","panel tile");
+ const img=el("img");
+ img.src=src;img.alt=title;img.loading="lazy";
+ btn.append(img,el("span","",title+" ↗"));
+ btn.onclick=()=>{
+  $("preview").src=src;$("preview").alt=title;
+  $("viewer").showModal();
+ };
+ $("galleryGrid").append(btn);
+});
+$("close").onclick=()=>$("viewer").close();
+$("viewer").addEventListener("click",e=>{
+ if(e.target===$("viewer"))$("viewer").close();
+});
+const channels=[
+ ["Email",CONFIG.email,"mailto:"+CONFIG.email,"@"],
+ ["Instagram","@official_isaacjr",CONFIG.instagram,"IG"],
+ ["TikTok","@official_isaacjr",CONFIG.tiktok,"TT"],
+ ["YouTube","@official_isaacjr",CONFIG.youtube,"YT"],
+ ["WhatsApp",CONFIG.whatsappUsername,CONFIG.whatsappUrl,"WA"]
+];
+channels.forEach(([name,handle,url,code])=>{
+ const card=el(url?"a":"button","panel tile social");
+ card.append(el("div","code",code),el("h3","",name),el("small","",handle));
+ if(url){
+  card.href=url;
+  if(url.startsWith("https://")){
+   card.target="_blank";card.rel="noopener noreferrer";
+  }
+  card.append(el("div","open","Open ↗"));
+ }else{
+  card.append(el("div","open","Copy Username"));
+  card.onclick=async()=>{
+   try{
+    await navigator.clipboard.writeText(handle);
+    $("status").textContent="Username copied.";
+   }catch{
+    $("status").textContent="WhatsApp username: "+handle;
+   }
+  };
+ }
+ $("socialGrid").append(card);
+});
+$("year").textContent=today.getFullYear();
 </script>
 </body>
 </html>
